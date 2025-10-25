@@ -1,0 +1,20 @@
+part of '../telegram_api.dart';
+
+/// The paid media is a photo.
+@JsonSerializable()
+class PaidMediaPhoto {
+  /// Type of the paid media, always "photo"
+  final String type;
+
+  /// The photo
+  final List<Map<String, dynamic>> photo;
+
+  /// Constructs a [PaidMediaPhoto] instance.
+  const PaidMediaPhoto({required this.type, required this.photo});
+
+  /// Creates a [PaidMediaPhoto] instance from a JSON map.
+  factory PaidMediaPhoto.fromJson(Map<String, dynamic> json) => _$PaidMediaPhotoFromJson(json);
+
+  /// Converts a [PaidMediaPhoto] instance to a JSON map.
+  Map<String, dynamic> toJson() => _$PaidMediaPhotoToJson(this);
+}

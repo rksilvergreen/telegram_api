@@ -1,0 +1,15 @@
+targets:
+  $default:
+    builders:
+      source_gen:combining_builder:
+        options:
+          build_extensions:
+            "{{dir}}/{{file}}.dart":
+              ["{{dir}}/_gen/{{file}}.gen.json_serializable.dart"]
+        generate_for:
+          - lib/telegram_api.dart
+      json_serializable:
+        options:
+          explicit_to_json: true
+        generate_for:
+          - lib/telegram_api.dart
