@@ -8,7 +8,7 @@ class UsersShared {
   final int requestId;
 
   /// Information about users shared with the bot.
-  final List<Map<String, dynamic>> users;
+  final List<SharedUser> users;
 
   /// Constructs a [UsersShared] instance.
   const UsersShared({required this.requestId, required this.users});

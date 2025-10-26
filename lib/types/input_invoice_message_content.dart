@@ -20,7 +20,7 @@ class InputInvoiceMessageContent {
   final String currency;
 
   /// Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in Telegram Stars.
-  final List<Map<String, dynamic>> prices;
+  final List<LabeledPrice> prices;
 
   /// Optional. The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
   @JsonKey(name: 'max_tip_amount')

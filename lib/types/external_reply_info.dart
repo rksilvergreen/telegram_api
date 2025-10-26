@@ -15,7 +15,7 @@ class ExternalReplyInfo {
 
   /// Optional. Options used for link preview generation for the original message, if it is a text message
   @JsonKey(name: 'link_preview_options')
-  final Map<String, dynamic>? linkPreviewOptions;
+  final LinkPreviewOptions? linkPreviewOptions;
 
   /// Optional. Message is an animation, information about the animation
   final Animation? animation;
@@ -28,10 +28,10 @@ class ExternalReplyInfo {
 
   /// Optional. Message contains paid media; information about the paid media
   @JsonKey(name: 'paid_media')
-  final Map<String, dynamic>? paidMedia;
+  final PaidMediaInfo? paidMedia;
 
   /// Optional. Message is a photo, available sizes of the photo
-  final List<Map<String, dynamic>>? photo;
+  final List<PhotoSize>? photo;
 
   /// Optional. Message is a sticker, information about the sticker
   final Sticker? sticker;
@@ -44,7 +44,7 @@ class ExternalReplyInfo {
 
   /// Optional. Message is a video note, information about the video message
   @JsonKey(name: 'video_note')
-  final Map<String, dynamic>? videoNote;
+  final VideoNote? videoNote;
 
   /// Optional. Message is a voice message, information about the file
   final Voice? voice;
@@ -70,7 +70,7 @@ class ExternalReplyInfo {
 
   /// Optional. A giveaway with public winners was completed
   @JsonKey(name: 'giveaway_winners')
-  final Map<String, dynamic>? giveawayWinners;
+  final GiveawayWinners? giveawayWinners;
 
   /// Optional. Message is an invoice for a payment, information about the invoice. More about payments: https://core.telegram.org/bots/api#payments
   final Invoice? invoice;

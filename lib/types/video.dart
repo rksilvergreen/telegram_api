@@ -24,7 +24,7 @@ class Video {
   final PhotoSize? thumbnail;
 
   /// Optional. Available sizes of the cover of the video in the message
-  final List<Map<String, dynamic>>? cover;
+  final List<PhotoSize>? cover;
 
   /// Optional. Timestamp in seconds from which the video will play in the message
   @JsonKey(name: 'start_timestamp')

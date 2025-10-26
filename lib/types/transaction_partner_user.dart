@@ -26,7 +26,7 @@ class TransactionPartnerUser {
 
   /// Optional. Information about the paid media bought by the user; for "paid_media_payment" transactions only
   @JsonKey(name: 'paid_media')
-  final List<Map<String, dynamic>>? paidMedia;
+  final List<PaidMedia>? paidMedia;
 
   /// Optional. Bot-specified paid media payload. Can be available only for "paid_media_payment" transactions.
   @JsonKey(name: 'paid_media_payload')

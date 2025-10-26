@@ -15,7 +15,7 @@ class InlineQueryResultGame {
 
   /// Optional. Inline keyboard attached to the message
   @JsonKey(name: 'reply_markup')
-  final Map<String, dynamic>? replyMarkup;
+  final InlineKeyboardMarkup? replyMarkup;
 
   /// Constructs a [InlineQueryResultGame] instance.
   const InlineQueryResultGame({required this.type, required this.id, required this.gameShortName, this.replyMarkup});

@@ -5,7 +5,7 @@ part of '../telegram_api.dart';
 class InlineKeyboardMarkup {
   /// Array of button rows, each represented by an Array of InlineKeyboardButton objects
   @JsonKey(name: 'inline_keyboard')
-  final List<Map<String, dynamic>> inlineKeyboard;
+  final List<List<InlineKeyboardButton>> inlineKeyboard;
 
   /// Constructs a [InlineKeyboardMarkup] instance.
   const InlineKeyboardMarkup({required this.inlineKeyboard});

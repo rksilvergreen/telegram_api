@@ -8,7 +8,7 @@ class TransactionPartnerFragment {
 
   /// Optional. State of the transaction if the transaction is outgoing
   @JsonKey(name: 'withdrawal_state')
-  final Map<String, dynamic>? withdrawalState;
+  final RevenueWithdrawalState? withdrawalState;
 
   /// Constructs a [TransactionPartnerFragment] instance.
   const TransactionPartnerFragment({required this.type, this.withdrawalState});

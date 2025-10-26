@@ -29,11 +29,11 @@ class InlineQueryResultCachedVoice {
 
   /// Optional. Inline keyboard attached to the message
   @JsonKey(name: 'reply_markup')
-  final Map<String, dynamic>? replyMarkup;
+  final InlineKeyboardMarkup? replyMarkup;
 
   /// Optional. Content of the message to be sent instead of the voice message
   @JsonKey(name: 'input_message_content')
-  final Map<String, dynamic>? inputMessageContent;
+  final InputMessageContent? inputMessageContent;
 
   /// Constructs a [InlineQueryResultCachedVoice] instance.
   const InlineQueryResultCachedVoice({

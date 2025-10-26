@@ -19,7 +19,7 @@ class SharedUser {
   final String? username;
 
   /// Optional. Available sizes of the chat photo, if the photo was requested by the bot
-  final List<Map<String, dynamic>>? photo;
+  final List<PhotoSize>? photo;
 
   /// Constructs a [SharedUser] instance.
   const SharedUser({required this.userId, this.firstName, this.lastName, this.username, this.photo});

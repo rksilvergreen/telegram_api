@@ -15,7 +15,7 @@ class SuggestedPostPaid {
 
   /// Optional. The amount of Telegram Stars that was received by the channel; for payments in Telegram Stars only
   @JsonKey(name: 'star_amount')
-  final Map<String, dynamic>? starAmount;
+  final StarAmount? starAmount;
 
   /// Constructs a [SuggestedPostPaid] instance.
   const SuggestedPostPaid({required this.currency, this.suggestedPostMessage, this.amount, this.starAmount});

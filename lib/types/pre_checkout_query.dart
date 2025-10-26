@@ -26,7 +26,7 @@ class PreCheckoutQuery {
 
   /// Optional. Order information provided by the user
   @JsonKey(name: 'order_info')
-  final Map<String, dynamic>? orderInfo;
+  final OrderInfo? orderInfo;
 
   /// Constructs a [PreCheckoutQuery] instance.
   const PreCheckoutQuery({

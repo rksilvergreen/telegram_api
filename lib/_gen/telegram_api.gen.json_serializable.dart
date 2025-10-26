@@ -3506,7 +3506,9 @@ BusinessOpeningHours _$BusinessOpeningHoursFromJson(
 ) => BusinessOpeningHours(
   timeZoneName: json['time_zone_name'] as String,
   openingHours: (json['opening_hours'] as List<dynamic>)
-      .map((e) => e as Map<String, dynamic>)
+      .map(
+        (e) => BusinessOpeningHoursInterval.fromJson(e as Map<String, dynamic>),
+      )
       .toList(),
 );
 
@@ -3514,7 +3516,7 @@ Map<String, dynamic> _$BusinessOpeningHoursToJson(
   BusinessOpeningHours instance,
 ) => <String, dynamic>{
   'time_zone_name': instance.timeZoneName,
-  'opening_hours': instance.openingHours,
+  'opening_hours': instance.openingHours.map((e) => e.toJson()).toList(),
 };
 
 BusinessOpeningHoursInterval _$BusinessOpeningHoursIntervalFromJson(
@@ -3782,7 +3784,7 @@ ChatFullInfo _$ChatFullInfoFromJson(Map<String, dynamic> json) => ChatFullInfo(
       ? null
       : Chat.fromJson(json['parent_chat'] as Map<String, dynamic>),
   availableReactions: (json['available_reactions'] as List<dynamic>?)
-      ?.map((e) => e as Map<String, dynamic>)
+      ?.map((e) => ReactionType.fromJson(e as Map<String, dynamic>))
       .toList(),
   backgroundCustomEmojiId: json['background_custom_emoji_id'] as String?,
   profileAccentColorId: (json['profile_accent_color_id'] as num?)?.toInt(),
@@ -3844,7 +3846,9 @@ Map<String, dynamic> _$ChatFullInfoToJson(
   'business_opening_hours': instance.businessOpeningHours?.toJson(),
   'personal_chat': instance.personalChat?.toJson(),
   'parent_chat': instance.parentChat?.toJson(),
-  'available_reactions': instance.availableReactions,
+  'available_reactions': instance.availableReactions
+      ?.map((e) => e.toJson())
+      .toList(),
   'background_custom_emoji_id': instance.backgroundCustomEmojiId,
   'profile_accent_color_id': instance.profileAccentColorId,
   'profile_background_custom_emoji_id': instance.profileBackgroundCustomEmojiId,
@@ -3914,7 +3918,11 @@ ChatJoinRequest _$ChatJoinRequestFromJson(Map<String, dynamic> json) =>
       userChatId: (json['user_chat_id'] as num).toInt(),
       date: (json['date'] as num).toInt(),
       bio: json['bio'] as String?,
-      inviteLink: json['invite_link'] as Map<String, dynamic>?,
+      inviteLink: json['invite_link'] == null
+          ? null
+          : ChatInviteLink.fromJson(
+              json['invite_link'] as Map<String, dynamic>,
+            ),
     );
 
 Map<String, dynamic> _$ChatJoinRequestToJson(ChatJoinRequest instance) =>
@@ -3924,7 +3932,7 @@ Map<String, dynamic> _$ChatJoinRequestToJson(ChatJoinRequest instance) =>
       'user_chat_id': instance.userChatId,
       'date': instance.date,
       'bio': instance.bio,
-      'invite_link': instance.inviteLink,
+      'invite_link': instance.inviteLink?.toJson(),
     };
 
 ChatLocation _$ChatLocationFromJson(Map<String, dynamic> json) => ChatLocation(
@@ -4100,9 +4108,17 @@ ChatMemberUpdated _$ChatMemberUpdatedFromJson(Map<String, dynamic> json) =>
       chat: Chat.fromJson(json['chat'] as Map<String, dynamic>),
       from: User.fromJson(json['from'] as Map<String, dynamic>),
       date: (json['date'] as num).toInt(),
-      oldChatMember: json['old_chat_member'] as Map<String, dynamic>,
-      newChatMember: json['new_chat_member'] as Map<String, dynamic>,
-      inviteLink: json['invite_link'] as Map<String, dynamic>?,
+      oldChatMember: ChatMember.fromJson(
+        json['old_chat_member'] as Map<String, dynamic>,
+      ),
+      newChatMember: ChatMember.fromJson(
+        json['new_chat_member'] as Map<String, dynamic>,
+      ),
+      inviteLink: json['invite_link'] == null
+          ? null
+          : ChatInviteLink.fromJson(
+              json['invite_link'] as Map<String, dynamic>,
+            ),
       viaJoinRequest: json['via_join_request'] as bool?,
       viaChatFolderInviteLink: json['via_chat_folder_invite_link'] as bool?,
     );
@@ -4112,9 +4128,9 @@ Map<String, dynamic> _$ChatMemberUpdatedToJson(ChatMemberUpdated instance) =>
       'chat': instance.chat.toJson(),
       'from': instance.from.toJson(),
       'date': instance.date,
-      'old_chat_member': instance.oldChatMember,
-      'new_chat_member': instance.newChatMember,
-      'invite_link': instance.inviteLink,
+      'old_chat_member': instance.oldChatMember.toJson(),
+      'new_chat_member': instance.newChatMember.toJson(),
+      'invite_link': instance.inviteLink?.toJson(),
       'via_join_request': instance.viaJoinRequest,
       'via_chat_folder_invite_link': instance.viaChatFolderInviteLink,
     };
@@ -4175,7 +4191,7 @@ ChatShared _$ChatSharedFromJson(Map<String, dynamic> json) => ChatShared(
   title: json['title'] as String?,
   username: json['username'] as String?,
   photo: (json['photo'] as List<dynamic>?)
-      ?.map((e) => e as Map<String, dynamic>)
+      ?.map((e) => PhotoSize.fromJson(e as Map<String, dynamic>))
       .toList(),
 );
 
@@ -4185,13 +4201,13 @@ Map<String, dynamic> _$ChatSharedToJson(ChatShared instance) =>
       'chat_id': instance.chatId,
       'title': instance.title,
       'username': instance.username,
-      'photo': instance.photo,
+      'photo': instance.photo?.map((e) => e.toJson()).toList(),
     };
 
 Checklist _$ChecklistFromJson(Map<String, dynamic> json) => Checklist(
   title: json['title'] as String,
   tasks: (json['tasks'] as List<dynamic>)
-      .map((e) => e as Map<String, dynamic>)
+      .map((e) => ChecklistTask.fromJson(e as Map<String, dynamic>))
       .toList(),
   titleEntities: (json['title_entities'] as List<dynamic>?)
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
@@ -4203,7 +4219,7 @@ Checklist _$ChecklistFromJson(Map<String, dynamic> json) => Checklist(
 Map<String, dynamic> _$ChecklistToJson(Checklist instance) => <String, dynamic>{
   'title': instance.title,
   'title_entities': instance.titleEntities?.map((e) => e.toJson()).toList(),
-  'tasks': instance.tasks,
+  'tasks': instance.tasks.map((e) => e.toJson()).toList(),
   'others_can_add_tasks': instance.othersCanAddTasks,
   'others_can_mark_tasks_as_done': instance.othersCanMarkTasksAsDone,
 };
@@ -4233,7 +4249,7 @@ Map<String, dynamic> _$ChecklistTaskToJson(ChecklistTask instance) =>
 ChecklistTasksAdded _$ChecklistTasksAddedFromJson(Map<String, dynamic> json) =>
     ChecklistTasksAdded(
       tasks: (json['tasks'] as List<dynamic>)
-          .map((e) => e as Map<String, dynamic>)
+          .map((e) => ChecklistTask.fromJson(e as Map<String, dynamic>))
           .toList(),
       checklistMessage: json['checklist_message'] == null
           ? null
@@ -4244,7 +4260,7 @@ Map<String, dynamic> _$ChecklistTasksAddedToJson(
   ChecklistTasksAdded instance,
 ) => <String, dynamic>{
   'checklist_message': instance.checklistMessage?.toJson(),
-  'tasks': instance.tasks,
+  'tasks': instance.tasks.map((e) => e.toJson()).toList(),
 };
 
 ChecklistTasksDone _$ChecklistTasksDoneFromJson(Map<String, dynamic> json) =>
@@ -4392,15 +4408,19 @@ EncryptedPassportElement _$EncryptedPassportElementFromJson(
   phoneNumber: json['phone_number'] as String?,
   email: json['email'] as String?,
   files: (json['files'] as List<dynamic>?)
-      ?.map((e) => e as Map<String, dynamic>)
+      ?.map((e) => PassportFile.fromJson(e as Map<String, dynamic>))
       .toList(),
-  frontSide: json['front_side'] as Map<String, dynamic>?,
-  reverseSide: json['reverse_side'] as Map<String, dynamic>?,
+  frontSide: json['front_side'] == null
+      ? null
+      : PassportFile.fromJson(json['front_side'] as Map<String, dynamic>),
+  reverseSide: json['reverse_side'] == null
+      ? null
+      : PassportFile.fromJson(json['reverse_side'] as Map<String, dynamic>),
   selfie: json['selfie'] == null
       ? null
       : PassportFile.fromJson(json['selfie'] as Map<String, dynamic>),
   translation: (json['translation'] as List<dynamic>?)
-      ?.map((e) => e as Map<String, dynamic>)
+      ?.map((e) => PassportFile.fromJson(e as Map<String, dynamic>))
       .toList(),
 );
 
@@ -4411,11 +4431,11 @@ Map<String, dynamic> _$EncryptedPassportElementToJson(
   'data': instance.data,
   'phone_number': instance.phoneNumber,
   'email': instance.email,
-  'files': instance.files,
-  'front_side': instance.frontSide,
-  'reverse_side': instance.reverseSide,
+  'files': instance.files?.map((e) => e.toJson()).toList(),
+  'front_side': instance.frontSide?.toJson(),
+  'reverse_side': instance.reverseSide?.toJson(),
   'selfie': instance.selfie?.toJson(),
-  'translation': instance.translation,
+  'translation': instance.translation?.map((e) => e.toJson()).toList(),
   'hash': instance.hash,
 };
 
@@ -4426,7 +4446,11 @@ ExternalReplyInfo _$ExternalReplyInfoFromJson(Map<String, dynamic> json) =>
           ? null
           : Chat.fromJson(json['chat'] as Map<String, dynamic>),
       messageId: (json['message_id'] as num?)?.toInt(),
-      linkPreviewOptions: json['link_preview_options'] as Map<String, dynamic>?,
+      linkPreviewOptions: json['link_preview_options'] == null
+          ? null
+          : LinkPreviewOptions.fromJson(
+              json['link_preview_options'] as Map<String, dynamic>,
+            ),
       animation: json['animation'] == null
           ? null
           : Animation.fromJson(json['animation'] as Map<String, dynamic>),
@@ -4436,9 +4460,11 @@ ExternalReplyInfo _$ExternalReplyInfoFromJson(Map<String, dynamic> json) =>
       document: json['document'] == null
           ? null
           : Document.fromJson(json['document'] as Map<String, dynamic>),
-      paidMedia: json['paid_media'] as Map<String, dynamic>?,
+      paidMedia: json['paid_media'] == null
+          ? null
+          : PaidMediaInfo.fromJson(json['paid_media'] as Map<String, dynamic>),
       photo: (json['photo'] as List<dynamic>?)
-          ?.map((e) => e as Map<String, dynamic>)
+          ?.map((e) => PhotoSize.fromJson(e as Map<String, dynamic>))
           .toList(),
       sticker: json['sticker'] == null
           ? null
@@ -4449,7 +4475,9 @@ ExternalReplyInfo _$ExternalReplyInfoFromJson(Map<String, dynamic> json) =>
       video: json['video'] == null
           ? null
           : Video.fromJson(json['video'] as Map<String, dynamic>),
-      videoNote: json['video_note'] as Map<String, dynamic>?,
+      videoNote: json['video_note'] == null
+          ? null
+          : VideoNote.fromJson(json['video_note'] as Map<String, dynamic>),
       voice: json['voice'] == null
           ? null
           : Voice.fromJson(json['voice'] as Map<String, dynamic>),
@@ -4469,7 +4497,11 @@ ExternalReplyInfo _$ExternalReplyInfoFromJson(Map<String, dynamic> json) =>
       giveaway: json['giveaway'] == null
           ? null
           : Giveaway.fromJson(json['giveaway'] as Map<String, dynamic>),
-      giveawayWinners: json['giveaway_winners'] as Map<String, dynamic>?,
+      giveawayWinners: json['giveaway_winners'] == null
+          ? null
+          : GiveawayWinners.fromJson(
+              json['giveaway_winners'] as Map<String, dynamic>,
+            ),
       invoice: json['invoice'] == null
           ? null
           : Invoice.fromJson(json['invoice'] as Map<String, dynamic>),
@@ -4489,16 +4521,16 @@ Map<String, dynamic> _$ExternalReplyInfoToJson(ExternalReplyInfo instance) =>
       'origin': instance.origin.toJson(),
       'chat': instance.chat?.toJson(),
       'message_id': instance.messageId,
-      'link_preview_options': instance.linkPreviewOptions,
+      'link_preview_options': instance.linkPreviewOptions?.toJson(),
       'animation': instance.animation?.toJson(),
       'audio': instance.audio?.toJson(),
       'document': instance.document?.toJson(),
-      'paid_media': instance.paidMedia,
-      'photo': instance.photo,
+      'paid_media': instance.paidMedia?.toJson(),
+      'photo': instance.photo?.map((e) => e.toJson()).toList(),
       'sticker': instance.sticker?.toJson(),
       'story': instance.story?.toJson(),
       'video': instance.video?.toJson(),
-      'video_note': instance.videoNote,
+      'video_note': instance.videoNote?.toJson(),
       'voice': instance.voice?.toJson(),
       'has_media_spoiler': instance.hasMediaSpoiler,
       'checklist': instance.checklist?.toJson(),
@@ -4506,7 +4538,7 @@ Map<String, dynamic> _$ExternalReplyInfoToJson(ExternalReplyInfo instance) =>
       'dice': instance.dice?.toJson(),
       'game': instance.game?.toJson(),
       'giveaway': instance.giveaway?.toJson(),
-      'giveaway_winners': instance.giveawayWinners,
+      'giveaway_winners': instance.giveawayWinners?.toJson(),
       'invoice': instance.invoice?.toJson(),
       'location': instance.location?.toJson(),
       'poll': instance.poll?.toJson(),
@@ -4597,7 +4629,7 @@ Game _$GameFromJson(Map<String, dynamic> json) => Game(
   title: json['title'] as String,
   description: json['description'] as String,
   photo: (json['photo'] as List<dynamic>)
-      .map((e) => e as Map<String, dynamic>)
+      .map((e) => PhotoSize.fromJson(e as Map<String, dynamic>))
       .toList(),
   text: json['text'] as String?,
   textEntities: (json['text_entities'] as List<dynamic>?)
@@ -4611,7 +4643,7 @@ Game _$GameFromJson(Map<String, dynamic> json) => Game(
 Map<String, dynamic> _$GameToJson(Game instance) => <String, dynamic>{
   'title': instance.title,
   'description': instance.description,
-  'photo': instance.photo,
+  'photo': instance.photo.map((e) => e.toJson()).toList(),
   'text': instance.text,
   'text_entities': instance.textEntities?.map((e) => e.toJson()).toList(),
   'animation': instance.animation?.toJson(),
@@ -4696,12 +4728,12 @@ Map<String, dynamic> _$GiftInfoToJson(GiftInfo instance) => <String, dynamic>{
 
 Gifts _$GiftsFromJson(Map<String, dynamic> json) => Gifts(
   gifts: (json['gifts'] as List<dynamic>)
-      .map((e) => e as Map<String, dynamic>)
+      .map((e) => Gift.fromJson(e as Map<String, dynamic>))
       .toList(),
 );
 
 Map<String, dynamic> _$GiftsToJson(Gifts instance) => <String, dynamic>{
-  'gifts': instance.gifts,
+  'gifts': instance.gifts.map((e) => e.toJson()).toList(),
 };
 
 Giveaway _$GiveawayFromJson(Map<String, dynamic> json) => Giveaway(
@@ -4816,15 +4848,26 @@ InlineKeyboardButton _$InlineKeyboardButtonFromJson(
   text: json['text'] as String,
   url: json['url'] as String?,
   callbackData: json['callback_data'] as String?,
-  webApp: json['web_app'] as Map<String, dynamic>?,
-  loginUrl: json['login_url'] as Map<String, dynamic>?,
+  webApp: json['web_app'] == null
+      ? null
+      : WebAppInfo.fromJson(json['web_app'] as Map<String, dynamic>),
+  loginUrl: json['login_url'] == null
+      ? null
+      : LoginUrl.fromJson(json['login_url'] as Map<String, dynamic>),
   switchInlineQuery: json['switch_inline_query'] as String?,
   switchInlineQueryCurrentChat:
       json['switch_inline_query_current_chat'] as String?,
-  switchInlineQueryChosenChat:
-      json['switch_inline_query_chosen_chat'] as Map<String, dynamic>?,
-  copyText: json['copy_text'] as Map<String, dynamic>?,
-  callbackGame: json['callback_game'] as Map<String, dynamic>?,
+  switchInlineQueryChosenChat: json['switch_inline_query_chosen_chat'] == null
+      ? null
+      : SwitchInlineQueryChosenChat.fromJson(
+          json['switch_inline_query_chosen_chat'] as Map<String, dynamic>,
+        ),
+  copyText: json['copy_text'] == null
+      ? null
+      : CopyTextButton.fromJson(json['copy_text'] as Map<String, dynamic>),
+  callbackGame: json['callback_game'] == null
+      ? null
+      : CallbackGame.fromJson(json['callback_game'] as Map<String, dynamic>),
   pay: json['pay'] as bool?,
 );
 
@@ -4834,13 +4877,14 @@ Map<String, dynamic> _$InlineKeyboardButtonToJson(
   'text': instance.text,
   'url': instance.url,
   'callback_data': instance.callbackData,
-  'web_app': instance.webApp,
-  'login_url': instance.loginUrl,
+  'web_app': instance.webApp?.toJson(),
+  'login_url': instance.loginUrl?.toJson(),
   'switch_inline_query': instance.switchInlineQuery,
   'switch_inline_query_current_chat': instance.switchInlineQueryCurrentChat,
-  'switch_inline_query_chosen_chat': instance.switchInlineQueryChosenChat,
-  'copy_text': instance.copyText,
-  'callback_game': instance.callbackGame,
+  'switch_inline_query_chosen_chat': instance.switchInlineQueryChosenChat
+      ?.toJson(),
+  'copy_text': instance.copyText?.toJson(),
+  'callback_game': instance.callbackGame?.toJson(),
   'pay': instance.pay,
 };
 
@@ -4848,13 +4892,23 @@ InlineKeyboardMarkup _$InlineKeyboardMarkupFromJson(
   Map<String, dynamic> json,
 ) => InlineKeyboardMarkup(
   inlineKeyboard: (json['inline_keyboard'] as List<dynamic>)
-      .map((e) => e as Map<String, dynamic>)
+      .map(
+        (e) => (e as List<dynamic>)
+            .map(
+              (e) => InlineKeyboardButton.fromJson(e as Map<String, dynamic>),
+            )
+            .toList(),
+      )
       .toList(),
 );
 
 Map<String, dynamic> _$InlineKeyboardMarkupToJson(
   InlineKeyboardMarkup instance,
-) => <String, dynamic>{'inline_keyboard': instance.inlineKeyboard};
+) => <String, dynamic>{
+  'inline_keyboard': instance.inlineKeyboard
+      .map((e) => e.map((e) => e.toJson()).toList())
+      .toList(),
+};
 
 InlineQuery _$InlineQueryFromJson(Map<String, dynamic> json) => InlineQuery(
   id: json['id'] as String,
@@ -4889,8 +4943,14 @@ InlineQueryResultArticle _$InlineQueryResultArticleFromJson(
   type: json['type'] as String,
   id: json['id'] as String,
   title: json['title'] as String,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>,
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
+  inputMessageContent: InputMessageContent.fromJson(
+    json['input_message_content'] as Map<String, dynamic>,
+  ),
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
   url: json['url'] as String?,
   description: json['description'] as String?,
   thumbnailUrl: json['thumbnail_url'] as String?,
@@ -4904,8 +4964,8 @@ Map<String, dynamic> _$InlineQueryResultArticleToJson(
   'type': instance.type,
   'id': instance.id,
   'title': instance.title,
-  'input_message_content': instance.inputMessageContent,
-  'reply_markup': instance.replyMarkup,
+  'input_message_content': instance.inputMessageContent.toJson(),
+  'reply_markup': instance.replyMarkup?.toJson(),
   'url': instance.url,
   'description': instance.description,
   'thumbnail_url': instance.thumbnailUrl,
@@ -4927,8 +4987,16 @@ InlineQueryResultAudio _$InlineQueryResultAudioFromJson(
       .toList(),
   performer: json['performer'] as String?,
   audioDuration: (json['audio_duration'] as num?)?.toInt(),
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$InlineQueryResultAudioToJson(
@@ -4943,8 +5011,8 @@ Map<String, dynamic> _$InlineQueryResultAudioToJson(
   'caption_entities': instance.captionEntities?.map((e) => e.toJson()).toList(),
   'performer': instance.performer,
   'audio_duration': instance.audioDuration,
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
 };
 
 InlineQueryResultCachedAudio _$InlineQueryResultCachedAudioFromJson(
@@ -4958,8 +5026,16 @@ InlineQueryResultCachedAudio _$InlineQueryResultCachedAudioFromJson(
   captionEntities: (json['caption_entities'] as List<dynamic>?)
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
       .toList(),
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$InlineQueryResultCachedAudioToJson(
@@ -4971,8 +5047,8 @@ Map<String, dynamic> _$InlineQueryResultCachedAudioToJson(
   'caption': instance.caption,
   'parse_mode': instance.parseMode,
   'caption_entities': instance.captionEntities?.map((e) => e.toJson()).toList(),
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
 };
 
 InlineQueryResultCachedDocument _$InlineQueryResultCachedDocumentFromJson(
@@ -4988,8 +5064,16 @@ InlineQueryResultCachedDocument _$InlineQueryResultCachedDocumentFromJson(
   captionEntities: (json['caption_entities'] as List<dynamic>?)
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
       .toList(),
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$InlineQueryResultCachedDocumentToJson(
@@ -5003,8 +5087,8 @@ Map<String, dynamic> _$InlineQueryResultCachedDocumentToJson(
   'caption': instance.caption,
   'parse_mode': instance.parseMode,
   'caption_entities': instance.captionEntities?.map((e) => e.toJson()).toList(),
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
 };
 
 InlineQueryResultCachedGif _$InlineQueryResultCachedGifFromJson(
@@ -5020,8 +5104,16 @@ InlineQueryResultCachedGif _$InlineQueryResultCachedGifFromJson(
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
       .toList(),
   showCaptionAboveMedia: json['show_caption_above_media'] as bool?,
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$InlineQueryResultCachedGifToJson(
@@ -5035,8 +5127,8 @@ Map<String, dynamic> _$InlineQueryResultCachedGifToJson(
   'parse_mode': instance.parseMode,
   'caption_entities': instance.captionEntities?.map((e) => e.toJson()).toList(),
   'show_caption_above_media': instance.showCaptionAboveMedia,
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
 };
 
 InlineQueryResultCachedMpeg4Gif _$InlineQueryResultCachedMpeg4GifFromJson(
@@ -5052,8 +5144,16 @@ InlineQueryResultCachedMpeg4Gif _$InlineQueryResultCachedMpeg4GifFromJson(
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
       .toList(),
   showCaptionAboveMedia: json['show_caption_above_media'] as bool?,
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$InlineQueryResultCachedMpeg4GifToJson(
@@ -5067,8 +5167,8 @@ Map<String, dynamic> _$InlineQueryResultCachedMpeg4GifToJson(
   'parse_mode': instance.parseMode,
   'caption_entities': instance.captionEntities?.map((e) => e.toJson()).toList(),
   'show_caption_above_media': instance.showCaptionAboveMedia,
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
 };
 
 InlineQueryResultCachedPhoto _$InlineQueryResultCachedPhotoFromJson(
@@ -5085,8 +5185,16 @@ InlineQueryResultCachedPhoto _$InlineQueryResultCachedPhotoFromJson(
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
       .toList(),
   showCaptionAboveMedia: json['show_caption_above_media'] as bool?,
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$InlineQueryResultCachedPhotoToJson(
@@ -5101,8 +5209,8 @@ Map<String, dynamic> _$InlineQueryResultCachedPhotoToJson(
   'parse_mode': instance.parseMode,
   'caption_entities': instance.captionEntities?.map((e) => e.toJson()).toList(),
   'show_caption_above_media': instance.showCaptionAboveMedia,
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
 };
 
 InlineQueryResultCachedSticker _$InlineQueryResultCachedStickerFromJson(
@@ -5111,8 +5219,16 @@ InlineQueryResultCachedSticker _$InlineQueryResultCachedStickerFromJson(
   type: json['type'] as String,
   id: json['id'] as String,
   stickerFileId: json['sticker_file_id'] as String,
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$InlineQueryResultCachedStickerToJson(
@@ -5121,8 +5237,8 @@ Map<String, dynamic> _$InlineQueryResultCachedStickerToJson(
   'type': instance.type,
   'id': instance.id,
   'sticker_file_id': instance.stickerFileId,
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
 };
 
 InlineQueryResultCachedVideo _$InlineQueryResultCachedVideoFromJson(
@@ -5139,8 +5255,16 @@ InlineQueryResultCachedVideo _$InlineQueryResultCachedVideoFromJson(
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
       .toList(),
   showCaptionAboveMedia: json['show_caption_above_media'] as bool?,
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$InlineQueryResultCachedVideoToJson(
@@ -5155,8 +5279,8 @@ Map<String, dynamic> _$InlineQueryResultCachedVideoToJson(
   'parse_mode': instance.parseMode,
   'caption_entities': instance.captionEntities?.map((e) => e.toJson()).toList(),
   'show_caption_above_media': instance.showCaptionAboveMedia,
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
 };
 
 InlineQueryResultCachedVoice _$InlineQueryResultCachedVoiceFromJson(
@@ -5171,8 +5295,16 @@ InlineQueryResultCachedVoice _$InlineQueryResultCachedVoiceFromJson(
   captionEntities: (json['caption_entities'] as List<dynamic>?)
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
       .toList(),
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$InlineQueryResultCachedVoiceToJson(
@@ -5185,8 +5317,8 @@ Map<String, dynamic> _$InlineQueryResultCachedVoiceToJson(
   'caption': instance.caption,
   'parse_mode': instance.parseMode,
   'caption_entities': instance.captionEntities?.map((e) => e.toJson()).toList(),
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
 };
 
 InlineQueryResultContact _$InlineQueryResultContactFromJson(
@@ -5198,8 +5330,16 @@ InlineQueryResultContact _$InlineQueryResultContactFromJson(
   firstName: json['first_name'] as String,
   lastName: json['last_name'] as String?,
   vcard: json['vcard'] as String?,
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
   thumbnailUrl: json['thumbnail_url'] as String?,
   thumbnailWidth: (json['thumbnail_width'] as num?)?.toInt(),
   thumbnailHeight: (json['thumbnail_height'] as num?)?.toInt(),
@@ -5214,8 +5354,8 @@ Map<String, dynamic> _$InlineQueryResultContactToJson(
   'first_name': instance.firstName,
   'last_name': instance.lastName,
   'vcard': instance.vcard,
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
   'thumbnail_url': instance.thumbnailUrl,
   'thumbnail_width': instance.thumbnailWidth,
   'thumbnail_height': instance.thumbnailHeight,
@@ -5235,8 +5375,16 @@ InlineQueryResultDocument _$InlineQueryResultDocumentFromJson(
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
       .toList(),
   description: json['description'] as String?,
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
   thumbnailUrl: json['thumbnail_url'] as String?,
   thumbnailWidth: (json['thumbnail_width'] as num?)?.toInt(),
   thumbnailHeight: (json['thumbnail_height'] as num?)?.toInt(),
@@ -5254,8 +5402,8 @@ Map<String, dynamic> _$InlineQueryResultDocumentToJson(
   'document_url': instance.documentUrl,
   'mime_type': instance.mimeType,
   'description': instance.description,
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
   'thumbnail_url': instance.thumbnailUrl,
   'thumbnail_width': instance.thumbnailWidth,
   'thumbnail_height': instance.thumbnailHeight,
@@ -5267,7 +5415,11 @@ InlineQueryResultGame _$InlineQueryResultGameFromJson(
   type: json['type'] as String,
   id: json['id'] as String,
   gameShortName: json['game_short_name'] as String,
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$InlineQueryResultGameToJson(
@@ -5276,7 +5428,7 @@ Map<String, dynamic> _$InlineQueryResultGameToJson(
   'type': instance.type,
   'id': instance.id,
   'game_short_name': instance.gameShortName,
-  'reply_markup': instance.replyMarkup,
+  'reply_markup': instance.replyMarkup?.toJson(),
 };
 
 InlineQueryResultGif _$InlineQueryResultGifFromJson(
@@ -5297,8 +5449,16 @@ InlineQueryResultGif _$InlineQueryResultGifFromJson(
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
       .toList(),
   showCaptionAboveMedia: json['show_caption_above_media'] as bool?,
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$InlineQueryResultGifToJson(
@@ -5317,8 +5477,8 @@ Map<String, dynamic> _$InlineQueryResultGifToJson(
   'parse_mode': instance.parseMode,
   'caption_entities': instance.captionEntities?.map((e) => e.toJson()).toList(),
   'show_caption_above_media': instance.showCaptionAboveMedia,
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
 };
 
 InlineQueryResultLocation _$InlineQueryResultLocationFromJson(
@@ -5333,8 +5493,16 @@ InlineQueryResultLocation _$InlineQueryResultLocationFromJson(
   livePeriod: (json['live_period'] as num?)?.toInt(),
   heading: (json['heading'] as num?)?.toInt(),
   proximityAlertRadius: (json['proximity_alert_radius'] as num?)?.toInt(),
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
   thumbnailUrl: json['thumbnail_url'] as String?,
   thumbnailWidth: (json['thumbnail_width'] as num?)?.toInt(),
   thumbnailHeight: (json['thumbnail_height'] as num?)?.toInt(),
@@ -5352,8 +5520,8 @@ Map<String, dynamic> _$InlineQueryResultLocationToJson(
   'live_period': instance.livePeriod,
   'heading': instance.heading,
   'proximity_alert_radius': instance.proximityAlertRadius,
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
   'thumbnail_url': instance.thumbnailUrl,
   'thumbnail_width': instance.thumbnailWidth,
   'thumbnail_height': instance.thumbnailHeight,
@@ -5377,8 +5545,16 @@ InlineQueryResultMpeg4Gif _$InlineQueryResultMpeg4GifFromJson(
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
       .toList(),
   showCaptionAboveMedia: json['show_caption_above_media'] as bool?,
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$InlineQueryResultMpeg4GifToJson(
@@ -5397,8 +5573,8 @@ Map<String, dynamic> _$InlineQueryResultMpeg4GifToJson(
   'parse_mode': instance.parseMode,
   'caption_entities': instance.captionEntities?.map((e) => e.toJson()).toList(),
   'show_caption_above_media': instance.showCaptionAboveMedia,
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
 };
 
 InlineQueryResultPhoto _$InlineQueryResultPhotoFromJson(
@@ -5418,8 +5594,16 @@ InlineQueryResultPhoto _$InlineQueryResultPhotoFromJson(
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
       .toList(),
   showCaptionAboveMedia: json['show_caption_above_media'] as bool?,
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$InlineQueryResultPhotoToJson(
@@ -5437,8 +5621,8 @@ Map<String, dynamic> _$InlineQueryResultPhotoToJson(
   'parse_mode': instance.parseMode,
   'caption_entities': instance.captionEntities?.map((e) => e.toJson()).toList(),
   'show_caption_above_media': instance.showCaptionAboveMedia,
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
 };
 
 InlineQueryResultVenue _$InlineQueryResultVenueFromJson(
@@ -5454,8 +5638,16 @@ InlineQueryResultVenue _$InlineQueryResultVenueFromJson(
   foursquareType: json['foursquare_type'] as String?,
   googlePlaceId: json['google_place_id'] as String?,
   googlePlaceType: json['google_place_type'] as String?,
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
   thumbnailUrl: json['thumbnail_url'] as String?,
   thumbnailWidth: (json['thumbnail_width'] as num?)?.toInt(),
   thumbnailHeight: (json['thumbnail_height'] as num?)?.toInt(),
@@ -5474,8 +5666,8 @@ Map<String, dynamic> _$InlineQueryResultVenueToJson(
   'foursquare_type': instance.foursquareType,
   'google_place_id': instance.googlePlaceId,
   'google_place_type': instance.googlePlaceType,
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
   'thumbnail_url': instance.thumbnailUrl,
   'thumbnail_width': instance.thumbnailWidth,
   'thumbnail_height': instance.thumbnailHeight,
@@ -5500,8 +5692,16 @@ InlineQueryResultVideo _$InlineQueryResultVideoFromJson(
   videoHeight: (json['video_height'] as num?)?.toInt(),
   videoDuration: (json['video_duration'] as num?)?.toInt(),
   description: json['description'] as String?,
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$InlineQueryResultVideoToJson(
@@ -5521,8 +5721,8 @@ Map<String, dynamic> _$InlineQueryResultVideoToJson(
   'video_height': instance.videoHeight,
   'video_duration': instance.videoDuration,
   'description': instance.description,
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
 };
 
 InlineQueryResultVoice _$InlineQueryResultVoiceFromJson(
@@ -5538,8 +5738,16 @@ InlineQueryResultVoice _$InlineQueryResultVoiceFromJson(
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
       .toList(),
   voiceDuration: (json['voice_duration'] as num?)?.toInt(),
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
-  inputMessageContent: json['input_message_content'] as Map<String, dynamic>?,
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
+  inputMessageContent: json['input_message_content'] == null
+      ? null
+      : InputMessageContent.fromJson(
+          json['input_message_content'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$InlineQueryResultVoiceToJson(
@@ -5553,15 +5761,17 @@ Map<String, dynamic> _$InlineQueryResultVoiceToJson(
   'parse_mode': instance.parseMode,
   'caption_entities': instance.captionEntities?.map((e) => e.toJson()).toList(),
   'voice_duration': instance.voiceDuration,
-  'reply_markup': instance.replyMarkup,
-  'input_message_content': instance.inputMessageContent,
+  'reply_markup': instance.replyMarkup?.toJson(),
+  'input_message_content': instance.inputMessageContent?.toJson(),
 };
 
 InlineQueryResultsButton _$InlineQueryResultsButtonFromJson(
   Map<String, dynamic> json,
 ) => InlineQueryResultsButton(
   text: json['text'] as String,
-  webApp: json['web_app'] as Map<String, dynamic>?,
+  webApp: json['web_app'] == null
+      ? null
+      : WebAppInfo.fromJson(json['web_app'] as Map<String, dynamic>),
   startParameter: json['start_parameter'] as String?,
 );
 
@@ -5569,7 +5779,7 @@ Map<String, dynamic> _$InlineQueryResultsButtonToJson(
   InlineQueryResultsButton instance,
 ) => <String, dynamic>{
   'text': instance.text,
-  'web_app': instance.webApp,
+  'web_app': instance.webApp?.toJson(),
   'start_parameter': instance.startParameter,
 };
 
@@ -5577,7 +5787,7 @@ InputChecklist _$InputChecklistFromJson(Map<String, dynamic> json) =>
     InputChecklist(
       title: json['title'] as String,
       tasks: (json['tasks'] as List<dynamic>)
-          .map((e) => e as Map<String, dynamic>)
+          .map((e) => InputChecklistTask.fromJson(e as Map<String, dynamic>))
           .toList(),
       parseMode: json['parse_mode'] as String?,
       titleEntities: (json['title_entities'] as List<dynamic>?)
@@ -5592,7 +5802,7 @@ Map<String, dynamic> _$InputChecklistToJson(InputChecklist instance) =>
       'title': instance.title,
       'parse_mode': instance.parseMode,
       'title_entities': instance.titleEntities?.map((e) => e.toJson()).toList(),
-      'tasks': instance.tasks,
+      'tasks': instance.tasks.map((e) => e.toJson()).toList(),
       'others_can_add_tasks': instance.othersCanAddTasks,
       'others_can_mark_tasks_as_done': instance.othersCanMarkTasksAsDone,
     };
@@ -5646,7 +5856,7 @@ InputInvoiceMessageContent _$InputInvoiceMessageContentFromJson(
   payload: json['payload'] as String,
   currency: json['currency'] as String,
   prices: (json['prices'] as List<dynamic>)
-      .map((e) => e as Map<String, dynamic>)
+      .map((e) => LabeledPrice.fromJson(e as Map<String, dynamic>))
       .toList(),
   providerToken: json['provider_token'] as String?,
   maxTipAmount: (json['max_tip_amount'] as num?)?.toInt(),
@@ -5675,7 +5885,7 @@ Map<String, dynamic> _$InputInvoiceMessageContentToJson(
   'payload': instance.payload,
   'provider_token': instance.providerToken,
   'currency': instance.currency,
-  'prices': instance.prices,
+  'prices': instance.prices.map((e) => e.toJson()).toList(),
   'max_tip_amount': instance.maxTipAmount,
   'suggested_tip_amounts': instance.suggestedTipAmounts,
   'provider_data': instance.providerData,
@@ -5976,7 +6186,9 @@ InputSticker _$InputStickerFromJson(Map<String, dynamic> json) => InputSticker(
   emojiList: (json['emoji_list'] as List<dynamic>)
       .map((e) => e as String)
       .toList(),
-  maskPosition: json['mask_position'] as Map<String, dynamic>?,
+  maskPosition: json['mask_position'] == null
+      ? null
+      : MaskPosition.fromJson(json['mask_position'] as Map<String, dynamic>),
   keywords: (json['keywords'] as List<dynamic>?)
       ?.map((e) => e as String)
       .toList(),
@@ -5987,7 +6199,7 @@ Map<String, dynamic> _$InputStickerToJson(InputSticker instance) =>
       'sticker': instance.sticker,
       'format': instance.format,
       'emoji_list': instance.emojiList,
-      'mask_position': instance.maskPosition,
+      'mask_position': instance.maskPosition?.toJson(),
       'keywords': instance.keywords,
     };
 
@@ -6036,7 +6248,11 @@ InputTextMessageContent _$InputTextMessageContentFromJson(
   entities: (json['entities'] as List<dynamic>?)
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
       .toList(),
-  linkPreviewOptions: json['link_preview_options'] as Map<String, dynamic>?,
+  linkPreviewOptions: json['link_preview_options'] == null
+      ? null
+      : LinkPreviewOptions.fromJson(
+          json['link_preview_options'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$InputTextMessageContentToJson(
@@ -6045,7 +6261,7 @@ Map<String, dynamic> _$InputTextMessageContentToJson(
   'message_text': instance.messageText,
   'parse_mode': instance.parseMode,
   'entities': instance.entities?.map((e) => e.toJson()).toList(),
-  'link_preview_options': instance.linkPreviewOptions,
+  'link_preview_options': instance.linkPreviewOptions?.toJson(),
 };
 
 InputVenueMessageContent _$InputVenueMessageContentFromJson(
@@ -6093,23 +6309,37 @@ Map<String, dynamic> _$InvoiceToJson(Invoice instance) => <String, dynamic>{
 KeyboardButton _$KeyboardButtonFromJson(Map<String, dynamic> json) =>
     KeyboardButton(
       text: json['text'] as String,
-      requestUsers: json['request_users'] as Map<String, dynamic>?,
-      requestChat: json['request_chat'] as Map<String, dynamic>?,
+      requestUsers: json['request_users'] == null
+          ? null
+          : KeyboardButtonRequestUsers.fromJson(
+              json['request_users'] as Map<String, dynamic>,
+            ),
+      requestChat: json['request_chat'] == null
+          ? null
+          : KeyboardButtonRequestChat.fromJson(
+              json['request_chat'] as Map<String, dynamic>,
+            ),
       requestContact: json['request_contact'] as bool?,
       requestLocation: json['request_location'] as bool?,
-      requestPoll: json['request_poll'] as Map<String, dynamic>?,
-      webApp: json['web_app'] as Map<String, dynamic>?,
+      requestPoll: json['request_poll'] == null
+          ? null
+          : KeyboardButtonPollType.fromJson(
+              json['request_poll'] as Map<String, dynamic>,
+            ),
+      webApp: json['web_app'] == null
+          ? null
+          : WebAppInfo.fromJson(json['web_app'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$KeyboardButtonToJson(KeyboardButton instance) =>
     <String, dynamic>{
       'text': instance.text,
-      'request_users': instance.requestUsers,
-      'request_chat': instance.requestChat,
+      'request_users': instance.requestUsers?.toJson(),
+      'request_chat': instance.requestChat?.toJson(),
       'request_contact': instance.requestContact,
       'request_location': instance.requestLocation,
-      'request_poll': instance.requestPoll,
-      'web_app': instance.webApp,
+      'request_poll': instance.requestPoll?.toJson(),
+      'web_app': instance.webApp?.toJson(),
     };
 
 KeyboardButtonPollType _$KeyboardButtonPollTypeFromJson(
@@ -6128,10 +6358,16 @@ KeyboardButtonRequestChat _$KeyboardButtonRequestChatFromJson(
   chatIsForum: json['chat_is_forum'] as bool?,
   chatHasUsername: json['chat_has_username'] as bool?,
   chatIsCreated: json['chat_is_created'] as bool?,
-  userAdministratorRights:
-      json['user_administrator_rights'] as Map<String, dynamic>?,
-  botAdministratorRights:
-      json['bot_administrator_rights'] as Map<String, dynamic>?,
+  userAdministratorRights: json['user_administrator_rights'] == null
+      ? null
+      : ChatAdministratorRights.fromJson(
+          json['user_administrator_rights'] as Map<String, dynamic>,
+        ),
+  botAdministratorRights: json['bot_administrator_rights'] == null
+      ? null
+      : ChatAdministratorRights.fromJson(
+          json['bot_administrator_rights'] as Map<String, dynamic>,
+        ),
   botIsMember: json['bot_is_member'] as bool?,
   requestTitle: json['request_title'] as bool?,
   requestUsername: json['request_username'] as bool?,
@@ -6146,8 +6382,8 @@ Map<String, dynamic> _$KeyboardButtonRequestChatToJson(
   'chat_is_forum': instance.chatIsForum,
   'chat_has_username': instance.chatHasUsername,
   'chat_is_created': instance.chatIsCreated,
-  'user_administrator_rights': instance.userAdministratorRights,
-  'bot_administrator_rights': instance.botAdministratorRights,
+  'user_administrator_rights': instance.userAdministratorRights?.toJson(),
+  'bot_administrator_rights': instance.botAdministratorRights?.toJson(),
   'bot_is_member': instance.botIsMember,
   'request_title': instance.requestTitle,
   'request_username': instance.requestUsername,
@@ -6296,14 +6532,14 @@ MenuButtonWebApp _$MenuButtonWebAppFromJson(Map<String, dynamic> json) =>
     MenuButtonWebApp(
       type: json['type'] as String,
       text: json['text'] as String,
-      webApp: json['web_app'] as Map<String, dynamic>,
+      webApp: WebAppInfo.fromJson(json['web_app'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$MenuButtonWebAppToJson(MenuButtonWebApp instance) =>
     <String, dynamic>{
       'type': instance.type,
       'text': instance.text,
-      'web_app': instance.webApp,
+      'web_app': instance.webApp.toJson(),
     };
 
 Message _$MessageFromJson(Map<String, dynamic> json) => Message(
@@ -6311,7 +6547,11 @@ Message _$MessageFromJson(Map<String, dynamic> json) => Message(
   date: (json['date'] as num).toInt(),
   chat: Chat.fromJson(json['chat'] as Map<String, dynamic>),
   messageThreadId: (json['message_thread_id'] as num?)?.toInt(),
-  directMessagesTopic: json['direct_messages_topic'] as Map<String, dynamic>?,
+  directMessagesTopic: json['direct_messages_topic'] == null
+      ? null
+      : DirectMessagesTopic.fromJson(
+          json['direct_messages_topic'] as Map<String, dynamic>,
+        ),
   from: json['from'] == null
       ? null
       : User.fromJson(json['from'] as Map<String, dynamic>),
@@ -6323,17 +6563,25 @@ Message _$MessageFromJson(Map<String, dynamic> json) => Message(
       ? null
       : User.fromJson(json['sender_business_bot'] as Map<String, dynamic>),
   businessConnectionId: json['business_connection_id'] as String?,
-  forwardOrigin: json['forward_origin'] as Map<String, dynamic>?,
+  forwardOrigin: json['forward_origin'] == null
+      ? null
+      : MessageOrigin.fromJson(json['forward_origin'] as Map<String, dynamic>),
   isTopicMessage: json['is_topic_message'] as bool?,
   isAutomaticForward: json['is_automatic_forward'] as bool?,
   replyToMessage: json['reply_to_message'] == null
       ? null
       : Message.fromJson(json['reply_to_message'] as Map<String, dynamic>),
-  externalReply: json['external_reply'] as Map<String, dynamic>?,
+  externalReply: json['external_reply'] == null
+      ? null
+      : ExternalReplyInfo.fromJson(
+          json['external_reply'] as Map<String, dynamic>,
+        ),
   quote: json['quote'] == null
       ? null
       : TextQuote.fromJson(json['quote'] as Map<String, dynamic>),
-  replyToStory: json['reply_to_story'] as Map<String, dynamic>?,
+  replyToStory: json['reply_to_story'] == null
+      ? null
+      : Story.fromJson(json['reply_to_story'] as Map<String, dynamic>),
   replyToChecklistTaskId: (json['reply_to_checklist_task_id'] as num?)?.toInt(),
   viaBot: json['via_bot'] == null
       ? null
@@ -6349,8 +6597,16 @@ Message _$MessageFromJson(Map<String, dynamic> json) => Message(
   entities: (json['entities'] as List<dynamic>?)
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
       .toList(),
-  linkPreviewOptions: json['link_preview_options'] as Map<String, dynamic>?,
-  suggestedPostInfo: json['suggested_post_info'] as Map<String, dynamic>?,
+  linkPreviewOptions: json['link_preview_options'] == null
+      ? null
+      : LinkPreviewOptions.fromJson(
+          json['link_preview_options'] as Map<String, dynamic>,
+        ),
+  suggestedPostInfo: json['suggested_post_info'] == null
+      ? null
+      : SuggestedPostInfo.fromJson(
+          json['suggested_post_info'] as Map<String, dynamic>,
+        ),
   effectId: json['effect_id'] as String?,
   animation: json['animation'] == null
       ? null
@@ -6361,9 +6617,11 @@ Message _$MessageFromJson(Map<String, dynamic> json) => Message(
   document: json['document'] == null
       ? null
       : Document.fromJson(json['document'] as Map<String, dynamic>),
-  paidMedia: json['paid_media'] as Map<String, dynamic>?,
+  paidMedia: json['paid_media'] == null
+      ? null
+      : PaidMediaInfo.fromJson(json['paid_media'] as Map<String, dynamic>),
   photo: (json['photo'] as List<dynamic>?)
-      ?.map((e) => e as Map<String, dynamic>)
+      ?.map((e) => PhotoSize.fromJson(e as Map<String, dynamic>))
       .toList(),
   sticker: json['sticker'] == null
       ? null
@@ -6374,7 +6632,9 @@ Message _$MessageFromJson(Map<String, dynamic> json) => Message(
   video: json['video'] == null
       ? null
       : Video.fromJson(json['video'] as Map<String, dynamic>),
-  videoNote: json['video_note'] as Map<String, dynamic>?,
+  videoNote: json['video_note'] == null
+      ? null
+      : VideoNote.fromJson(json['video_note'] as Map<String, dynamic>),
   voice: json['voice'] == null
       ? null
       : Voice.fromJson(json['voice'] as Map<String, dynamic>),
@@ -6413,77 +6673,199 @@ Message _$MessageFromJson(Map<String, dynamic> json) => Message(
       : User.fromJson(json['left_chat_member'] as Map<String, dynamic>),
   newChatTitle: json['new_chat_title'] as String?,
   newChatPhoto: (json['new_chat_photo'] as List<dynamic>?)
-      ?.map((e) => e as Map<String, dynamic>)
+      ?.map((e) => PhotoSize.fromJson(e as Map<String, dynamic>))
       .toList(),
   deleteChatPhoto: json['delete_chat_photo'] as bool?,
   groupChatCreated: json['group_chat_created'] as bool?,
   supergroupChatCreated: json['supergroup_chat_created'] as bool?,
   channelChatCreated: json['channel_chat_created'] as bool?,
   messageAutoDeleteTimerChanged:
-      json['message_auto_delete_timer_changed'] as Map<String, dynamic>?,
+      json['message_auto_delete_timer_changed'] == null
+      ? null
+      : MessageAutoDeleteTimerChanged.fromJson(
+          json['message_auto_delete_timer_changed'] as Map<String, dynamic>,
+        ),
   migrateToChatId: (json['migrate_to_chat_id'] as num?)?.toInt(),
   migrateFromChatId: (json['migrate_from_chat_id'] as num?)?.toInt(),
-  pinnedMessage: json['pinned_message'] as Map<String, dynamic>?,
+  pinnedMessage: json['pinned_message'] == null
+      ? null
+      : MaybeInaccessibleMessage.fromJson(
+          json['pinned_message'] as Map<String, dynamic>,
+        ),
   invoice: json['invoice'] == null
       ? null
       : Invoice.fromJson(json['invoice'] as Map<String, dynamic>),
-  successfulPayment: json['successful_payment'] as Map<String, dynamic>?,
-  refundedPayment: json['refunded_payment'] as Map<String, dynamic>?,
-  usersShared: json['users_shared'] as Map<String, dynamic>?,
-  chatShared: json['chat_shared'] as Map<String, dynamic>?,
+  successfulPayment: json['successful_payment'] == null
+      ? null
+      : SuccessfulPayment.fromJson(
+          json['successful_payment'] as Map<String, dynamic>,
+        ),
+  refundedPayment: json['refunded_payment'] == null
+      ? null
+      : RefundedPayment.fromJson(
+          json['refunded_payment'] as Map<String, dynamic>,
+        ),
+  usersShared: json['users_shared'] == null
+      ? null
+      : UsersShared.fromJson(json['users_shared'] as Map<String, dynamic>),
+  chatShared: json['chat_shared'] == null
+      ? null
+      : ChatShared.fromJson(json['chat_shared'] as Map<String, dynamic>),
   gift: json['gift'] == null
       ? null
       : GiftInfo.fromJson(json['gift'] as Map<String, dynamic>),
-  uniqueGift: json['unique_gift'] as Map<String, dynamic>?,
+  uniqueGift: json['unique_gift'] == null
+      ? null
+      : UniqueGiftInfo.fromJson(json['unique_gift'] as Map<String, dynamic>),
   connectedWebsite: json['connected_website'] as String?,
-  writeAccessAllowed: json['write_access_allowed'] as Map<String, dynamic>?,
-  passportData: json['passport_data'] as Map<String, dynamic>?,
-  proximityAlertTriggered:
-      json['proximity_alert_triggered'] as Map<String, dynamic>?,
-  boostAdded: json['boost_added'] as Map<String, dynamic>?,
-  chatBackgroundSet: json['chat_background_set'] as Map<String, dynamic>?,
-  checklistTasksDone: json['checklist_tasks_done'] as Map<String, dynamic>?,
-  checklistTasksAdded: json['checklist_tasks_added'] as Map<String, dynamic>?,
-  directMessagePriceChanged:
-      json['direct_message_price_changed'] as Map<String, dynamic>?,
-  forumTopicCreated: json['forum_topic_created'] as Map<String, dynamic>?,
-  forumTopicEdited: json['forum_topic_edited'] as Map<String, dynamic>?,
-  forumTopicClosed: json['forum_topic_closed'] as Map<String, dynamic>?,
-  forumTopicReopened: json['forum_topic_reopened'] as Map<String, dynamic>?,
-  generalForumTopicHidden:
-      json['general_forum_topic_hidden'] as Map<String, dynamic>?,
-  generalForumTopicUnhidden:
-      json['general_forum_topic_unhidden'] as Map<String, dynamic>?,
-  giveawayCreated: json['giveaway_created'] as Map<String, dynamic>?,
+  writeAccessAllowed: json['write_access_allowed'] == null
+      ? null
+      : WriteAccessAllowed.fromJson(
+          json['write_access_allowed'] as Map<String, dynamic>,
+        ),
+  passportData: json['passport_data'] == null
+      ? null
+      : PassportData.fromJson(json['passport_data'] as Map<String, dynamic>),
+  proximityAlertTriggered: json['proximity_alert_triggered'] == null
+      ? null
+      : ProximityAlertTriggered.fromJson(
+          json['proximity_alert_triggered'] as Map<String, dynamic>,
+        ),
+  boostAdded: json['boost_added'] == null
+      ? null
+      : ChatBoostAdded.fromJson(json['boost_added'] as Map<String, dynamic>),
+  chatBackgroundSet: json['chat_background_set'] == null
+      ? null
+      : ChatBackground.fromJson(
+          json['chat_background_set'] as Map<String, dynamic>,
+        ),
+  checklistTasksDone: json['checklist_tasks_done'] == null
+      ? null
+      : ChecklistTasksDone.fromJson(
+          json['checklist_tasks_done'] as Map<String, dynamic>,
+        ),
+  checklistTasksAdded: json['checklist_tasks_added'] == null
+      ? null
+      : ChecklistTasksAdded.fromJson(
+          json['checklist_tasks_added'] as Map<String, dynamic>,
+        ),
+  directMessagePriceChanged: json['direct_message_price_changed'] == null
+      ? null
+      : DirectMessagePriceChanged.fromJson(
+          json['direct_message_price_changed'] as Map<String, dynamic>,
+        ),
+  forumTopicCreated: json['forum_topic_created'] == null
+      ? null
+      : ForumTopicCreated.fromJson(
+          json['forum_topic_created'] as Map<String, dynamic>,
+        ),
+  forumTopicEdited: json['forum_topic_edited'] == null
+      ? null
+      : ForumTopicEdited.fromJson(
+          json['forum_topic_edited'] as Map<String, dynamic>,
+        ),
+  forumTopicClosed: json['forum_topic_closed'] == null
+      ? null
+      : ForumTopicClosed.fromJson(
+          json['forum_topic_closed'] as Map<String, dynamic>,
+        ),
+  forumTopicReopened: json['forum_topic_reopened'] == null
+      ? null
+      : ForumTopicReopened.fromJson(
+          json['forum_topic_reopened'] as Map<String, dynamic>,
+        ),
+  generalForumTopicHidden: json['general_forum_topic_hidden'] == null
+      ? null
+      : GeneralForumTopicHidden.fromJson(
+          json['general_forum_topic_hidden'] as Map<String, dynamic>,
+        ),
+  generalForumTopicUnhidden: json['general_forum_topic_unhidden'] == null
+      ? null
+      : GeneralForumTopicUnhidden.fromJson(
+          json['general_forum_topic_unhidden'] as Map<String, dynamic>,
+        ),
+  giveawayCreated: json['giveaway_created'] == null
+      ? null
+      : GiveawayCreated.fromJson(
+          json['giveaway_created'] as Map<String, dynamic>,
+        ),
   giveaway: json['giveaway'] == null
       ? null
       : Giveaway.fromJson(json['giveaway'] as Map<String, dynamic>),
-  giveawayWinners: json['giveaway_winners'] as Map<String, dynamic>?,
-  giveawayCompleted: json['giveaway_completed'] as Map<String, dynamic>?,
-  paidMessagePriceChanged:
-      json['paid_message_price_changed'] as Map<String, dynamic>?,
-  suggestedPostApproved:
-      json['suggested_post_approved'] as Map<String, dynamic>?,
-  suggestedPostApprovalFailed:
-      json['suggested_post_approval_failed'] as Map<String, dynamic>?,
-  suggestedPostDeclined:
-      json['suggested_post_declined'] as Map<String, dynamic>?,
-  suggestedPostPaid: json['suggested_post_paid'] as Map<String, dynamic>?,
-  suggestedPostRefunded:
-      json['suggested_post_refunded'] as Map<String, dynamic>?,
-  videoChatScheduled: json['video_chat_scheduled'] as Map<String, dynamic>?,
-  videoChatStarted: json['video_chat_started'] as Map<String, dynamic>?,
-  videoChatEnded: json['video_chat_ended'] as Map<String, dynamic>?,
-  videoChatParticipantsInvited:
-      json['video_chat_participants_invited'] as Map<String, dynamic>?,
-  webAppData: json['web_app_data'] as Map<String, dynamic>?,
-  replyMarkup: json['reply_markup'] as Map<String, dynamic>?,
+  giveawayWinners: json['giveaway_winners'] == null
+      ? null
+      : GiveawayWinners.fromJson(
+          json['giveaway_winners'] as Map<String, dynamic>,
+        ),
+  giveawayCompleted: json['giveaway_completed'] == null
+      ? null
+      : GiveawayCompleted.fromJson(
+          json['giveaway_completed'] as Map<String, dynamic>,
+        ),
+  paidMessagePriceChanged: json['paid_message_price_changed'] == null
+      ? null
+      : PaidMessagePriceChanged.fromJson(
+          json['paid_message_price_changed'] as Map<String, dynamic>,
+        ),
+  suggestedPostApproved: json['suggested_post_approved'] == null
+      ? null
+      : SuggestedPostApproved.fromJson(
+          json['suggested_post_approved'] as Map<String, dynamic>,
+        ),
+  suggestedPostApprovalFailed: json['suggested_post_approval_failed'] == null
+      ? null
+      : SuggestedPostApprovalFailed.fromJson(
+          json['suggested_post_approval_failed'] as Map<String, dynamic>,
+        ),
+  suggestedPostDeclined: json['suggested_post_declined'] == null
+      ? null
+      : SuggestedPostDeclined.fromJson(
+          json['suggested_post_declined'] as Map<String, dynamic>,
+        ),
+  suggestedPostPaid: json['suggested_post_paid'] == null
+      ? null
+      : SuggestedPostPaid.fromJson(
+          json['suggested_post_paid'] as Map<String, dynamic>,
+        ),
+  suggestedPostRefunded: json['suggested_post_refunded'] == null
+      ? null
+      : SuggestedPostRefunded.fromJson(
+          json['suggested_post_refunded'] as Map<String, dynamic>,
+        ),
+  videoChatScheduled: json['video_chat_scheduled'] == null
+      ? null
+      : VideoChatScheduled.fromJson(
+          json['video_chat_scheduled'] as Map<String, dynamic>,
+        ),
+  videoChatStarted: json['video_chat_started'] == null
+      ? null
+      : VideoChatStarted.fromJson(
+          json['video_chat_started'] as Map<String, dynamic>,
+        ),
+  videoChatEnded: json['video_chat_ended'] == null
+      ? null
+      : VideoChatEnded.fromJson(
+          json['video_chat_ended'] as Map<String, dynamic>,
+        ),
+  videoChatParticipantsInvited: json['video_chat_participants_invited'] == null
+      ? null
+      : VideoChatParticipantsInvited.fromJson(
+          json['video_chat_participants_invited'] as Map<String, dynamic>,
+        ),
+  webAppData: json['web_app_data'] == null
+      ? null
+      : WebAppData.fromJson(json['web_app_data'] as Map<String, dynamic>),
+  replyMarkup: json['reply_markup'] == null
+      ? null
+      : InlineKeyboardMarkup.fromJson(
+          json['reply_markup'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$MessageToJson(Message instance) => <String, dynamic>{
   'message_id': instance.messageId,
   'message_thread_id': instance.messageThreadId,
-  'direct_messages_topic': instance.directMessagesTopic,
+  'direct_messages_topic': instance.directMessagesTopic?.toJson(),
   'from': instance.from?.toJson(),
   'sender_chat': instance.senderChat?.toJson(),
   'sender_boost_count': instance.senderBoostCount,
@@ -6491,13 +6873,13 @@ Map<String, dynamic> _$MessageToJson(Message instance) => <String, dynamic>{
   'date': instance.date,
   'business_connection_id': instance.businessConnectionId,
   'chat': instance.chat.toJson(),
-  'forward_origin': instance.forwardOrigin,
+  'forward_origin': instance.forwardOrigin?.toJson(),
   'is_topic_message': instance.isTopicMessage,
   'is_automatic_forward': instance.isAutomaticForward,
   'reply_to_message': instance.replyToMessage?.toJson(),
-  'external_reply': instance.externalReply,
+  'external_reply': instance.externalReply?.toJson(),
   'quote': instance.quote?.toJson(),
-  'reply_to_story': instance.replyToStory,
+  'reply_to_story': instance.replyToStory?.toJson(),
   'reply_to_checklist_task_id': instance.replyToChecklistTaskId,
   'via_bot': instance.viaBot?.toJson(),
   'edit_date': instance.editDate,
@@ -6509,18 +6891,18 @@ Map<String, dynamic> _$MessageToJson(Message instance) => <String, dynamic>{
   'paid_star_count': instance.paidStarCount,
   'text': instance.text,
   'entities': instance.entities?.map((e) => e.toJson()).toList(),
-  'link_preview_options': instance.linkPreviewOptions,
-  'suggested_post_info': instance.suggestedPostInfo,
+  'link_preview_options': instance.linkPreviewOptions?.toJson(),
+  'suggested_post_info': instance.suggestedPostInfo?.toJson(),
   'effect_id': instance.effectId,
   'animation': instance.animation?.toJson(),
   'audio': instance.audio?.toJson(),
   'document': instance.document?.toJson(),
-  'paid_media': instance.paidMedia,
-  'photo': instance.photo,
+  'paid_media': instance.paidMedia?.toJson(),
+  'photo': instance.photo?.map((e) => e.toJson()).toList(),
   'sticker': instance.sticker?.toJson(),
   'story': instance.story?.toJson(),
   'video': instance.video?.toJson(),
-  'video_note': instance.videoNote,
+  'video_note': instance.videoNote?.toJson(),
   'voice': instance.voice?.toJson(),
   'caption': instance.caption,
   'caption_entities': instance.captionEntities?.map((e) => e.toJson()).toList(),
@@ -6536,53 +6918,56 @@ Map<String, dynamic> _$MessageToJson(Message instance) => <String, dynamic>{
   'new_chat_members': instance.newChatMembers?.map((e) => e.toJson()).toList(),
   'left_chat_member': instance.leftChatMember?.toJson(),
   'new_chat_title': instance.newChatTitle,
-  'new_chat_photo': instance.newChatPhoto,
+  'new_chat_photo': instance.newChatPhoto?.map((e) => e.toJson()).toList(),
   'delete_chat_photo': instance.deleteChatPhoto,
   'group_chat_created': instance.groupChatCreated,
   'supergroup_chat_created': instance.supergroupChatCreated,
   'channel_chat_created': instance.channelChatCreated,
-  'message_auto_delete_timer_changed': instance.messageAutoDeleteTimerChanged,
+  'message_auto_delete_timer_changed': instance.messageAutoDeleteTimerChanged
+      ?.toJson(),
   'migrate_to_chat_id': instance.migrateToChatId,
   'migrate_from_chat_id': instance.migrateFromChatId,
-  'pinned_message': instance.pinnedMessage,
+  'pinned_message': instance.pinnedMessage?.toJson(),
   'invoice': instance.invoice?.toJson(),
-  'successful_payment': instance.successfulPayment,
-  'refunded_payment': instance.refundedPayment,
-  'users_shared': instance.usersShared,
-  'chat_shared': instance.chatShared,
+  'successful_payment': instance.successfulPayment?.toJson(),
+  'refunded_payment': instance.refundedPayment?.toJson(),
+  'users_shared': instance.usersShared?.toJson(),
+  'chat_shared': instance.chatShared?.toJson(),
   'gift': instance.gift?.toJson(),
-  'unique_gift': instance.uniqueGift,
+  'unique_gift': instance.uniqueGift?.toJson(),
   'connected_website': instance.connectedWebsite,
-  'write_access_allowed': instance.writeAccessAllowed,
-  'passport_data': instance.passportData,
-  'proximity_alert_triggered': instance.proximityAlertTriggered,
-  'boost_added': instance.boostAdded,
-  'chat_background_set': instance.chatBackgroundSet,
-  'checklist_tasks_done': instance.checklistTasksDone,
-  'checklist_tasks_added': instance.checklistTasksAdded,
-  'direct_message_price_changed': instance.directMessagePriceChanged,
-  'forum_topic_created': instance.forumTopicCreated,
-  'forum_topic_edited': instance.forumTopicEdited,
-  'forum_topic_closed': instance.forumTopicClosed,
-  'forum_topic_reopened': instance.forumTopicReopened,
-  'general_forum_topic_hidden': instance.generalForumTopicHidden,
-  'general_forum_topic_unhidden': instance.generalForumTopicUnhidden,
-  'giveaway_created': instance.giveawayCreated,
+  'write_access_allowed': instance.writeAccessAllowed?.toJson(),
+  'passport_data': instance.passportData?.toJson(),
+  'proximity_alert_triggered': instance.proximityAlertTriggered?.toJson(),
+  'boost_added': instance.boostAdded?.toJson(),
+  'chat_background_set': instance.chatBackgroundSet?.toJson(),
+  'checklist_tasks_done': instance.checklistTasksDone?.toJson(),
+  'checklist_tasks_added': instance.checklistTasksAdded?.toJson(),
+  'direct_message_price_changed': instance.directMessagePriceChanged?.toJson(),
+  'forum_topic_created': instance.forumTopicCreated?.toJson(),
+  'forum_topic_edited': instance.forumTopicEdited?.toJson(),
+  'forum_topic_closed': instance.forumTopicClosed?.toJson(),
+  'forum_topic_reopened': instance.forumTopicReopened?.toJson(),
+  'general_forum_topic_hidden': instance.generalForumTopicHidden?.toJson(),
+  'general_forum_topic_unhidden': instance.generalForumTopicUnhidden?.toJson(),
+  'giveaway_created': instance.giveawayCreated?.toJson(),
   'giveaway': instance.giveaway?.toJson(),
-  'giveaway_winners': instance.giveawayWinners,
-  'giveaway_completed': instance.giveawayCompleted,
-  'paid_message_price_changed': instance.paidMessagePriceChanged,
-  'suggested_post_approved': instance.suggestedPostApproved,
-  'suggested_post_approval_failed': instance.suggestedPostApprovalFailed,
-  'suggested_post_declined': instance.suggestedPostDeclined,
-  'suggested_post_paid': instance.suggestedPostPaid,
-  'suggested_post_refunded': instance.suggestedPostRefunded,
-  'video_chat_scheduled': instance.videoChatScheduled,
-  'video_chat_started': instance.videoChatStarted,
-  'video_chat_ended': instance.videoChatEnded,
-  'video_chat_participants_invited': instance.videoChatParticipantsInvited,
-  'web_app_data': instance.webAppData,
-  'reply_markup': instance.replyMarkup,
+  'giveaway_winners': instance.giveawayWinners?.toJson(),
+  'giveaway_completed': instance.giveawayCompleted?.toJson(),
+  'paid_message_price_changed': instance.paidMessagePriceChanged?.toJson(),
+  'suggested_post_approved': instance.suggestedPostApproved?.toJson(),
+  'suggested_post_approval_failed': instance.suggestedPostApprovalFailed
+      ?.toJson(),
+  'suggested_post_declined': instance.suggestedPostDeclined?.toJson(),
+  'suggested_post_paid': instance.suggestedPostPaid?.toJson(),
+  'suggested_post_refunded': instance.suggestedPostRefunded?.toJson(),
+  'video_chat_scheduled': instance.videoChatScheduled?.toJson(),
+  'video_chat_started': instance.videoChatStarted?.toJson(),
+  'video_chat_ended': instance.videoChatEnded?.toJson(),
+  'video_chat_participants_invited': instance.videoChatParticipantsInvited
+      ?.toJson(),
+  'web_app_data': instance.webAppData?.toJson(),
+  'reply_markup': instance.replyMarkup?.toJson(),
 };
 
 MessageAutoDeleteTimerChanged _$MessageAutoDeleteTimerChangedFromJson(
@@ -6707,7 +7092,7 @@ MessageReactionCountUpdated _$MessageReactionCountUpdatedFromJson(
   messageId: (json['message_id'] as num).toInt(),
   date: (json['date'] as num).toInt(),
   reactions: (json['reactions'] as List<dynamic>)
-      .map((e) => e as Map<String, dynamic>)
+      .map((e) => ReactionCount.fromJson(e as Map<String, dynamic>))
       .toList(),
 );
 
@@ -6717,7 +7102,7 @@ Map<String, dynamic> _$MessageReactionCountUpdatedToJson(
   'chat': instance.chat.toJson(),
   'message_id': instance.messageId,
   'date': instance.date,
-  'reactions': instance.reactions,
+  'reactions': instance.reactions.map((e) => e.toJson()).toList(),
 };
 
 MessageReactionUpdated _$MessageReactionUpdatedFromJson(
@@ -6727,10 +7112,10 @@ MessageReactionUpdated _$MessageReactionUpdatedFromJson(
   messageId: (json['message_id'] as num).toInt(),
   date: (json['date'] as num).toInt(),
   oldReaction: (json['old_reaction'] as List<dynamic>)
-      .map((e) => e as Map<String, dynamic>)
+      .map((e) => ReactionType.fromJson(e as Map<String, dynamic>))
       .toList(),
   newReaction: (json['new_reaction'] as List<dynamic>)
-      .map((e) => e as Map<String, dynamic>)
+      .map((e) => ReactionType.fromJson(e as Map<String, dynamic>))
       .toList(),
   user: json['user'] == null
       ? null
@@ -6748,22 +7133,26 @@ Map<String, dynamic> _$MessageReactionUpdatedToJson(
   'user': instance.user?.toJson(),
   'actor_chat': instance.actorChat?.toJson(),
   'date': instance.date,
-  'old_reaction': instance.oldReaction,
-  'new_reaction': instance.newReaction,
+  'old_reaction': instance.oldReaction.map((e) => e.toJson()).toList(),
+  'new_reaction': instance.newReaction.map((e) => e.toJson()).toList(),
 };
 
 OrderInfo _$OrderInfoFromJson(Map<String, dynamic> json) => OrderInfo(
   name: json['name'] as String?,
   phoneNumber: json['phone_number'] as String?,
   email: json['email'] as String?,
-  shippingAddress: json['shipping_address'] as Map<String, dynamic>?,
+  shippingAddress: json['shipping_address'] == null
+      ? null
+      : ShippingAddress.fromJson(
+          json['shipping_address'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$OrderInfoToJson(OrderInfo instance) => <String, dynamic>{
   'name': instance.name,
   'phone_number': instance.phoneNumber,
   'email': instance.email,
-  'shipping_address': instance.shippingAddress,
+  'shipping_address': instance.shippingAddress?.toJson(),
 };
 
 OwnedGift _$OwnedGiftFromJson(Map<String, dynamic> json) => OwnedGift();
@@ -6841,7 +7230,7 @@ Map<String, dynamic> _$OwnedGiftUniqueToJson(OwnedGiftUnique instance) =>
 OwnedGifts _$OwnedGiftsFromJson(Map<String, dynamic> json) => OwnedGifts(
   totalCount: (json['total_count'] as num).toInt(),
   gifts: (json['gifts'] as List<dynamic>)
-      .map((e) => e as Map<String, dynamic>)
+      .map((e) => OwnedGift.fromJson(e as Map<String, dynamic>))
       .toList(),
   nextOffset: json['next_offset'] as String?,
 );
@@ -6849,7 +7238,7 @@ OwnedGifts _$OwnedGiftsFromJson(Map<String, dynamic> json) => OwnedGifts(
 Map<String, dynamic> _$OwnedGiftsToJson(OwnedGifts instance) =>
     <String, dynamic>{
       'total_count': instance.totalCount,
-      'gifts': instance.gifts,
+      'gifts': instance.gifts.map((e) => e.toJson()).toList(),
       'next_offset': instance.nextOffset,
     };
 
@@ -6862,26 +7251,29 @@ PaidMediaInfo _$PaidMediaInfoFromJson(Map<String, dynamic> json) =>
     PaidMediaInfo(
       starCount: (json['star_count'] as num).toInt(),
       paidMedia: (json['paid_media'] as List<dynamic>)
-          .map((e) => e as Map<String, dynamic>)
+          .map((e) => PaidMedia.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 
 Map<String, dynamic> _$PaidMediaInfoToJson(PaidMediaInfo instance) =>
     <String, dynamic>{
       'star_count': instance.starCount,
-      'paid_media': instance.paidMedia,
+      'paid_media': instance.paidMedia.map((e) => e.toJson()).toList(),
     };
 
 PaidMediaPhoto _$PaidMediaPhotoFromJson(Map<String, dynamic> json) =>
     PaidMediaPhoto(
       type: json['type'] as String,
       photo: (json['photo'] as List<dynamic>)
-          .map((e) => e as Map<String, dynamic>)
+          .map((e) => PhotoSize.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 
 Map<String, dynamic> _$PaidMediaPhotoToJson(PaidMediaPhoto instance) =>
-    <String, dynamic>{'type': instance.type, 'photo': instance.photo};
+    <String, dynamic>{
+      'type': instance.type,
+      'photo': instance.photo.map((e) => e.toJson()).toList(),
+    };
 
 PaidMediaPreview _$PaidMediaPreviewFromJson(Map<String, dynamic> json) =>
     PaidMediaPreview(
@@ -6934,7 +7326,7 @@ Map<String, dynamic> _$PaidMessagePriceChangedToJson(
 
 PassportData _$PassportDataFromJson(Map<String, dynamic> json) => PassportData(
   data: (json['data'] as List<dynamic>)
-      .map((e) => e as Map<String, dynamic>)
+      .map((e) => EncryptedPassportElement.fromJson(e as Map<String, dynamic>))
       .toList(),
   credentials: EncryptedCredentials.fromJson(
     json['credentials'] as Map<String, dynamic>,
@@ -6943,7 +7335,7 @@ PassportData _$PassportDataFromJson(Map<String, dynamic> json) => PassportData(
 
 Map<String, dynamic> _$PassportDataToJson(PassportData instance) =>
     <String, dynamic>{
-      'data': instance.data,
+      'data': instance.data.map((e) => e.toJson()).toList(),
       'credentials': instance.credentials.toJson(),
     };
 
@@ -7242,7 +7634,9 @@ PreCheckoutQuery _$PreCheckoutQueryFromJson(Map<String, dynamic> json) =>
       totalAmount: (json['total_amount'] as num).toInt(),
       invoicePayload: json['invoice_payload'] as String,
       shippingOptionId: json['shipping_option_id'] as String?,
-      orderInfo: json['order_info'] as Map<String, dynamic>?,
+      orderInfo: json['order_info'] == null
+          ? null
+          : OrderInfo.fromJson(json['order_info'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$PreCheckoutQueryToJson(PreCheckoutQuery instance) =>
@@ -7253,7 +7647,7 @@ Map<String, dynamic> _$PreCheckoutQueryToJson(PreCheckoutQuery instance) =>
       'total_amount': instance.totalAmount,
       'invoice_payload': instance.invoicePayload,
       'shipping_option_id': instance.shippingOptionId,
-      'order_info': instance.orderInfo,
+      'order_info': instance.orderInfo?.toJson(),
     };
 
 PreparedInlineMessage _$PreparedInlineMessageFromJson(
@@ -7354,7 +7748,11 @@ Map<String, dynamic> _$RefundedPaymentToJson(RefundedPayment instance) =>
 ReplyKeyboardMarkup _$ReplyKeyboardMarkupFromJson(Map<String, dynamic> json) =>
     ReplyKeyboardMarkup(
       keyboard: (json['keyboard'] as List<dynamic>)
-          .map((e) => e as Map<String, dynamic>)
+          .map(
+            (e) => (e as List<dynamic>)
+                .map((e) => KeyboardButton.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          )
           .toList(),
       isPersistent: json['is_persistent'] as bool?,
       resizeKeyboard: json['resize_keyboard'] as bool?,
@@ -7366,7 +7764,9 @@ ReplyKeyboardMarkup _$ReplyKeyboardMarkupFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$ReplyKeyboardMarkupToJson(
   ReplyKeyboardMarkup instance,
 ) => <String, dynamic>{
-  'keyboard': instance.keyboard,
+  'keyboard': instance.keyboard
+      .map((e) => e.map((e) => e.toJson()).toList())
+      .toList(),
   'is_persistent': instance.isPersistent,
   'resize_keyboard': instance.resizeKeyboard,
   'one_time_keyboard': instance.oneTimeKeyboard,
@@ -7477,7 +7877,7 @@ SharedUser _$SharedUserFromJson(Map<String, dynamic> json) => SharedUser(
   lastName: json['last_name'] as String?,
   username: json['username'] as String?,
   photo: (json['photo'] as List<dynamic>?)
-      ?.map((e) => e as Map<String, dynamic>)
+      ?.map((e) => PhotoSize.fromJson(e as Map<String, dynamic>))
       .toList(),
 );
 
@@ -7487,7 +7887,7 @@ Map<String, dynamic> _$SharedUserToJson(SharedUser instance) =>
       'first_name': instance.firstName,
       'last_name': instance.lastName,
       'username': instance.username,
-      'photo': instance.photo,
+      'photo': instance.photo?.map((e) => e.toJson()).toList(),
     };
 
 ShippingAddress _$ShippingAddressFromJson(Map<String, dynamic> json) =>
@@ -7515,7 +7915,7 @@ ShippingOption _$ShippingOptionFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       title: json['title'] as String,
       prices: (json['prices'] as List<dynamic>)
-          .map((e) => e as Map<String, dynamic>)
+          .map((e) => LabeledPrice.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 
@@ -7523,7 +7923,7 @@ Map<String, dynamic> _$ShippingOptionToJson(ShippingOption instance) =>
     <String, dynamic>{
       'id': instance.id,
       'title': instance.title,
-      'prices': instance.prices,
+      'prices': instance.prices.map((e) => e.toJson()).toList(),
     };
 
 ShippingQuery _$ShippingQueryFromJson(Map<String, dynamic> json) =>
@@ -7531,7 +7931,9 @@ ShippingQuery _$ShippingQueryFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       from: User.fromJson(json['from'] as Map<String, dynamic>),
       invoicePayload: json['invoice_payload'] as String,
-      shippingAddress: json['shipping_address'] as Map<String, dynamic>,
+      shippingAddress: ShippingAddress.fromJson(
+        json['shipping_address'] as Map<String, dynamic>,
+      ),
     );
 
 Map<String, dynamic> _$ShippingQueryToJson(ShippingQuery instance) =>
@@ -7539,7 +7941,7 @@ Map<String, dynamic> _$ShippingQueryToJson(ShippingQuery instance) =>
       'id': instance.id,
       'from': instance.from.toJson(),
       'invoice_payload': instance.invoicePayload,
-      'shipping_address': instance.shippingAddress,
+      'shipping_address': instance.shippingAddress.toJson(),
     };
 
 StarAmount _$StarAmountFromJson(Map<String, dynamic> json) => StarAmount(
@@ -7582,12 +7984,14 @@ Map<String, dynamic> _$StarTransactionToJson(StarTransaction instance) =>
 StarTransactions _$StarTransactionsFromJson(Map<String, dynamic> json) =>
     StarTransactions(
       transactions: (json['transactions'] as List<dynamic>)
-          .map((e) => e as Map<String, dynamic>)
+          .map((e) => StarTransaction.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 
 Map<String, dynamic> _$StarTransactionsToJson(StarTransactions instance) =>
-    <String, dynamic>{'transactions': instance.transactions};
+    <String, dynamic>{
+      'transactions': instance.transactions.map((e) => e.toJson()).toList(),
+    };
 
 Sticker _$StickerFromJson(Map<String, dynamic> json) => Sticker(
   fileId: json['file_id'] as String,
@@ -7605,7 +8009,9 @@ Sticker _$StickerFromJson(Map<String, dynamic> json) => Sticker(
   premiumAnimation: json['premium_animation'] == null
       ? null
       : File.fromJson(json['premium_animation'] as Map<String, dynamic>),
-  maskPosition: json['mask_position'] as Map<String, dynamic>?,
+  maskPosition: json['mask_position'] == null
+      ? null
+      : MaskPosition.fromJson(json['mask_position'] as Map<String, dynamic>),
   customEmojiId: json['custom_emoji_id'] as String?,
   needsRepainting: json['needs_repainting'] as bool?,
   fileSize: (json['file_size'] as num?)?.toInt(),
@@ -7623,7 +8029,7 @@ Map<String, dynamic> _$StickerToJson(Sticker instance) => <String, dynamic>{
   'emoji': instance.emoji,
   'set_name': instance.setName,
   'premium_animation': instance.premiumAnimation?.toJson(),
-  'mask_position': instance.maskPosition,
+  'mask_position': instance.maskPosition?.toJson(),
   'custom_emoji_id': instance.customEmojiId,
   'needs_repainting': instance.needsRepainting,
   'file_size': instance.fileSize,
@@ -7634,7 +8040,7 @@ StickerSet _$StickerSetFromJson(Map<String, dynamic> json) => StickerSet(
   title: json['title'] as String,
   stickerType: json['sticker_type'] as String,
   stickers: (json['stickers'] as List<dynamic>)
-      .map((e) => e as Map<String, dynamic>)
+      .map((e) => Sticker.fromJson(e as Map<String, dynamic>))
       .toList(),
   thumbnail: json['thumbnail'] == null
       ? null
@@ -7646,7 +8052,7 @@ Map<String, dynamic> _$StickerSetToJson(StickerSet instance) =>
       'name': instance.name,
       'title': instance.title,
       'sticker_type': instance.stickerType,
-      'stickers': instance.stickers,
+      'stickers': instance.stickers.map((e) => e.toJson()).toList(),
       'thumbnail': instance.thumbnail?.toJson(),
     };
 
@@ -7729,7 +8135,9 @@ StoryAreaTypeSuggestedReaction _$StoryAreaTypeSuggestedReactionFromJson(
   Map<String, dynamic> json,
 ) => StoryAreaTypeSuggestedReaction(
   type: json['type'] as String,
-  reactionType: json['reaction_type'] as Map<String, dynamic>,
+  reactionType: ReactionType.fromJson(
+    json['reaction_type'] as Map<String, dynamic>,
+  ),
   isDark: json['is_dark'] as bool?,
   isFlipped: json['is_flipped'] as bool?,
 );
@@ -7738,7 +8146,7 @@ Map<String, dynamic> _$StoryAreaTypeSuggestedReactionToJson(
   StoryAreaTypeSuggestedReaction instance,
 ) => <String, dynamic>{
   'type': instance.type,
-  'reaction_type': instance.reactionType,
+  'reaction_type': instance.reactionType.toJson(),
   'is_dark': instance.isDark,
   'is_flipped': instance.isFlipped,
 };
@@ -7784,7 +8192,9 @@ SuccessfulPayment _$SuccessfulPaymentFromJson(Map<String, dynamic> json) =>
       isRecurring: json['is_recurring'] as bool?,
       isFirstRecurring: json['is_first_recurring'] as bool?,
       shippingOptionId: json['shipping_option_id'] as String?,
-      orderInfo: json['order_info'] as Map<String, dynamic>?,
+      orderInfo: json['order_info'] == null
+          ? null
+          : OrderInfo.fromJson(json['order_info'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$SuccessfulPaymentToJson(SuccessfulPayment instance) =>
@@ -7796,7 +8206,7 @@ Map<String, dynamic> _$SuccessfulPaymentToJson(SuccessfulPayment instance) =>
       'is_recurring': instance.isRecurring,
       'is_first_recurring': instance.isFirstRecurring,
       'shipping_option_id': instance.shippingOptionId,
-      'order_info': instance.orderInfo,
+      'order_info': instance.orderInfo?.toJson(),
       'telegram_payment_charge_id': instance.telegramPaymentChargeId,
       'provider_payment_charge_id': instance.providerPaymentChargeId,
     };
@@ -7884,7 +8294,9 @@ SuggestedPostPaid _$SuggestedPostPaidFromJson(Map<String, dynamic> json) =>
               json['suggested_post_message'] as Map<String, dynamic>,
             ),
       amount: (json['amount'] as num?)?.toInt(),
-      starAmount: json['star_amount'] as Map<String, dynamic>?,
+      starAmount: json['star_amount'] == null
+          ? null
+          : StarAmount.fromJson(json['star_amount'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$SuggestedPostPaidToJson(SuggestedPostPaid instance) =>
@@ -7892,7 +8304,7 @@ Map<String, dynamic> _$SuggestedPostPaidToJson(SuggestedPostPaid instance) =>
       'suggested_post_message': instance.suggestedPostMessage?.toJson(),
       'currency': instance.currency,
       'amount': instance.amount,
-      'star_amount': instance.starAmount,
+      'star_amount': instance.starAmount?.toJson(),
     };
 
 SuggestedPostParameters _$SuggestedPostParametersFromJson(
@@ -8020,14 +8432,18 @@ TransactionPartnerFragment _$TransactionPartnerFragmentFromJson(
   Map<String, dynamic> json,
 ) => TransactionPartnerFragment(
   type: json['type'] as String,
-  withdrawalState: json['withdrawal_state'] as Map<String, dynamic>?,
+  withdrawalState: json['withdrawal_state'] == null
+      ? null
+      : RevenueWithdrawalState.fromJson(
+          json['withdrawal_state'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$TransactionPartnerFragmentToJson(
   TransactionPartnerFragment instance,
 ) => <String, dynamic>{
   'type': instance.type,
-  'withdrawal_state': instance.withdrawalState,
+  'withdrawal_state': instance.withdrawalState?.toJson(),
 };
 
 TransactionPartnerOther _$TransactionPartnerOtherFromJson(
@@ -8072,7 +8488,7 @@ TransactionPartnerUser _$TransactionPartnerUserFromJson(
   invoicePayload: json['invoice_payload'] as String?,
   subscriptionPeriod: (json['subscription_period'] as num?)?.toInt(),
   paidMedia: (json['paid_media'] as List<dynamic>?)
-      ?.map((e) => e as Map<String, dynamic>)
+      ?.map((e) => PaidMedia.fromJson(e as Map<String, dynamic>))
       .toList(),
   paidMediaPayload: json['paid_media_payload'] as String?,
   gift: json['gift'] == null
@@ -8091,7 +8507,7 @@ Map<String, dynamic> _$TransactionPartnerUserToJson(
   'affiliate': instance.affiliate?.toJson(),
   'invoice_payload': instance.invoicePayload,
   'subscription_period': instance.subscriptionPeriod,
-  'paid_media': instance.paidMedia,
+  'paid_media': instance.paidMedia?.map((e) => e.toJson()).toList(),
   'paid_media_payload': instance.paidMediaPayload,
   'gift': instance.gift?.toJson(),
   'premium_subscription_duration': instance.premiumSubscriptionDuration,
@@ -8218,7 +8634,11 @@ Update _$UpdateFromJson(Map<String, dynamic> json) => Update(
   editedChannelPost: json['edited_channel_post'] == null
       ? null
       : Message.fromJson(json['edited_channel_post'] as Map<String, dynamic>),
-  businessConnection: json['business_connection'] as Map<String, dynamic>?,
+  businessConnection: json['business_connection'] == null
+      ? null
+      : BusinessConnection.fromJson(
+          json['business_connection'] as Map<String, dynamic>,
+        ),
   businessMessage: json['business_message'] == null
       ? null
       : Message.fromJson(json['business_message'] as Map<String, dynamic>),
@@ -8227,25 +8647,72 @@ Update _$UpdateFromJson(Map<String, dynamic> json) => Update(
       : Message.fromJson(
           json['edited_business_message'] as Map<String, dynamic>,
         ),
-  deletedBusinessMessages:
-      json['deleted_business_messages'] as Map<String, dynamic>?,
-  messageReaction: json['message_reaction'] as Map<String, dynamic>?,
-  messageReactionCount: json['message_reaction_count'] as Map<String, dynamic>?,
-  inlineQuery: json['inline_query'] as Map<String, dynamic>?,
-  chosenInlineResult: json['chosen_inline_result'] as Map<String, dynamic>?,
-  callbackQuery: json['callback_query'] as Map<String, dynamic>?,
-  shippingQuery: json['shipping_query'] as Map<String, dynamic>?,
-  preCheckoutQuery: json['pre_checkout_query'] as Map<String, dynamic>?,
-  purchasedPaidMedia: json['purchased_paid_media'] as Map<String, dynamic>?,
+  deletedBusinessMessages: json['deleted_business_messages'] == null
+      ? null
+      : BusinessMessagesDeleted.fromJson(
+          json['deleted_business_messages'] as Map<String, dynamic>,
+        ),
+  messageReaction: json['message_reaction'] == null
+      ? null
+      : MessageReactionUpdated.fromJson(
+          json['message_reaction'] as Map<String, dynamic>,
+        ),
+  messageReactionCount: json['message_reaction_count'] == null
+      ? null
+      : MessageReactionCountUpdated.fromJson(
+          json['message_reaction_count'] as Map<String, dynamic>,
+        ),
+  inlineQuery: json['inline_query'] == null
+      ? null
+      : InlineQuery.fromJson(json['inline_query'] as Map<String, dynamic>),
+  chosenInlineResult: json['chosen_inline_result'] == null
+      ? null
+      : ChosenInlineResult.fromJson(
+          json['chosen_inline_result'] as Map<String, dynamic>,
+        ),
+  callbackQuery: json['callback_query'] == null
+      ? null
+      : CallbackQuery.fromJson(json['callback_query'] as Map<String, dynamic>),
+  shippingQuery: json['shipping_query'] == null
+      ? null
+      : ShippingQuery.fromJson(json['shipping_query'] as Map<String, dynamic>),
+  preCheckoutQuery: json['pre_checkout_query'] == null
+      ? null
+      : PreCheckoutQuery.fromJson(
+          json['pre_checkout_query'] as Map<String, dynamic>,
+        ),
+  purchasedPaidMedia: json['purchased_paid_media'] == null
+      ? null
+      : PaidMediaPurchased.fromJson(
+          json['purchased_paid_media'] as Map<String, dynamic>,
+        ),
   poll: json['poll'] == null
       ? null
       : Poll.fromJson(json['poll'] as Map<String, dynamic>),
-  pollAnswer: json['poll_answer'] as Map<String, dynamic>?,
-  myChatMember: json['my_chat_member'] as Map<String, dynamic>?,
-  chatMember: json['chat_member'] as Map<String, dynamic>?,
-  chatJoinRequest: json['chat_join_request'] as Map<String, dynamic>?,
-  chatBoost: json['chat_boost'] as Map<String, dynamic>?,
-  removedChatBoost: json['removed_chat_boost'] as Map<String, dynamic>?,
+  pollAnswer: json['poll_answer'] == null
+      ? null
+      : PollAnswer.fromJson(json['poll_answer'] as Map<String, dynamic>),
+  myChatMember: json['my_chat_member'] == null
+      ? null
+      : ChatMemberUpdated.fromJson(
+          json['my_chat_member'] as Map<String, dynamic>,
+        ),
+  chatMember: json['chat_member'] == null
+      ? null
+      : ChatMemberUpdated.fromJson(json['chat_member'] as Map<String, dynamic>),
+  chatJoinRequest: json['chat_join_request'] == null
+      ? null
+      : ChatJoinRequest.fromJson(
+          json['chat_join_request'] as Map<String, dynamic>,
+        ),
+  chatBoost: json['chat_boost'] == null
+      ? null
+      : ChatBoostUpdated.fromJson(json['chat_boost'] as Map<String, dynamic>),
+  removedChatBoost: json['removed_chat_boost'] == null
+      ? null
+      : ChatBoostRemoved.fromJson(
+          json['removed_chat_boost'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$UpdateToJson(Update instance) => <String, dynamic>{
@@ -8254,25 +8721,25 @@ Map<String, dynamic> _$UpdateToJson(Update instance) => <String, dynamic>{
   'edited_message': instance.editedMessage?.toJson(),
   'channel_post': instance.channelPost?.toJson(),
   'edited_channel_post': instance.editedChannelPost?.toJson(),
-  'business_connection': instance.businessConnection,
+  'business_connection': instance.businessConnection?.toJson(),
   'business_message': instance.businessMessage?.toJson(),
   'edited_business_message': instance.editedBusinessMessage?.toJson(),
-  'deleted_business_messages': instance.deletedBusinessMessages,
-  'message_reaction': instance.messageReaction,
-  'message_reaction_count': instance.messageReactionCount,
-  'inline_query': instance.inlineQuery,
-  'chosen_inline_result': instance.chosenInlineResult,
-  'callback_query': instance.callbackQuery,
-  'shipping_query': instance.shippingQuery,
-  'pre_checkout_query': instance.preCheckoutQuery,
-  'purchased_paid_media': instance.purchasedPaidMedia,
+  'deleted_business_messages': instance.deletedBusinessMessages?.toJson(),
+  'message_reaction': instance.messageReaction?.toJson(),
+  'message_reaction_count': instance.messageReactionCount?.toJson(),
+  'inline_query': instance.inlineQuery?.toJson(),
+  'chosen_inline_result': instance.chosenInlineResult?.toJson(),
+  'callback_query': instance.callbackQuery?.toJson(),
+  'shipping_query': instance.shippingQuery?.toJson(),
+  'pre_checkout_query': instance.preCheckoutQuery?.toJson(),
+  'purchased_paid_media': instance.purchasedPaidMedia?.toJson(),
   'poll': instance.poll?.toJson(),
-  'poll_answer': instance.pollAnswer,
-  'my_chat_member': instance.myChatMember,
-  'chat_member': instance.chatMember,
-  'chat_join_request': instance.chatJoinRequest,
-  'chat_boost': instance.chatBoost,
-  'removed_chat_boost': instance.removedChatBoost,
+  'poll_answer': instance.pollAnswer?.toJson(),
+  'my_chat_member': instance.myChatMember?.toJson(),
+  'chat_member': instance.chatMember?.toJson(),
+  'chat_join_request': instance.chatJoinRequest?.toJson(),
+  'chat_boost': instance.chatBoost?.toJson(),
+  'removed_chat_boost': instance.removedChatBoost?.toJson(),
 };
 
 User _$UserFromJson(Map<String, dynamic> json) => User(
@@ -8310,38 +8777,46 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
 UserChatBoosts _$UserChatBoostsFromJson(Map<String, dynamic> json) =>
     UserChatBoosts(
       boosts: (json['boosts'] as List<dynamic>)
-          .map((e) => e as Map<String, dynamic>)
+          .map((e) => ChatBoost.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 
 Map<String, dynamic> _$UserChatBoostsToJson(UserChatBoosts instance) =>
-    <String, dynamic>{'boosts': instance.boosts};
+    <String, dynamic>{
+      'boosts': instance.boosts.map((e) => e.toJson()).toList(),
+    };
 
 UserProfilePhotos _$UserProfilePhotosFromJson(Map<String, dynamic> json) =>
     UserProfilePhotos(
       totalCount: (json['total_count'] as num).toInt(),
       photos: (json['photos'] as List<dynamic>)
-          .map((e) => e as Map<String, dynamic>)
+          .map(
+            (e) => (e as List<dynamic>)
+                .map((e) => PhotoSize.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          )
           .toList(),
     );
 
 Map<String, dynamic> _$UserProfilePhotosToJson(UserProfilePhotos instance) =>
     <String, dynamic>{
       'total_count': instance.totalCount,
-      'photos': instance.photos,
+      'photos': instance.photos
+          .map((e) => e.map((e) => e.toJson()).toList())
+          .toList(),
     };
 
 UsersShared _$UsersSharedFromJson(Map<String, dynamic> json) => UsersShared(
   requestId: (json['request_id'] as num).toInt(),
   users: (json['users'] as List<dynamic>)
-      .map((e) => e as Map<String, dynamic>)
+      .map((e) => SharedUser.fromJson(e as Map<String, dynamic>))
       .toList(),
 );
 
 Map<String, dynamic> _$UsersSharedToJson(UsersShared instance) =>
     <String, dynamic>{
       'request_id': instance.requestId,
-      'users': instance.users,
+      'users': instance.users.map((e) => e.toJson()).toList(),
     };
 
 Venue _$VenueFromJson(Map<String, dynamic> json) => Venue(
@@ -8374,7 +8849,7 @@ Video _$VideoFromJson(Map<String, dynamic> json) => Video(
       ? null
       : PhotoSize.fromJson(json['thumbnail'] as Map<String, dynamic>),
   cover: (json['cover'] as List<dynamic>?)
-      ?.map((e) => e as Map<String, dynamic>)
+      ?.map((e) => PhotoSize.fromJson(e as Map<String, dynamic>))
       .toList(),
   startTimestamp: (json['start_timestamp'] as num?)?.toInt(),
   fileName: json['file_name'] as String?,
@@ -8389,7 +8864,7 @@ Map<String, dynamic> _$VideoToJson(Video instance) => <String, dynamic>{
   'height': instance.height,
   'duration': instance.duration,
   'thumbnail': instance.thumbnail?.toJson(),
-  'cover': instance.cover,
+  'cover': instance.cover?.map((e) => e.toJson()).toList(),
   'start_timestamp': instance.startTimestamp,
   'file_name': instance.fileName,
   'mime_type': instance.mimeType,

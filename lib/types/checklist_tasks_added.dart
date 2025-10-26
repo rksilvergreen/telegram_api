@@ -8,7 +8,7 @@ class ChecklistTasksAdded {
   final Message? checklistMessage;
 
   /// List of tasks added to the checklist
-  final List<Map<String, dynamic>> tasks;
+  final List<ChecklistTask> tasks;
 
   /// Constructs a [ChecklistTasksAdded] instance.
   const ChecklistTasksAdded({required this.tasks, this.checklistMessage});

@@ -15,7 +15,7 @@ class OrderInfo {
 
   /// Optional. User shipping address
   @JsonKey(name: 'shipping_address')
-  final Map<String, dynamic>? shippingAddress;
+  final ShippingAddress? shippingAddress;
 
   /// Constructs a [OrderInfo] instance.
   const OrderInfo({this.name, this.phoneNumber, this.email, this.shippingAddress});

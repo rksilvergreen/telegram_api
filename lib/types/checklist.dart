@@ -11,7 +11,7 @@ class Checklist {
   final List<MessageEntity>? titleEntities;
 
   /// List of tasks in the checklist
-  final List<Map<String, dynamic>> tasks;
+  final List<ChecklistTask> tasks;
 
   /// Optional. True, if users other than the creator of the list can add tasks to the list
   @JsonKey(name: 'others_can_add_tasks')

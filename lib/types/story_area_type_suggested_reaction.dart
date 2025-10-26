@@ -8,7 +8,7 @@ class StoryAreaTypeSuggestedReaction {
 
   /// Type of the reaction
   @JsonKey(name: 'reaction_type')
-  final Map<String, dynamic> reactionType;
+  final ReactionType reactionType;
 
   /// Optional. Pass True if the reaction area has a dark background
   @JsonKey(name: 'is_dark')

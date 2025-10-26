@@ -17,21 +17,21 @@ class EncryptedPassportElement {
   final String? email;
 
   /// Optional. Array of encrypted files with documents provided by the user; available only for "utility_bill", "bank_statement", "rental_agreement", "passport_registration" and "temporary_registration" types. Files can be decrypted and verified using the accompanying EncryptedCredentials.
-  final List<Map<String, dynamic>>? files;
+  final List<PassportFile>? files;
 
   /// Optional. Encrypted file with the front side of the document, provided by the user; available only for "passport", "driver_license", "identity_card" and "internal_passport". The file can be decrypted and verified using the accompanying EncryptedCredentials.
   @JsonKey(name: 'front_side')
-  final Map<String, dynamic>? frontSide;
+  final PassportFile? frontSide;
 
   /// Optional. Encrypted file with the reverse side of the document, provided by the user; available only for "driver_license" and "identity_card". The file can be decrypted and verified using the accompanying EncryptedCredentials.
   @JsonKey(name: 'reverse_side')
-  final Map<String, dynamic>? reverseSide;
+  final PassportFile? reverseSide;
 
   /// Optional. Encrypted file with the selfie of the user holding a document, provided by the user; available if requested for "passport", "driver_license", "identity_card" and "internal_passport". The file can be decrypted and verified using the accompanying EncryptedCredentials.
   final PassportFile? selfie;
 
   /// Optional. Array of encrypted files with translated versions of documents provided by the user; available if requested for "passport", "driver_license", "identity_card", "internal_passport", "utility_bill", "bank_statement", "rental_agreement", "passport_registration" and "temporary_registration" types. Files can be decrypted and verified using the accompanying EncryptedCredentials.
-  final List<Map<String, dynamic>>? translation;
+  final List<PassportFile>? translation;
 
   /// Base64-encoded element hash for using in PassportElementErrorUnspecified
   final String hash;

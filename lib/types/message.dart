@@ -13,7 +13,7 @@ class Message {
 
   /// Optional. Information about the direct messages chat topic that contains the message
   @JsonKey(name: 'direct_messages_topic')
-  final Map<String, dynamic>? directMessagesTopic;
+  final DirectMessagesTopic? directMessagesTopic;
 
   /// Optional. Sender of the message; may be empty for messages sent to channels. For backward compatibility, if the message was sent on behalf of a chat, the field contains a fake sender user in non-channel chats
   final User? from;
@@ -42,7 +42,7 @@ class Message {
 
   /// Optional. Information about the original message for forwarded messages
   @JsonKey(name: 'forward_origin')
-  final Map<String, dynamic>? forwardOrigin;
+  final MessageOrigin? forwardOrigin;
 
   /// Optional. True, if the message is sent to a forum topic
   @JsonKey(name: 'is_topic_message')
@@ -58,14 +58,14 @@ class Message {
 
   /// Optional. Information about the message that is being replied to, which may come from another chat or forum topic
   @JsonKey(name: 'external_reply')
-  final Map<String, dynamic>? externalReply;
+  final ExternalReplyInfo? externalReply;
 
   /// Optional. For replies that quote part of the original message, the quoted part of the message
   final TextQuote? quote;
 
   /// Optional. For replies to a story, the original story
   @JsonKey(name: 'reply_to_story')
-  final Map<String, dynamic>? replyToStory;
+  final Story? replyToStory;
 
   /// Optional. Identifier of the specific checklist task that is being replied to
   @JsonKey(name: 'reply_to_checklist_task_id')
@@ -111,11 +111,11 @@ class Message {
 
   /// Optional. Options used for link preview generation for the message, if it is a text message and link preview options were changed
   @JsonKey(name: 'link_preview_options')
-  final Map<String, dynamic>? linkPreviewOptions;
+  final LinkPreviewOptions? linkPreviewOptions;
 
   /// Optional. Information about suggested post parameters if the message is a suggested post in a channel direct messages chat. If the message is an approved or declined suggested post, then it can't be edited.
   @JsonKey(name: 'suggested_post_info')
-  final Map<String, dynamic>? suggestedPostInfo;
+  final SuggestedPostInfo? suggestedPostInfo;
 
   /// Optional. Unique identifier of the message effect added to the message
   @JsonKey(name: 'effect_id')
@@ -132,10 +132,10 @@ class Message {
 
   /// Optional. Message contains paid media; information about the paid media
   @JsonKey(name: 'paid_media')
-  final Map<String, dynamic>? paidMedia;
+  final PaidMediaInfo? paidMedia;
 
   /// Optional. Message is a photo, available sizes of the photo
-  final List<Map<String, dynamic>>? photo;
+  final List<PhotoSize>? photo;
 
   /// Optional. Message is a sticker, information about the sticker
   final Sticker? sticker;
@@ -148,7 +148,7 @@ class Message {
 
   /// Optional. Message is a video note, information about the video message
   @JsonKey(name: 'video_note')
-  final Map<String, dynamic>? videoNote;
+  final VideoNote? videoNote;
 
   /// Optional. Message is a voice message, information about the file
   final Voice? voice;
@@ -203,7 +203,7 @@ class Message {
 
   /// Optional. A chat photo was change to this value
   @JsonKey(name: 'new_chat_photo')
-  final List<Map<String, dynamic>>? newChatPhoto;
+  final List<PhotoSize>? newChatPhoto;
 
   /// Optional. Service message: the chat photo was deleted
   @JsonKey(name: 'delete_chat_photo')
@@ -223,7 +223,7 @@ class Message {
 
   /// Optional. Service message: auto-delete timer settings changed in the chat
   @JsonKey(name: 'message_auto_delete_timer_changed')
-  final Map<String, dynamic>? messageAutoDeleteTimerChanged;
+  final MessageAutoDeleteTimerChanged? messageAutoDeleteTimerChanged;
 
   /// Optional. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
   @JsonKey(name: 'migrate_to_chat_id')
@@ -235,33 +235,33 @@ class Message {
 
   /// Optional. Specified message was pinned. Note that the Message object in this field will not contain further reply_to_message fields even if it itself is a reply.
   @JsonKey(name: 'pinned_message')
-  final Map<String, dynamic>? pinnedMessage;
+  final MaybeInaccessibleMessage? pinnedMessage;
 
   /// Optional. Message is an invoice for a payment, information about the invoice. More about payments: https://core.telegram.org/bots/api#payments
   final Invoice? invoice;
 
   /// Optional. Message is a service message about a successful payment, information about the payment. More about payments: https://core.telegram.org/bots/api#payments
   @JsonKey(name: 'successful_payment')
-  final Map<String, dynamic>? successfulPayment;
+  final SuccessfulPayment? successfulPayment;
 
   /// Optional. Message is a service message about a refunded payment, information about the payment. More about payments: https://core.telegram.org/bots/api#payments
   @JsonKey(name: 'refunded_payment')
-  final Map<String, dynamic>? refundedPayment;
+  final RefundedPayment? refundedPayment;
 
   /// Optional. Service message: users were shared with the bot
   @JsonKey(name: 'users_shared')
-  final Map<String, dynamic>? usersShared;
+  final UsersShared? usersShared;
 
   /// Optional. Service message: a chat was shared with the bot
   @JsonKey(name: 'chat_shared')
-  final Map<String, dynamic>? chatShared;
+  final ChatShared? chatShared;
 
   /// Optional. Service message: a regular gift was sent or received
   final GiftInfo? gift;
 
   /// Optional. Service message: a unique gift was sent or received
   @JsonKey(name: 'unique_gift')
-  final Map<String, dynamic>? uniqueGift;
+  final UniqueGiftInfo? uniqueGift;
 
   /// Optional. The domain name of the website on which the user has logged in. More about Telegram Login: https://core.telegram.org/widgets/login
   @JsonKey(name: 'connected_website')
@@ -269,122 +269,122 @@ class Message {
 
   /// Optional. Service message: the user allowed the bot to write messages after adding it to the attachment or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess
   @JsonKey(name: 'write_access_allowed')
-  final Map<String, dynamic>? writeAccessAllowed;
+  final WriteAccessAllowed? writeAccessAllowed;
 
   /// Optional. Telegram Passport data
   @JsonKey(name: 'passport_data')
-  final Map<String, dynamic>? passportData;
+  final PassportData? passportData;
 
   /// Optional. Service message. A user in the chat triggered another user's proximity alert while sharing Live Location.
   @JsonKey(name: 'proximity_alert_triggered')
-  final Map<String, dynamic>? proximityAlertTriggered;
+  final ProximityAlertTriggered? proximityAlertTriggered;
 
   /// Optional. Service message: user boosted the chat
   @JsonKey(name: 'boost_added')
-  final Map<String, dynamic>? boostAdded;
+  final ChatBoostAdded? boostAdded;
 
   /// Optional. Service message: chat background set
   @JsonKey(name: 'chat_background_set')
-  final Map<String, dynamic>? chatBackgroundSet;
+  final ChatBackground? chatBackgroundSet;
 
   /// Optional. Service message: some tasks in a checklist were marked as done or not done
   @JsonKey(name: 'checklist_tasks_done')
-  final Map<String, dynamic>? checklistTasksDone;
+  final ChecklistTasksDone? checklistTasksDone;
 
   /// Optional. Service message: tasks were added to a checklist
   @JsonKey(name: 'checklist_tasks_added')
-  final Map<String, dynamic>? checklistTasksAdded;
+  final ChecklistTasksAdded? checklistTasksAdded;
 
   /// Optional. Service message: the price for paid messages in the corresponding direct messages chat of a channel has changed
   @JsonKey(name: 'direct_message_price_changed')
-  final Map<String, dynamic>? directMessagePriceChanged;
+  final DirectMessagePriceChanged? directMessagePriceChanged;
 
   /// Optional. Service message: forum topic created
   @JsonKey(name: 'forum_topic_created')
-  final Map<String, dynamic>? forumTopicCreated;
+  final ForumTopicCreated? forumTopicCreated;
 
   /// Optional. Service message: forum topic edited
   @JsonKey(name: 'forum_topic_edited')
-  final Map<String, dynamic>? forumTopicEdited;
+  final ForumTopicEdited? forumTopicEdited;
 
   /// Optional. Service message: forum topic closed
   @JsonKey(name: 'forum_topic_closed')
-  final Map<String, dynamic>? forumTopicClosed;
+  final ForumTopicClosed? forumTopicClosed;
 
   /// Optional. Service message: forum topic reopened
   @JsonKey(name: 'forum_topic_reopened')
-  final Map<String, dynamic>? forumTopicReopened;
+  final ForumTopicReopened? forumTopicReopened;
 
   /// Optional. Service message: the 'General' forum topic hidden
   @JsonKey(name: 'general_forum_topic_hidden')
-  final Map<String, dynamic>? generalForumTopicHidden;
+  final GeneralForumTopicHidden? generalForumTopicHidden;
 
   /// Optional. Service message: the 'General' forum topic unhidden
   @JsonKey(name: 'general_forum_topic_unhidden')
-  final Map<String, dynamic>? generalForumTopicUnhidden;
+  final GeneralForumTopicUnhidden? generalForumTopicUnhidden;
 
   /// Optional. Service message: a scheduled giveaway was created
   @JsonKey(name: 'giveaway_created')
-  final Map<String, dynamic>? giveawayCreated;
+  final GiveawayCreated? giveawayCreated;
 
   /// Optional. The message is a scheduled giveaway message
   final Giveaway? giveaway;
 
   /// Optional. A giveaway with public winners was completed
   @JsonKey(name: 'giveaway_winners')
-  final Map<String, dynamic>? giveawayWinners;
+  final GiveawayWinners? giveawayWinners;
 
   /// Optional. Service message: a giveaway without public winners was completed
   @JsonKey(name: 'giveaway_completed')
-  final Map<String, dynamic>? giveawayCompleted;
+  final GiveawayCompleted? giveawayCompleted;
 
   /// Optional. Service message: the price for paid messages has changed in the chat
   @JsonKey(name: 'paid_message_price_changed')
-  final Map<String, dynamic>? paidMessagePriceChanged;
+  final PaidMessagePriceChanged? paidMessagePriceChanged;
 
   /// Optional. Service message: a suggested post was approved
   @JsonKey(name: 'suggested_post_approved')
-  final Map<String, dynamic>? suggestedPostApproved;
+  final SuggestedPostApproved? suggestedPostApproved;
 
   /// Optional. Service message: approval of a suggested post has failed
   @JsonKey(name: 'suggested_post_approval_failed')
-  final Map<String, dynamic>? suggestedPostApprovalFailed;
+  final SuggestedPostApprovalFailed? suggestedPostApprovalFailed;
 
   /// Optional. Service message: a suggested post was declined
   @JsonKey(name: 'suggested_post_declined')
-  final Map<String, dynamic>? suggestedPostDeclined;
+  final SuggestedPostDeclined? suggestedPostDeclined;
 
   /// Optional. Service message: payment for a suggested post was received
   @JsonKey(name: 'suggested_post_paid')
-  final Map<String, dynamic>? suggestedPostPaid;
+  final SuggestedPostPaid? suggestedPostPaid;
 
   /// Optional. Service message: payment for a suggested post was refunded
   @JsonKey(name: 'suggested_post_refunded')
-  final Map<String, dynamic>? suggestedPostRefunded;
+  final SuggestedPostRefunded? suggestedPostRefunded;
 
   /// Optional. Service message: video chat scheduled
   @JsonKey(name: 'video_chat_scheduled')
-  final Map<String, dynamic>? videoChatScheduled;
+  final VideoChatScheduled? videoChatScheduled;
 
   /// Optional. Service message: video chat started
   @JsonKey(name: 'video_chat_started')
-  final Map<String, dynamic>? videoChatStarted;
+  final VideoChatStarted? videoChatStarted;
 
   /// Optional. Service message: video chat ended
   @JsonKey(name: 'video_chat_ended')
-  final Map<String, dynamic>? videoChatEnded;
+  final VideoChatEnded? videoChatEnded;
 
   /// Optional. Service message: new participants invited to a video chat
   @JsonKey(name: 'video_chat_participants_invited')
-  final Map<String, dynamic>? videoChatParticipantsInvited;
+  final VideoChatParticipantsInvited? videoChatParticipantsInvited;
 
   /// Optional. Service message: data sent by a Web App
   @JsonKey(name: 'web_app_data')
-  final Map<String, dynamic>? webAppData;
+  final WebAppData? webAppData;
 
   /// Optional. Inline keyboard attached to the message. login_url buttons are represented as ordinary url buttons.
   @JsonKey(name: 'reply_markup')
-  final Map<String, dynamic>? replyMarkup;
+  final InlineKeyboardMarkup? replyMarkup;
 
   /// Constructs a [Message] instance.
   const Message({

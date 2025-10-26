@@ -4,7 +4,7 @@ part of '../telegram_api.dart';
 @JsonSerializable()
 class UserChatBoosts {
   /// The list of boosts added to the chat by the user
-  final List<Map<String, dynamic>> boosts;
+  final List<ChatBoost> boosts;
 
   /// Constructs a [UserChatBoosts] instance.
   const UserChatBoosts({required this.boosts});

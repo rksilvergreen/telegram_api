@@ -9,7 +9,7 @@ class BusinessOpeningHours {
 
   /// List of time intervals describing business opening hours
   @JsonKey(name: 'opening_hours')
-  final List<Map<String, dynamic>> openingHours;
+  final List<BusinessOpeningHoursInterval> openingHours;
 
   /// Constructs a [BusinessOpeningHours] instance.
   const BusinessOpeningHours({required this.timeZoneName, required this.openingHours});

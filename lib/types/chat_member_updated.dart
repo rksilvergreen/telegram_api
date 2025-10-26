@@ -14,15 +14,15 @@ class ChatMemberUpdated {
 
   /// Previous information about the chat member
   @JsonKey(name: 'old_chat_member')
-  final Map<String, dynamic> oldChatMember;
+  final ChatMember oldChatMember;
 
   /// New information about the chat member
   @JsonKey(name: 'new_chat_member')
-  final Map<String, dynamic> newChatMember;
+  final ChatMember newChatMember;
 
   /// Optional. Chat invite link, which was used by the user to join the chat; for joining by invite link events only.
   @JsonKey(name: 'invite_link')
-  final Map<String, dynamic>? inviteLink;
+  final ChatInviteLink? inviteLink;
 
   /// Optional. True, if the user joined the chat after sending a direct join request without using an invite link and being approved by an administrator
   @JsonKey(name: 'via_join_request')

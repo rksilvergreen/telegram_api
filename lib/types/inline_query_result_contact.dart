@@ -26,11 +26,11 @@ class InlineQueryResultContact {
 
   /// Optional. Inline keyboard attached to the message
   @JsonKey(name: 'reply_markup')
-  final Map<String, dynamic>? replyMarkup;
+  final InlineKeyboardMarkup? replyMarkup;
 
   /// Optional. Content of the message to be sent instead of the contact
   @JsonKey(name: 'input_message_content')
-  final Map<String, dynamic>? inputMessageContent;
+  final InputMessageContent? inputMessageContent;
 
   /// Optional. Url of the thumbnail for the result
   @JsonKey(name: 'thumbnail_url')

@@ -7,7 +7,7 @@ class PaidMediaPhoto {
   final String type;
 
   /// The photo
-  final List<Map<String, dynamic>> photo;
+  final List<PhotoSize> photo;
 
   /// Constructs a [PaidMediaPhoto] instance.
   const PaidMediaPhoto({required this.type, required this.photo});

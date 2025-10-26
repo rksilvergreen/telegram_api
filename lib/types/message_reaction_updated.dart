@@ -22,11 +22,11 @@ class MessageReactionUpdated {
 
   /// Previous list of reaction types that were set by the user
   @JsonKey(name: 'old_reaction')
-  final List<Map<String, dynamic>> oldReaction;
+  final List<ReactionType> oldReaction;
 
   /// New list of reaction types that have been set by the user
   @JsonKey(name: 'new_reaction')
-  final List<Map<String, dynamic>> newReaction;
+  final List<ReactionType> newReaction;
 
   /// Constructs a [MessageReactionUpdated] instance.
   const MessageReactionUpdated({

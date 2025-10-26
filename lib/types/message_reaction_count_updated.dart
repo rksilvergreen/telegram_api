@@ -14,7 +14,7 @@ class MessageReactionCountUpdated {
   final int date;
 
   /// List of reactions that are present on the message
-  final List<Map<String, dynamic>> reactions;
+  final List<ReactionCount> reactions;
 
   /// Constructs a [MessageReactionCountUpdated] instance.
   const MessageReactionCountUpdated({

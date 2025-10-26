@@ -14,7 +14,7 @@ class StickerSet {
   final String stickerType;
 
   /// List of all set stickers
-  final List<Map<String, dynamic>> stickers;
+  final List<Sticker> stickers;
 
   /// Optional. Sticker set thumbnail in the .WEBP, .TGS, or .WEBM format
   final PhotoSize? thumbnail;

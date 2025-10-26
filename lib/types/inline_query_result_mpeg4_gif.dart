@@ -53,11 +53,11 @@ class InlineQueryResultMpeg4Gif {
 
   /// Optional. Inline keyboard attached to the message
   @JsonKey(name: 'reply_markup')
-  final Map<String, dynamic>? replyMarkup;
+  final InlineKeyboardMarkup? replyMarkup;
 
   /// Optional. Content of the message to be sent instead of the video animation
   @JsonKey(name: 'input_message_content')
-  final Map<String, dynamic>? inputMessageContent;
+  final InputMessageContent? inputMessageContent;
 
   /// Constructs a [InlineQueryResultMpeg4Gif] instance.
   const InlineQueryResultMpeg4Gif({

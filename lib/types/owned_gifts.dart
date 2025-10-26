@@ -8,7 +8,7 @@ class OwnedGifts {
   final int totalCount;
 
   /// The list of gifts
-  final List<Map<String, dynamic>> gifts;
+  final List<OwnedGift> gifts;
 
   /// Optional. Offset for the next request. If empty, then there are no more results
   @JsonKey(name: 'next_offset')

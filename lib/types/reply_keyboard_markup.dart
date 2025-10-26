@@ -4,7 +4,7 @@ part of '../telegram_api.dart';
 @JsonSerializable()
 class ReplyKeyboardMarkup {
   /// Array of button rows, each represented by an Array of KeyboardButton objects
-  final List<Map<String, dynamic>> keyboard;
+  final List<List<KeyboardButton>> keyboard;
 
   /// Optional. Requests clients to always show the keyboard when the regular keyboard is hidden. Defaults to false, in which case the custom keyboard can be hidden and opened with a keyboard icon.
   @JsonKey(name: 'is_persistent')

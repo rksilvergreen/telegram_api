@@ -21,7 +21,7 @@ class ChatJoinRequest {
 
   /// Optional. Chat invite link that was used by the user to send the join request
   @JsonKey(name: 'invite_link')
-  final Map<String, dynamic>? inviteLink;
+  final ChatInviteLink? inviteLink;
 
   /// Constructs a [ChatJoinRequest] instance.
   const ChatJoinRequest({

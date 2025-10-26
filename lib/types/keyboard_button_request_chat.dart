@@ -25,11 +25,11 @@ class KeyboardButtonRequestChat {
 
   /// Optional. A JSON-serialized object listing the required administrator rights of the user in the chat. The rights must be a superset of bot_administrator_rights. If not specified, no additional restrictions are applied.
   @JsonKey(name: 'user_administrator_rights')
-  final Map<String, dynamic>? userAdministratorRights;
+  final ChatAdministratorRights? userAdministratorRights;
 
   /// Optional. A JSON-serialized object listing the required administrator rights of the bot in the chat. The rights must be a subset of user_administrator_rights. If not specified, no additional restrictions are applied.
   @JsonKey(name: 'bot_administrator_rights')
-  final Map<String, dynamic>? botAdministratorRights;
+  final ChatAdministratorRights? botAdministratorRights;
 
   /// Optional. Pass True to request a chat with the bot as a member. Otherwise, no additional restrictions are applied.
   @JsonKey(name: 'bot_is_member')

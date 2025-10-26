@@ -71,7 +71,7 @@ class ChatFullInfo {
 
   /// Optional. List of available reactions allowed in the chat. If omitted, then all emoji reactions are allowed.
   @JsonKey(name: 'available_reactions')
-  final List<Map<String, dynamic>>? availableReactions;
+  final List<ReactionType>? availableReactions;
 
   /// Optional. Custom emoji identifier of the emoji chosen by the chat for the reply header and link preview background
   @JsonKey(name: 'background_custom_emoji_id')

@@ -8,7 +8,7 @@ class UserProfilePhotos {
   final int totalCount;
 
   /// Requested profile pictures (in up to 4 sizes each)
-  final List<Map<String, dynamic>> photos;
+  final List<List<PhotoSize>> photos;
 
   /// Constructs a [UserProfilePhotos] instance.
   const UserProfilePhotos({required this.totalCount, required this.photos});

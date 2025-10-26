@@ -4,7 +4,7 @@ part of '../telegram_api.dart';
 @JsonSerializable()
 class PassportData {
   /// Array with information about documents and other Telegram Passport elements that was shared with the bot
-  final List<Map<String, dynamic>> data;
+  final List<EncryptedPassportElement> data;
 
   /// Encrypted credentials required to decrypt the data
   final EncryptedCredentials credentials;

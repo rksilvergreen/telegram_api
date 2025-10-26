@@ -15,7 +15,7 @@ class ShippingQuery {
 
   /// User specified shipping address
   @JsonKey(name: 'shipping_address')
-  final Map<String, dynamic> shippingAddress;
+  final ShippingAddress shippingAddress;
 
   /// Constructs a [ShippingQuery] instance.
   const ShippingQuery({

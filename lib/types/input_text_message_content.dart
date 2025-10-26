@@ -16,7 +16,7 @@ class InputTextMessageContent {
 
   /// Optional. Link preview generation options for the message
   @JsonKey(name: 'link_preview_options')
-  final Map<String, dynamic>? linkPreviewOptions;
+  final LinkPreviewOptions? linkPreviewOptions;
 
   /// Constructs a [InputTextMessageContent] instance.
   const InputTextMessageContent({required this.messageText, this.parseMode, this.entities, this.linkPreviewOptions});

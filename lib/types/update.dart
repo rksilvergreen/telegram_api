@@ -24,7 +24,7 @@ class Update {
 
   /// Optional. The bot was connected to or disconnected from a business account, or a user edited an existing connection with the bot
   @JsonKey(name: 'business_connection')
-  final Map<String, dynamic>? businessConnection;
+  final BusinessConnection? businessConnection;
 
   /// Optional. New message from a connected business account
   @JsonKey(name: 'business_message')
@@ -36,66 +36,66 @@ class Update {
 
   /// Optional. Messages were deleted from a connected business account
   @JsonKey(name: 'deleted_business_messages')
-  final Map<String, dynamic>? deletedBusinessMessages;
+  final BusinessMessagesDeleted? deletedBusinessMessages;
 
   /// Optional. A reaction to a message was changed by a user. The bot must be an administrator in the chat and must explicitly specify "message_reaction" in the list of allowed_updates to receive these updates. The update isn't received for reactions set by bots.
   @JsonKey(name: 'message_reaction')
-  final Map<String, dynamic>? messageReaction;
+  final MessageReactionUpdated? messageReaction;
 
   /// Optional. Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the chat and must explicitly specify "message_reaction_count" in the list of allowed_updates to receive these updates. The updates are grouped and can be sent with delay up to a few minutes.
   @JsonKey(name: 'message_reaction_count')
-  final Map<String, dynamic>? messageReactionCount;
+  final MessageReactionCountUpdated? messageReactionCount;
 
   /// Optional. New incoming inline query
   @JsonKey(name: 'inline_query')
-  final Map<String, dynamic>? inlineQuery;
+  final InlineQuery? inlineQuery;
 
   /// Optional. The result of an inline query that was chosen by a user and sent to their chat partner. Please see our documentation on the feedback collecting for details on how to enable these updates for your bot.
   @JsonKey(name: 'chosen_inline_result')
-  final Map<String, dynamic>? chosenInlineResult;
+  final ChosenInlineResult? chosenInlineResult;
 
   /// Optional. New incoming callback query
   @JsonKey(name: 'callback_query')
-  final Map<String, dynamic>? callbackQuery;
+  final CallbackQuery? callbackQuery;
 
   /// Optional. New incoming shipping query. Only for invoices with flexible price
   @JsonKey(name: 'shipping_query')
-  final Map<String, dynamic>? shippingQuery;
+  final ShippingQuery? shippingQuery;
 
   /// Optional. New incoming pre-checkout query. Contains full information about checkout
   @JsonKey(name: 'pre_checkout_query')
-  final Map<String, dynamic>? preCheckoutQuery;
+  final PreCheckoutQuery? preCheckoutQuery;
 
   /// Optional. A user purchased paid media with a non-empty payload sent by the bot in a non-channel chat
   @JsonKey(name: 'purchased_paid_media')
-  final Map<String, dynamic>? purchasedPaidMedia;
+  final PaidMediaPurchased? purchasedPaidMedia;
 
   /// Optional. New poll state. Bots receive only updates about manually stopped polls and polls, which are sent by the bot
   final Poll? poll;
 
   /// Optional. A user changed their answer in a non-anonymous poll. Bots receive new votes only in polls that were sent by the bot itself.
   @JsonKey(name: 'poll_answer')
-  final Map<String, dynamic>? pollAnswer;
+  final PollAnswer? pollAnswer;
 
   /// Optional. The bot's chat member status was updated in a chat. For private chats, this update is received only when the bot is blocked or unblocked by the user.
   @JsonKey(name: 'my_chat_member')
-  final Map<String, dynamic>? myChatMember;
+  final ChatMemberUpdated? myChatMember;
 
   /// Optional. A chat member's status was updated in a chat. The bot must be an administrator in the chat and must explicitly specify "chat_member" in the list of allowed_updates to receive these updates.
   @JsonKey(name: 'chat_member')
-  final Map<String, dynamic>? chatMember;
+  final ChatMemberUpdated? chatMember;
 
   /// Optional. A request to join the chat has been sent. The bot must have the can_invite_users administrator right in the chat to receive these updates.
   @JsonKey(name: 'chat_join_request')
-  final Map<String, dynamic>? chatJoinRequest;
+  final ChatJoinRequest? chatJoinRequest;
 
   /// Optional. A chat boost was added or changed. The bot must be an administrator in the chat to receive these updates.
   @JsonKey(name: 'chat_boost')
-  final Map<String, dynamic>? chatBoost;
+  final ChatBoostUpdated? chatBoost;
 
   /// Optional. A boost was removed from a chat. The bot must be an administrator in the chat to receive these updates.
   @JsonKey(name: 'removed_chat_boost')
-  final Map<String, dynamic>? removedChatBoost;
+  final ChatBoostRemoved? removedChatBoost;
 
   /// Constructs a [Update] instance.
   const Update({

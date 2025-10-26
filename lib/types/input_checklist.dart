@@ -15,7 +15,7 @@ class InputChecklist {
   final List<MessageEntity>? titleEntities;
 
   /// List of 1-30 tasks in the checklist
-  final List<Map<String, dynamic>> tasks;
+  final List<InputChecklistTask> tasks;
 
   /// Optional. Pass True if other users can add tasks to the checklist
   @JsonKey(name: 'others_can_add_tasks')

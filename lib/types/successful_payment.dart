@@ -32,7 +32,7 @@ class SuccessfulPayment {
 
   /// Optional. Order information provided by the user
   @JsonKey(name: 'order_info')
-  final Map<String, dynamic>? orderInfo;
+  final OrderInfo? orderInfo;
 
   /// Telegram payment identifier
   @JsonKey(name: 'telegram_payment_charge_id')

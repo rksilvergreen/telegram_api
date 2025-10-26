@@ -10,7 +10,7 @@ class ShippingOption {
   final String title;
 
   /// List of price portions
-  final List<Map<String, dynamic>> prices;
+  final List<LabeledPrice> prices;
 
   /// Constructs a [ShippingOption] instance.
   const ShippingOption({required this.id, required this.title, required this.prices});

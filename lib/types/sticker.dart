@@ -44,7 +44,7 @@ class Sticker {
 
   /// Optional. For mask stickers, the position where the mask should be placed
   @JsonKey(name: 'mask_position')
-  final Map<String, dynamic>? maskPosition;
+  final MaskPosition? maskPosition;
 
   /// Optional. For custom emoji stickers, unique identifier of the custom emoji
   @JsonKey(name: 'custom_emoji_id')

@@ -10,7 +10,7 @@ class Game {
   final String description;
 
   /// Photo that will be displayed in the game message in chats.
-  final List<Map<String, dynamic>> photo;
+  final List<PhotoSize> photo;
 
   /// Optional. Brief description of the game or high scores included in the game message. Can be automatically edited to include current high scores for the game when the bot calls setGameScore, or manually edited using editMessageText. 0-4096 characters.
   final String? text;

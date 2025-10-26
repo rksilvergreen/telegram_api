@@ -4,7 +4,7 @@ part of '../telegram_api.dart';
 @JsonSerializable()
 class StarTransactions {
   /// The list of transactions
-  final List<Map<String, dynamic>> transactions;
+  final List<StarTransaction> transactions;
 
   /// Constructs a [StarTransactions] instance.
   const StarTransactions({required this.transactions});
