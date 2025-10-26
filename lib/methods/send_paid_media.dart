@@ -24,7 +24,8 @@ class SendPaidMedia {
   final int starCount;
 
   /// A JSON-serialized array describing the media to be sent; up to 10 items
-  final List<InputPaidMedia> media;
+  @InputPaidMediaConverter()
+  final List<InputPaidMedia>media;
 
   /// Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user, use it for your internal processes.
   final String? payload;

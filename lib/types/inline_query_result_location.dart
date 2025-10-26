@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a location on a map. By default, the location will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the location.
 @JsonSerializable()
-class InlineQueryResultLocation {
+class InlineQueryResultLocation extends InlineQueryResult {
   /// Type of the result, must be location
   final String type;
 
@@ -55,7 +55,7 @@ class InlineQueryResultLocation {
 
   /// Constructs a [InlineQueryResultLocation] instance.
   const InlineQueryResultLocation({
-    required this.type,
+    
     required this.id,
     required this.latitude,
     required this.longitude,
@@ -69,11 +69,12 @@ class InlineQueryResultLocation {
     this.thumbnailUrl,
     this.thumbnailWidth,
     this.thumbnailHeight,
-  });
+  }) : type = 'T';
 
   /// Creates a [InlineQueryResultLocation] instance from a JSON map.
   factory InlineQueryResultLocation.fromJson(Map<String, dynamic> json) => _$InlineQueryResultLocationFromJson(json);
 
   /// Converts a [InlineQueryResultLocation] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InlineQueryResultLocationToJson(this);
 }

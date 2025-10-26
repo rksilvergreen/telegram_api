@@ -8,7 +8,8 @@ class SetPassportDataErrors {
   final int userId;
 
   /// A JSON-serialized array describing the errors
-  final List<PassportElementError> errors;
+  @PassportElementErrorConverter()
+  final List<PassportElementError>errors;
 
   /// Constructs a [SetPassportDataErrors] instance.
   const SetPassportDataErrors({required this.userId, required this.errors});

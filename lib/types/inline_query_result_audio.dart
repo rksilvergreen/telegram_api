@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a link to an MP3 audio file. By default, this audio file will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the audio.
 @JsonSerializable()
-class InlineQueryResultAudio {
+class InlineQueryResultAudio extends InlineQueryResult {
   /// Type of the result, must be audio
   final String type;
 
@@ -44,7 +44,7 @@ class InlineQueryResultAudio {
 
   /// Constructs a [InlineQueryResultAudio] instance.
   const InlineQueryResultAudio({
-    required this.type,
+    
     required this.id,
     required this.audioUrl,
     required this.title,
@@ -55,11 +55,12 @@ class InlineQueryResultAudio {
     this.audioDuration,
     this.replyMarkup,
     this.inputMessageContent,
-  });
+  }) : type = 'T';
 
   /// Creates a [InlineQueryResultAudio] instance from a JSON map.
   factory InlineQueryResultAudio.fromJson(Map<String, dynamic> json) => _$InlineQueryResultAudioFromJson(json);
 
   /// Converts a [InlineQueryResultAudio] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InlineQueryResultAudioToJson(this);
 }

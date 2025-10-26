@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// The boost was obtained by the creation of a Telegram Premium or a Telegram Star giveaway. This boosts the chat 4 times for the duration of the corresponding Telegram Premium subscription for Telegram Premium giveaways and prize_star_count / 500 times for one year for Telegram Star giveaways.
 @JsonSerializable()
-class ChatBoostSourceGiveaway {
+class ChatBoostSourceGiveaway extends ChatBoostSource {
   /// Source of the boost, always "giveaway"
   final String source;
 
@@ -23,16 +23,17 @@ class ChatBoostSourceGiveaway {
 
   /// Constructs a [ChatBoostSourceGiveaway] instance.
   const ChatBoostSourceGiveaway({
-    required this.source,
+    
     required this.giveawayMessageId,
     this.user,
     this.prizeStarCount,
     this.isUnclaimed,
-  });
+  }) : source = 'giveaway';
 
   /// Creates a [ChatBoostSourceGiveaway] instance from a JSON map.
   factory ChatBoostSourceGiveaway.fromJson(Map<String, dynamic> json) => _$ChatBoostSourceGiveawayFromJson(json);
 
   /// Converts a [ChatBoostSourceGiveaway] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$ChatBoostSourceGiveawayToJson(this);
 }

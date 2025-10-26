@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents an issue in one of the data fields that was provided by the user. The error is considered resolved when the field's value changes.
 @JsonSerializable()
-class PassportElementErrorDataField {
+class PassportElementErrorDataField extends PassportElementError {
   /// Error source, must be data
   final String source;
 
@@ -23,16 +23,17 @@ class PassportElementErrorDataField {
   /// Constructs a [PassportElementErrorDataField] instance.
   const PassportElementErrorDataField({
     required this.source,
-    required this.type,
+    
     required this.fieldName,
     required this.dataHash,
     required this.message,
-  });
+  }) : type = 'personal_details';
 
   /// Creates a [PassportElementErrorDataField] instance from a JSON map.
   factory PassportElementErrorDataField.fromJson(Map<String, dynamic> json) =>
       _$PassportElementErrorDataFieldFromJson(json);
 
   /// Converts a [PassportElementErrorDataField] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$PassportElementErrorDataFieldToJson(this);
 }

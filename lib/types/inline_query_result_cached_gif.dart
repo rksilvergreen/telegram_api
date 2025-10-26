@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with specified content instead of the animation.
 @JsonSerializable()
-class InlineQueryResultCachedGif {
+class InlineQueryResultCachedGif extends InlineQueryResult {
   /// Type of the result, must be gif
   final String type;
 
@@ -41,7 +41,7 @@ class InlineQueryResultCachedGif {
 
   /// Constructs a [InlineQueryResultCachedGif] instance.
   const InlineQueryResultCachedGif({
-    required this.type,
+    
     required this.id,
     required this.gifFileId,
     this.title,
@@ -51,11 +51,12 @@ class InlineQueryResultCachedGif {
     this.showCaptionAboveMedia,
     this.replyMarkup,
     this.inputMessageContent,
-  });
+  }) : type = 'T';
 
   /// Creates a [InlineQueryResultCachedGif] instance from a JSON map.
   factory InlineQueryResultCachedGif.fromJson(Map<String, dynamic> json) => _$InlineQueryResultCachedGifFromJson(json);
 
   /// Converts a [InlineQueryResultCachedGif] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InlineQueryResultCachedGifToJson(this);
 }

@@ -184,8 +184,8 @@ class ChatFullInfo {
   /// Constructs a [ChatFullInfo] instance.
   const ChatFullInfo({
     required this.id,
-    required this.type,
     required this.accentColorId,
+    required this.type,
     required this.maxReactionCount,
     required this.acceptedGiftTypes,
     this.title,

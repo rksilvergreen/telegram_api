@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// The paid media to send is a photo.
 @JsonSerializable()
-class InputPaidMediaPhoto {
+class InputPaidMediaPhoto extends InputPaidMedia {
   /// Type of the media, must be photo
   final String type;
 
@@ -10,11 +10,12 @@ class InputPaidMediaPhoto {
   final String media;
 
   /// Constructs a [InputPaidMediaPhoto] instance.
-  const InputPaidMediaPhoto({required this.type, required this.media});
+  const InputPaidMediaPhoto({ required this.media}) : type = 'T';
 
   /// Creates a [InputPaidMediaPhoto] instance from a JSON map.
   factory InputPaidMediaPhoto.fromJson(Map<String, dynamic> json) => _$InputPaidMediaPhotoFromJson(json);
 
   /// Converts a [InputPaidMediaPhoto] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InputPaidMediaPhotoToJson(this);
 }

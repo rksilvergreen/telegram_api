@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a link to a file stored on the Telegram servers. By default, this file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the file.
 @JsonSerializable()
-class InlineQueryResultCachedDocument {
+class InlineQueryResultCachedDocument extends InlineQueryResult {
   /// Type of the result, must be document
   final String type;
 
@@ -40,7 +40,7 @@ class InlineQueryResultCachedDocument {
 
   /// Constructs a [InlineQueryResultCachedDocument] instance.
   const InlineQueryResultCachedDocument({
-    required this.type,
+    
     required this.id,
     required this.title,
     required this.documentFileId,
@@ -50,12 +50,13 @@ class InlineQueryResultCachedDocument {
     this.captionEntities,
     this.replyMarkup,
     this.inputMessageContent,
-  });
+  }) : type = 'T';
 
   /// Creates a [InlineQueryResultCachedDocument] instance from a JSON map.
   factory InlineQueryResultCachedDocument.fromJson(Map<String, dynamic> json) =>
       _$InlineQueryResultCachedDocumentFromJson(json);
 
   /// Converts a [InlineQueryResultCachedDocument] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InlineQueryResultCachedDocumentToJson(this);
 }

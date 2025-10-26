@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// The background is a wallpaper in the JPEG format.
 @JsonSerializable()
-class BackgroundTypeWallpaper {
+class BackgroundTypeWallpaper extends BackgroundType {
   /// Type of the background, always "wallpaper"
   final String type;
 
@@ -22,17 +22,13 @@ class BackgroundTypeWallpaper {
   final bool? isMoving;
 
   /// Constructs a [BackgroundTypeWallpaper] instance.
-  const BackgroundTypeWallpaper({
-    required this.type,
-    required this.document,
-    required this.darkThemeDimming,
-    this.isBlurred,
-    this.isMoving,
-  });
+  const BackgroundTypeWallpaper({required this.document, required this.darkThemeDimming, this.isBlurred, this.isMoving})
+    : type = 'wallpaper';
 
   /// Creates a [BackgroundTypeWallpaper] instance from a JSON map.
   factory BackgroundTypeWallpaper.fromJson(Map<String, dynamic> json) => _$BackgroundTypeWallpaperFromJson(json);
 
   /// Converts a [BackgroundTypeWallpaper] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$BackgroundTypeWallpaperToJson(this);
 }

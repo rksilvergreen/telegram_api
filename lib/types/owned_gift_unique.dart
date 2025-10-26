@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Describes a unique gift received and owned by a user or a chat.
 @JsonSerializable()
-class OwnedGiftUnique {
+class OwnedGiftUnique extends OwnedGift {
   /// Type of the gift, always "unique"
   final String type;
 
@@ -39,7 +39,6 @@ class OwnedGiftUnique {
 
   /// Constructs a [OwnedGiftUnique] instance.
   const OwnedGiftUnique({
-    required this.type,
     required this.gift,
     required this.sendDate,
     this.ownedGiftId,
@@ -48,11 +47,12 @@ class OwnedGiftUnique {
     this.canBeTransferred,
     this.transferStarCount,
     this.nextTransferDate,
-  });
+  }) : type = 'unique';
 
   /// Creates a [OwnedGiftUnique] instance from a JSON map.
   factory OwnedGiftUnique.fromJson(Map<String, dynamic> json) => _$OwnedGiftUniqueFromJson(json);
 
   /// Converts a [OwnedGiftUnique] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$OwnedGiftUniqueToJson(this);
 }

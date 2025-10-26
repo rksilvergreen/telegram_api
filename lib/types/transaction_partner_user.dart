@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Describes a transaction with a user.
 @JsonSerializable()
-class TransactionPartnerUser {
+class TransactionPartnerUser extends TransactionPartner {
   /// Type of the transaction partner, always "user"
   final String type;
 
@@ -41,7 +41,7 @@ class TransactionPartnerUser {
 
   /// Constructs a [TransactionPartnerUser] instance.
   const TransactionPartnerUser({
-    required this.type,
+    
     required this.transactionType,
     required this.user,
     this.affiliate,
@@ -51,11 +51,12 @@ class TransactionPartnerUser {
     this.paidMediaPayload,
     this.gift,
     this.premiumSubscriptionDuration,
-  });
+  }) : type = 'user';
 
   /// Creates a [TransactionPartnerUser] instance from a JSON map.
   factory TransactionPartnerUser.fromJson(Map<String, dynamic> json) => _$TransactionPartnerUserFromJson(json);
 
   /// Converts a [TransactionPartnerUser] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$TransactionPartnerUserToJson(this);
 }

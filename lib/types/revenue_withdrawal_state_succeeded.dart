@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// The withdrawal succeeded.
 @JsonSerializable()
-class RevenueWithdrawalStateSucceeded {
+class RevenueWithdrawalStateSucceeded extends RevenueWithdrawalState {
   /// Type of the state, always "succeeded"
   final String type;
 
@@ -13,12 +13,13 @@ class RevenueWithdrawalStateSucceeded {
   final String url;
 
   /// Constructs a [RevenueWithdrawalStateSucceeded] instance.
-  const RevenueWithdrawalStateSucceeded({required this.type, required this.date, required this.url});
+  const RevenueWithdrawalStateSucceeded({ required this.date, required this.url}) : type = 'succeeded';
 
   /// Creates a [RevenueWithdrawalStateSucceeded] instance from a JSON map.
   factory RevenueWithdrawalStateSucceeded.fromJson(Map<String, dynamic> json) =>
       _$RevenueWithdrawalStateSucceededFromJson(json);
 
   /// Converts a [RevenueWithdrawalStateSucceeded] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$RevenueWithdrawalStateSucceededToJson(this);
 }

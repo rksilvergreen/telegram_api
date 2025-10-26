@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a link to a video file stored on the Telegram servers. By default, this video file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the video.
 @JsonSerializable()
-class InlineQueryResultCachedVideo {
+class InlineQueryResultCachedVideo extends InlineQueryResult {
   /// Type of the result, must be video
   final String type;
 
@@ -44,7 +44,7 @@ class InlineQueryResultCachedVideo {
 
   /// Constructs a [InlineQueryResultCachedVideo] instance.
   const InlineQueryResultCachedVideo({
-    required this.type,
+    
     required this.id,
     required this.videoFileId,
     required this.title,
@@ -55,12 +55,13 @@ class InlineQueryResultCachedVideo {
     this.showCaptionAboveMedia,
     this.replyMarkup,
     this.inputMessageContent,
-  });
+  }) : type = 'T';
 
   /// Creates a [InlineQueryResultCachedVideo] instance from a JSON map.
   factory InlineQueryResultCachedVideo.fromJson(Map<String, dynamic> json) =>
       _$InlineQueryResultCachedVideoFromJson(json);
 
   /// Converts a [InlineQueryResultCachedVideo] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InlineQueryResultCachedVideoToJson(this);
 }

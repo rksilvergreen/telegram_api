@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a venue. By default, the venue will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the venue.
 @JsonSerializable()
-class InlineQueryResultVenue {
+class InlineQueryResultVenue extends InlineQueryResult {
   /// Type of the result, must be venue
   final String type;
 
@@ -59,7 +59,7 @@ class InlineQueryResultVenue {
 
   /// Constructs a [InlineQueryResultVenue] instance.
   const InlineQueryResultVenue({
-    required this.type,
+    
     required this.id,
     required this.latitude,
     required this.longitude,
@@ -74,11 +74,12 @@ class InlineQueryResultVenue {
     this.thumbnailUrl,
     this.thumbnailWidth,
     this.thumbnailHeight,
-  });
+  }) : type = 'T';
 
   /// Creates a [InlineQueryResultVenue] instance from a JSON map.
   factory InlineQueryResultVenue.fromJson(Map<String, dynamic> json) => _$InlineQueryResultVenueFromJson(json);
 
   /// Converts a [InlineQueryResultVenue] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InlineQueryResultVenueToJson(this);
 }

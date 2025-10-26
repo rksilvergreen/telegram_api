@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// An animated profile photo in the MPEG4 format.
 @JsonSerializable()
-class InputProfilePhotoAnimated {
+class InputProfilePhotoAnimated extends InputProfilePhoto {
   /// Type of the profile photo, must be animated
   final String type;
 
@@ -14,11 +14,12 @@ class InputProfilePhotoAnimated {
   final double? mainFrameTimestamp;
 
   /// Constructs a [InputProfilePhotoAnimated] instance.
-  const InputProfilePhotoAnimated({required this.type, required this.animation, this.mainFrameTimestamp});
+  const InputProfilePhotoAnimated({ required this.animation, this.mainFrameTimestamp}) : type = 'T';
 
   /// Creates a [InputProfilePhotoAnimated] instance from a JSON map.
   factory InputProfilePhotoAnimated.fromJson(Map<String, dynamic> json) => _$InputProfilePhotoAnimatedFromJson(json);
 
   /// Converts a [InputProfilePhotoAnimated] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InputProfilePhotoAnimatedToJson(this);
 }

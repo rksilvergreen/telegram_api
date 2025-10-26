@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a general file to be sent.
 @JsonSerializable()
-class InputMediaDocument {
+class InputMediaDocument extends InputMedia {
   /// Type of the result, must be document
   final String type;
 
@@ -29,18 +29,19 @@ class InputMediaDocument {
 
   /// Constructs a [InputMediaDocument] instance.
   const InputMediaDocument({
-    required this.type,
+    
     required this.media,
     this.thumbnail,
     this.caption,
     this.parseMode,
     this.captionEntities,
     this.disableContentTypeDetection,
-  });
+  }) : type = 'T';
 
   /// Creates a [InputMediaDocument] instance from a JSON map.
   factory InputMediaDocument.fromJson(Map<String, dynamic> json) => _$InputMediaDocumentFromJson(json);
 
   /// Converts a [InputMediaDocument] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InputMediaDocumentToJson(this);
 }

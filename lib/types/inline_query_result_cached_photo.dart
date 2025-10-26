@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a link to a photo stored on the Telegram servers. By default, this photo will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the photo.
 @JsonSerializable()
-class InlineQueryResultCachedPhoto {
+class InlineQueryResultCachedPhoto extends InlineQueryResult {
   /// Type of the result, must be photo
   final String type;
 
@@ -44,7 +44,7 @@ class InlineQueryResultCachedPhoto {
 
   /// Constructs a [InlineQueryResultCachedPhoto] instance.
   const InlineQueryResultCachedPhoto({
-    required this.type,
+    
     required this.id,
     required this.photoFileId,
     this.title,
@@ -55,12 +55,13 @@ class InlineQueryResultCachedPhoto {
     this.showCaptionAboveMedia,
     this.replyMarkup,
     this.inputMessageContent,
-  });
+  }) : type = 'T';
 
   /// Creates a [InlineQueryResultCachedPhoto] instance from a JSON map.
   factory InlineQueryResultCachedPhoto.fromJson(Map<String, dynamic> json) =>
       _$InlineQueryResultCachedPhotoFromJson(json);
 
   /// Converts a [InlineQueryResultCachedPhoto] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InlineQueryResultCachedPhotoToJson(this);
 }

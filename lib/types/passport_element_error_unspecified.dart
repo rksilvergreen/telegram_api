@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents an issue in an unspecified place. The error is considered resolved when new data is added.
 @JsonSerializable()
-class PassportElementErrorUnspecified {
+class PassportElementErrorUnspecified extends PassportElementError {
   /// Error source, must be unspecified
   final String source;
 
@@ -29,5 +29,6 @@ class PassportElementErrorUnspecified {
       _$PassportElementErrorUnspecifiedFromJson(json);
 
   /// Converts a [PassportElementErrorUnspecified] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$PassportElementErrorUnspecifiedToJson(this);
 }

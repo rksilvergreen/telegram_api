@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Describes a story area pointing to a suggested reaction. Currently, a story can have up to 5 suggested reaction areas.
 @JsonSerializable()
-class StoryAreaTypeSuggestedReaction {
+class StoryAreaTypeSuggestedReaction extends StoryAreaType {
   /// Type of the area, always "suggested_reaction"
   final String type;
 
@@ -19,12 +19,13 @@ class StoryAreaTypeSuggestedReaction {
   final bool? isFlipped;
 
   /// Constructs a [StoryAreaTypeSuggestedReaction] instance.
-  const StoryAreaTypeSuggestedReaction({required this.type, required this.reactionType, this.isDark, this.isFlipped});
+  const StoryAreaTypeSuggestedReaction({ required this.reactionType, this.isDark, this.isFlipped}) : type = 'suggested_reaction';
 
   /// Creates a [StoryAreaTypeSuggestedReaction] instance from a JSON map.
   factory StoryAreaTypeSuggestedReaction.fromJson(Map<String, dynamic> json) =>
       _$StoryAreaTypeSuggestedReactionFromJson(json);
 
   /// Converts a [StoryAreaTypeSuggestedReaction] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$StoryAreaTypeSuggestedReactionToJson(this);
 }

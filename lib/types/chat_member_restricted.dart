@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a chat member that is under certain restrictions in the chat. Supergroups only.
 @JsonSerializable()
-class ChatMemberRestricted {
+class ChatMemberRestricted extends ChatMember {
   /// The member's status in the chat, always "restricted"
   final String status;
 
@@ -75,7 +75,7 @@ class ChatMemberRestricted {
 
   /// Constructs a [ChatMemberRestricted] instance.
   const ChatMemberRestricted({
-    required this.status,
+    
     required this.user,
     required this.isMember,
     required this.canSendMessages,
@@ -93,11 +93,12 @@ class ChatMemberRestricted {
     required this.canPinMessages,
     required this.canManageTopics,
     required this.untilDate,
-  });
+  }) : status = 'restricted';
 
   /// Creates a [ChatMemberRestricted] instance from a JSON map.
   factory ChatMemberRestricted.fromJson(Map<String, dynamic> json) => _$ChatMemberRestrictedFromJson(json);
 
   /// Converts a [ChatMemberRestricted] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$ChatMemberRestrictedToJson(this);
 }

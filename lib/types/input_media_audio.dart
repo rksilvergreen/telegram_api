@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents an audio file to be treated as music to be sent.
 @JsonSerializable()
-class InputMediaAudio {
+class InputMediaAudio extends InputMedia {
   /// Type of the result, must be audio
   final String type;
 
@@ -34,7 +34,7 @@ class InputMediaAudio {
 
   /// Constructs a [InputMediaAudio] instance.
   const InputMediaAudio({
-    required this.type,
+    
     required this.media,
     this.thumbnail,
     this.caption,
@@ -43,11 +43,12 @@ class InputMediaAudio {
     this.duration,
     this.performer,
     this.title,
-  });
+  }) : type = 'T';
 
   /// Creates a [InputMediaAudio] instance from a JSON map.
   factory InputMediaAudio.fromJson(Map<String, dynamic> json) => _$InputMediaAudioFromJson(json);
 
   /// Converts a [InputMediaAudio] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InputMediaAudioToJson(this);
 }

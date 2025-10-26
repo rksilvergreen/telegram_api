@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// The message was originally sent to a channel chat.
 @JsonSerializable()
-class MessageOriginChannel {
+class MessageOriginChannel extends MessageOrigin {
   /// Type of the message origin, always "channel"
   final String type;
 
@@ -21,17 +21,13 @@ class MessageOriginChannel {
   final String? authorSignature;
 
   /// Constructs a [MessageOriginChannel] instance.
-  const MessageOriginChannel({
-    required this.type,
-    required this.date,
-    required this.chat,
-    required this.messageId,
-    this.authorSignature,
-  });
+  const MessageOriginChannel({required this.date, required this.chat, required this.messageId, this.authorSignature})
+    : type = 'channel';
 
   /// Creates a [MessageOriginChannel] instance from a JSON map.
   factory MessageOriginChannel.fromJson(Map<String, dynamic> json) => _$MessageOriginChannelFromJson(json);
 
   /// Converts a [MessageOriginChannel] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$MessageOriginChannelToJson(this);
 }

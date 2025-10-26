@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// A static profile photo in the .JPG format.
 @JsonSerializable()
-class InputProfilePhotoStatic {
+class InputProfilePhotoStatic extends InputProfilePhoto {
   /// Type of the profile photo, must be static
   final String type;
 
@@ -10,11 +10,12 @@ class InputProfilePhotoStatic {
   final String photo;
 
   /// Constructs a [InputProfilePhotoStatic] instance.
-  const InputProfilePhotoStatic({required this.type, required this.photo});
+  const InputProfilePhotoStatic({ required this.photo}) : type = 'T';
 
   /// Creates a [InputProfilePhotoStatic] instance from a JSON map.
   factory InputProfilePhotoStatic.fromJson(Map<String, dynamic> json) => _$InputProfilePhotoStaticFromJson(json);
 
   /// Converts a [InputProfilePhotoStatic] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InputProfilePhotoStaticToJson(this);
 }

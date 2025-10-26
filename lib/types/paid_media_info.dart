@@ -9,7 +9,7 @@ class PaidMediaInfo {
 
   /// Information about the paid media
   @JsonKey(name: 'paid_media')
-  final List<PaidMedia> paidMedia;
+  final List<PaidMedia>paidMedia;
 
   /// Constructs a [PaidMediaInfo] instance.
   const PaidMediaInfo({required this.starCount, required this.paidMedia});

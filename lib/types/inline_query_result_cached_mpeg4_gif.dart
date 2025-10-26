@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a link to a video animation (H.264/MPEG-4 AVC video without sound) stored on the Telegram servers. By default, this animated MPEG-4 file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.
 @JsonSerializable()
-class InlineQueryResultCachedMpeg4Gif {
+class InlineQueryResultCachedMpeg4Gif extends InlineQueryResult {
   /// Type of the result, must be mpeg4_gif
   final String type;
 
@@ -41,7 +41,7 @@ class InlineQueryResultCachedMpeg4Gif {
 
   /// Constructs a [InlineQueryResultCachedMpeg4Gif] instance.
   const InlineQueryResultCachedMpeg4Gif({
-    required this.type,
+    
     required this.id,
     required this.mpeg4FileId,
     this.title,
@@ -51,12 +51,13 @@ class InlineQueryResultCachedMpeg4Gif {
     this.showCaptionAboveMedia,
     this.replyMarkup,
     this.inputMessageContent,
-  });
+  }) : type = 'T';
 
   /// Creates a [InlineQueryResultCachedMpeg4Gif] instance from a JSON map.
   factory InlineQueryResultCachedMpeg4Gif.fromJson(Map<String, dynamic> json) =>
       _$InlineQueryResultCachedMpeg4GifFromJson(json);
 
   /// Converts a [InlineQueryResultCachedMpeg4Gif] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InlineQueryResultCachedMpeg4GifToJson(this);
 }

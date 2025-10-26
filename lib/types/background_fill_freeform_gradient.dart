@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// The background is a freeform gradient that rotates after every message in the chat.
 @JsonSerializable()
-class BackgroundFillFreeformGradient {
+class BackgroundFillFreeformGradient extends BackgroundFill {
   /// Type of the background fill, always "freeform_gradient"
   final String type;
 
@@ -10,12 +10,13 @@ class BackgroundFillFreeformGradient {
   final List<int> colors;
 
   /// Constructs a [BackgroundFillFreeformGradient] instance.
-  const BackgroundFillFreeformGradient({required this.type, required this.colors});
+  const BackgroundFillFreeformGradient({required this.colors}) : type = 'freeform_gradient';
 
   /// Creates a [BackgroundFillFreeformGradient] instance from a JSON map.
   factory BackgroundFillFreeformGradient.fromJson(Map<String, dynamic> json) =>
       _$BackgroundFillFreeformGradientFromJson(json);
 
   /// Converts a [BackgroundFillFreeformGradient] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$BackgroundFillFreeformGradientToJson(this);
 }

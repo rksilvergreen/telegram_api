@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a link to a voice message stored on the Telegram servers. By default, this voice message will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the voice message.
 @JsonSerializable()
-class InlineQueryResultCachedVoice {
+class InlineQueryResultCachedVoice extends InlineQueryResult {
   /// Type of the result, must be voice
   final String type;
 
@@ -37,7 +37,7 @@ class InlineQueryResultCachedVoice {
 
   /// Constructs a [InlineQueryResultCachedVoice] instance.
   const InlineQueryResultCachedVoice({
-    required this.type,
+    
     required this.id,
     required this.voiceFileId,
     required this.title,
@@ -46,12 +46,13 @@ class InlineQueryResultCachedVoice {
     this.captionEntities,
     this.replyMarkup,
     this.inputMessageContent,
-  });
+  }) : type = 'T';
 
   /// Creates a [InlineQueryResultCachedVoice] instance from a JSON map.
   factory InlineQueryResultCachedVoice.fromJson(Map<String, dynamic> json) =>
       _$InlineQueryResultCachedVoiceFromJson(json);
 
   /// Converts a [InlineQueryResultCachedVoice] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InlineQueryResultCachedVoiceToJson(this);
 }

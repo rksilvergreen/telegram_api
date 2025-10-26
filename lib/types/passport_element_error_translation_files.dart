@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation change.
 @JsonSerializable()
-class PassportElementErrorTranslationFiles {
+class PassportElementErrorTranslationFiles extends PassportElementError {
   /// Error source, must be translation_files
   final String source;
 
@@ -19,15 +19,16 @@ class PassportElementErrorTranslationFiles {
   /// Constructs a [PassportElementErrorTranslationFiles] instance.
   const PassportElementErrorTranslationFiles({
     required this.source,
-    required this.type,
+    
     required this.fileHashes,
     required this.message,
-  });
+  }) : type = 'passport';
 
   /// Creates a [PassportElementErrorTranslationFiles] instance from a JSON map.
   factory PassportElementErrorTranslationFiles.fromJson(Map<String, dynamic> json) =>
       _$PassportElementErrorTranslationFilesFromJson(json);
 
   /// Converts a [PassportElementErrorTranslationFiles] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$PassportElementErrorTranslationFilesToJson(this);
 }

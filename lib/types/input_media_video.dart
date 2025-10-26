@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a video to be sent.
 @JsonSerializable()
-class InputMediaVideo {
+class InputMediaVideo extends InputMedia {
   /// Type of the result, must be video
   final String type;
 
@@ -53,7 +53,7 @@ class InputMediaVideo {
 
   /// Constructs a [InputMediaVideo] instance.
   const InputMediaVideo({
-    required this.type,
+    
     required this.media,
     this.thumbnail,
     this.cover,
@@ -67,11 +67,12 @@ class InputMediaVideo {
     this.duration,
     this.supportsStreaming,
     this.hasSpoiler,
-  });
+  }) : type = 'T';
 
   /// Creates a [InputMediaVideo] instance from a JSON map.
   factory InputMediaVideo.fromJson(Map<String, dynamic> json) => _$InputMediaVideoFromJson(json);
 
   /// Converts a [InputMediaVideo] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InputMediaVideoToJson(this);
 }

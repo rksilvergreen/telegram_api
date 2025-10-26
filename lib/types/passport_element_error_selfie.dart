@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents an issue with the selfie with a document. The error is considered resolved when the file with the selfie changes.
 @JsonSerializable()
-class PassportElementErrorSelfie {
+class PassportElementErrorSelfie extends PassportElementError {
   /// Error source, must be selfie
   final String source;
 
@@ -19,14 +19,15 @@ class PassportElementErrorSelfie {
   /// Constructs a [PassportElementErrorSelfie] instance.
   const PassportElementErrorSelfie({
     required this.source,
-    required this.type,
+    
     required this.fileHash,
     required this.message,
-  });
+  }) : type = 'passport';
 
   /// Creates a [PassportElementErrorSelfie] instance from a JSON map.
   factory PassportElementErrorSelfie.fromJson(Map<String, dynamic> json) => _$PassportElementErrorSelfieFromJson(json);
 
   /// Converts a [PassportElementErrorSelfie] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$PassportElementErrorSelfieToJson(this);
 }

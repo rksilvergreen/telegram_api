@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// The background is filled using the selected color.
 @JsonSerializable()
-class BackgroundFillSolid {
+class BackgroundFillSolid extends BackgroundFill {
   /// Type of the background fill, always "solid"
   final String type;
 
@@ -10,11 +10,12 @@ class BackgroundFillSolid {
   final int color;
 
   /// Constructs a [BackgroundFillSolid] instance.
-  const BackgroundFillSolid({required this.type, required this.color});
+  const BackgroundFillSolid({required this.color}) : type = 'solid';
 
   /// Creates a [BackgroundFillSolid] instance from a JSON map.
   factory BackgroundFillSolid.fromJson(Map<String, dynamic> json) => _$BackgroundFillSolidFromJson(json);
 
   /// Converts a [BackgroundFillSolid] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$BackgroundFillSolidToJson(this);
 }

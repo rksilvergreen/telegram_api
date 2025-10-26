@@ -1,0 +1,210 @@
+
+ReactionType.dart:
+  static ReactionType fromJson(Map<String, dynamic> json) {
+    switch (json['type'] as String) {
+      case 'emoji':
+        return ReactionTypeEmoji.fromJson(json);
+      case 'custom_emoji':
+        return ReactionTypeCustomEmoji.fromJson(json);
+      case 'paid':
+        return ReactionTypePaid.fromJson(json);
+      default:
+        throw ArgumentError('Unknown ReactionType type: ${json["type"]}');
+    }
+  }
+
+ChatBoostSource.dart:
+  static ChatBoostSource fromJson(Map<String, dynamic> json) {
+    switch (json['source'] as String) {
+      case 'premium':
+        return ChatBoostSourcePremium.fromJson(json);
+      case 'gift_code':
+        return ChatBoostSourceGiftCode.fromJson(json);
+      case 'giveaway':
+        return ChatBoostSourceGiveaway.fromJson(json);
+      default:
+        throw ArgumentError('Unknown ChatBoostSource source: ${json["source"]}');
+    }
+  }
+
+InputMedia.dart:
+  static InputMedia fromJson(Map<String, dynamic> json) {
+    switch (json['type'] as String) {
+      case 'animation':
+        return InputMediaAnimation.fromJson(json);
+      case 'document':
+        return InputMediaDocument.fromJson(json);
+      case 'audio':
+        return InputMediaAudio.fromJson(json);
+      case 'photo':
+        return InputMediaPhoto.fromJson(json);
+      case 'video':
+        return InputMediaVideo.fromJson(json);
+      default:
+        throw ArgumentError('Unknown InputMedia type: ${json["type"]}');
+    }
+  }
+
+InputPaidMedia.dart:
+  static InputPaidMedia fromJson(Map<String, dynamic> json) {
+    switch (json['type'] as String) {
+      case 'photo':
+        return InputPaidMediaPhoto.fromJson(json);
+      case 'video':
+        return InputPaidMediaVideo.fromJson(json);
+      default:
+        throw ArgumentError('Unknown InputPaidMedia type: ${json["type"]}');
+    }
+  }
+
+InputProfilePhoto.dart:
+  static InputProfilePhoto fromJson(Map<String, dynamic> json) {
+    switch (json['type'] as String) {
+      case 'static':
+        return InputProfilePhotoStatic.fromJson(json);
+      case 'animated':
+        return InputProfilePhotoAnimated.fromJson(json);
+      default:
+        throw ArgumentError('Unknown InputProfilePhoto type: ${json["type"]}');
+    }
+  }
+
+InputStoryContent.dart:
+  static InputStoryContent fromJson(Map<String, dynamic> json) {
+    switch (json['type'] as String) {
+      case 'photo':
+        return InputStoryContentPhoto.fromJson(json);
+      case 'video':
+        return InputStoryContentVideo.fromJson(json);
+      default:
+        throw ArgumentError('Unknown InputStoryContent type: ${json["type"]}');
+    }
+  }
+
+InlineQueryResult.dart:
+  static InlineQueryResult fromJson(Map<String, dynamic> json) {
+    switch (json['type'] as String) {
+      case 'cached_audio':
+        return InlineQueryResultCachedAudio.fromJson(json);
+      case 'cached_document':
+        return InlineQueryResultCachedDocument.fromJson(json);
+      case 'cached_gif':
+        return InlineQueryResultCachedGif.fromJson(json);
+      case 'cached_mpeg4_gif':
+        return InlineQueryResultCachedMpeg4Gif.fromJson(json);
+      case 'cached_photo':
+        return InlineQueryResultCachedPhoto.fromJson(json);
+      case 'cached_sticker':
+        return InlineQueryResultCachedSticker.fromJson(json);
+      case 'cached_video':
+        return InlineQueryResultCachedVideo.fromJson(json);
+      case 'cached_voice':
+        return InlineQueryResultCachedVoice.fromJson(json);
+      case 'article':
+        return InlineQueryResultArticle.fromJson(json);
+      case 'audio':
+        return InlineQueryResultAudio.fromJson(json);
+      case 'contact':
+        return InlineQueryResultContact.fromJson(json);
+      case 'game':
+        return InlineQueryResultGame.fromJson(json);
+      case 'document':
+        return InlineQueryResultDocument.fromJson(json);
+      case 'gif':
+        return InlineQueryResultGif.fromJson(json);
+      case 'location':
+        return InlineQueryResultLocation.fromJson(json);
+      case 'mpeg4_gif':
+        return InlineQueryResultMpeg4Gif.fromJson(json);
+      case 'photo':
+        return InlineQueryResultPhoto.fromJson(json);
+      case 'venue':
+        return InlineQueryResultVenue.fromJson(json);
+      case 'video':
+        return InlineQueryResultVideo.fromJson(json);
+      case 'voice':
+        return InlineQueryResultVoice.fromJson(json);
+      default:
+        throw ArgumentError('Unknown InlineQueryResult type: ${json["type"]}');
+    }
+  }
+
+RevenueWithdrawalState.dart:
+  static RevenueWithdrawalState fromJson(Map<String, dynamic> json) {
+    switch (json['status'] as String) {
+      case 'pending':
+        return RevenueWithdrawalStatePending.fromJson(json);
+      case 'succeeded':
+        return RevenueWithdrawalStateSucceeded.fromJson(json);
+      case 'failed':
+        return RevenueWithdrawalStateFailed.fromJson(json);
+      default:
+        throw ArgumentError('Unknown RevenueWithdrawalState status: ${json["status"]}');
+    }
+  }
+
+TransactionPartner.dart:
+  static TransactionPartner fromJson(Map<String, dynamic> json) {
+    switch (json['type'] as String) {
+      case 'user':
+        return TransactionPartnerUser.fromJson(json);
+      case 'chat':
+        return TransactionPartnerChat.fromJson(json);
+      case 'affiliate_program':
+        return TransactionPartnerAffiliateProgram.fromJson(json);
+      case 'fragment':
+        return TransactionPartnerFragment.fromJson(json);
+      case 'telegram_ads':
+        return TransactionPartnerTelegramAds.fromJson(json);
+      case 'telegram_api':
+        return TransactionPartnerTelegramApi.fromJson(json);
+      case 'other':
+        return TransactionPartnerOther.fromJson(json);
+      default:
+        throw ArgumentError('Unknown TransactionPartner type: ${json["type"]}');
+    }
+  }
+
+StoryAreaType.dart:
+  static StoryAreaType fromJson(Map<String, dynamic> json) {
+    switch (json['type'] as String) {
+      case 'location':
+        return StoryAreaTypeLocation.fromJson(json);
+      case 'suggested_reaction':
+        return StoryAreaTypeSuggestedReaction.fromJson(json);
+      case 'link':
+        return StoryAreaTypeLink.fromJson(json);
+      case 'weather':
+        return StoryAreaTypeWeather.fromJson(json);
+      case 'unique_gift':
+        return StoryAreaTypeUniqueGift.fromJson(json);
+      default:
+        throw ArgumentError('Unknown StoryAreaType type: ${json["type"]}');
+    }
+  }
+
+PassportElementError.dart:
+  static PassportElementError fromJson(Map<String, dynamic> json) {
+    switch (json['source'] as String) {
+      case 'data':
+        return PassportElementErrorDataField.fromJson(json);
+      case 'front_side':
+        return PassportElementErrorFrontSide.fromJson(json);
+      case 'reverse_side':
+        return PassportElementErrorReverseSide.fromJson(json);
+      case 'selfie':
+        return PassportElementErrorSelfie.fromJson(json);
+      case 'file':
+        return PassportElementErrorFile.fromJson(json);
+      case 'files':
+        return PassportElementErrorFiles.fromJson(json);
+      case 'translation_file':
+        return PassportElementErrorTranslationFile.fromJson(json);
+      case 'translation_files':
+        return PassportElementErrorTranslationFiles.fromJson(json);
+      case 'unspecified':
+        return PassportElementErrorUnspecified.fromJson(json);
+      default:
+        throw ArgumentError('Unknown PassportElementError source: ${json["source"]}');
+    }
+  }

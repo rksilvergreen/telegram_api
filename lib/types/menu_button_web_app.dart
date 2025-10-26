@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a menu button, which launches a Web App.
 @JsonSerializable()
-class MenuButtonWebApp {
+class MenuButtonWebApp extends MenuButton {
   /// Type of the button, must be web_app
   final String type;
 
@@ -14,11 +14,12 @@ class MenuButtonWebApp {
   final WebAppInfo webApp;
 
   /// Constructs a [MenuButtonWebApp] instance.
-  const MenuButtonWebApp({required this.type, required this.text, required this.webApp});
+  const MenuButtonWebApp({ required this.text, required this.webApp}) : type = 'T';
 
   /// Creates a [MenuButtonWebApp] instance from a JSON map.
   factory MenuButtonWebApp.fromJson(Map<String, dynamic> json) => _$MenuButtonWebAppFromJson(json);
 
   /// Converts a [MenuButtonWebApp] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$MenuButtonWebAppToJson(this);
 }

@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a chat member that has some additional privileges.
 @JsonSerializable()
-class ChatMemberAdministrator {
+class ChatMemberAdministrator extends ChatMember {
   /// The member's status in the chat, always "administrator"
   final String status;
 
@@ -83,7 +83,7 @@ class ChatMemberAdministrator {
 
   /// Constructs a [ChatMemberAdministrator] instance.
   const ChatMemberAdministrator({
-    required this.status,
+    
     required this.user,
     required this.canBeEdited,
     required this.isAnonymous,
@@ -103,11 +103,12 @@ class ChatMemberAdministrator {
     this.canManageTopics,
     this.canManageDirectMessages,
     this.customTitle,
-  });
+  }) : status = 'administrator';
 
   /// Creates a [ChatMemberAdministrator] instance from a JSON map.
   factory ChatMemberAdministrator.fromJson(Map<String, dynamic> json) => _$ChatMemberAdministratorFromJson(json);
 
   /// Converts a [ChatMemberAdministrator] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$ChatMemberAdministratorToJson(this);
 }

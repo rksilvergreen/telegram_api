@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Describes a regular gift owned by a user or a chat.
 @JsonSerializable()
-class OwnedGiftRegular {
+class OwnedGiftRegular extends OwnedGift {
   /// Type of the gift, always "regular"
   final String type;
 
@@ -53,7 +53,6 @@ class OwnedGiftRegular {
 
   /// Constructs a [OwnedGiftRegular] instance.
   const OwnedGiftRegular({
-    required this.type,
     required this.gift,
     required this.sendDate,
     this.ownedGiftId,
@@ -66,11 +65,12 @@ class OwnedGiftRegular {
     this.wasRefunded,
     this.convertStarCount,
     this.prepaidUpgradeStarCount,
-  });
+  }) : type = 'regular';
 
   /// Creates a [OwnedGiftRegular] instance from a JSON map.
   factory OwnedGiftRegular.fromJson(Map<String, dynamic> json) => _$OwnedGiftRegularFromJson(json);
 
   /// Converts a [OwnedGiftRegular] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$OwnedGiftRegularToJson(this);
 }

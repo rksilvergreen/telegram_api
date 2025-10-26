@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a Game.
 @JsonSerializable()
-class InlineQueryResultGame {
+class InlineQueryResultGame extends InlineQueryResult {
   /// Type of the result, must be game
   final String type;
 
@@ -18,11 +18,12 @@ class InlineQueryResultGame {
   final InlineKeyboardMarkup? replyMarkup;
 
   /// Constructs a [InlineQueryResultGame] instance.
-  const InlineQueryResultGame({required this.type, required this.id, required this.gameShortName, this.replyMarkup});
+  const InlineQueryResultGame({ required this.id, required this.gameShortName, this.replyMarkup}) : type = 'T';
 
   /// Creates a [InlineQueryResultGame] instance from a JSON map.
   factory InlineQueryResultGame.fromJson(Map<String, dynamic> json) => _$InlineQueryResultGameFromJson(json);
 
   /// Converts a [InlineQueryResultGame] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InlineQueryResultGameToJson(this);
 }

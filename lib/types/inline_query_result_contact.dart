@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a contact with a phone number. By default, this contact will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the contact.
 @JsonSerializable()
-class InlineQueryResultContact {
+class InlineQueryResultContact extends InlineQueryResult {
   /// Type of the result, must be contact
   final String type;
 
@@ -46,7 +46,7 @@ class InlineQueryResultContact {
 
   /// Constructs a [InlineQueryResultContact] instance.
   const InlineQueryResultContact({
-    required this.type,
+    
     required this.id,
     required this.phoneNumber,
     required this.firstName,
@@ -57,11 +57,12 @@ class InlineQueryResultContact {
     this.thumbnailUrl,
     this.thumbnailWidth,
     this.thumbnailHeight,
-  });
+  }) : type = 'T';
 
   /// Creates a [InlineQueryResultContact] instance from a JSON map.
   factory InlineQueryResultContact.fromJson(Map<String, dynamic> json) => _$InlineQueryResultContactFromJson(json);
 
   /// Converts a [InlineQueryResultContact] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InlineQueryResultContactToJson(this);
 }

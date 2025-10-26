@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents an animation file (GIF or H.264/MPEG-4 AVC video without sound) to be sent.
 @JsonSerializable()
-class InputMediaAnimation {
+class InputMediaAnimation extends InputMedia {
   /// Type of the result, must be animation
   final String type;
 
@@ -42,7 +42,7 @@ class InputMediaAnimation {
 
   /// Constructs a [InputMediaAnimation] instance.
   const InputMediaAnimation({
-    required this.type,
+    
     required this.media,
     this.thumbnail,
     this.caption,
@@ -53,11 +53,12 @@ class InputMediaAnimation {
     this.height,
     this.duration,
     this.hasSpoiler,
-  });
+  }) : type = 'T';
 
   /// Creates a [InputMediaAnimation] instance from a JSON map.
   factory InputMediaAnimation.fromJson(Map<String, dynamic> json) => _$InputMediaAnimationFromJson(json);
 
   /// Converts a [InputMediaAnimation] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InputMediaAnimationToJson(this);
 }

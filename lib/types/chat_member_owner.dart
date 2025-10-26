@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a chat member that owns the chat and has all administrator privileges.
 @JsonSerializable()
-class ChatMemberOwner {
+class ChatMemberOwner extends ChatMember {
   /// The member's status in the chat, always "creator"
   final String status;
 
@@ -18,11 +18,12 @@ class ChatMemberOwner {
   final String? customTitle;
 
   /// Constructs a [ChatMemberOwner] instance.
-  const ChatMemberOwner({required this.status, required this.user, required this.isAnonymous, this.customTitle});
+  const ChatMemberOwner({ required this.user, required this.isAnonymous, this.customTitle}) : status = 'creator';
 
   /// Creates a [ChatMemberOwner] instance from a JSON map.
   factory ChatMemberOwner.fromJson(Map<String, dynamic> json) => _$ChatMemberOwnerFromJson(json);
 
   /// Converts a [ChatMemberOwner] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$ChatMemberOwnerToJson(this);
 }

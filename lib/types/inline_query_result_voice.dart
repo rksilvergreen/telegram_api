@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the the voice message.
 @JsonSerializable()
-class InlineQueryResultVoice {
+class InlineQueryResultVoice extends InlineQueryResult {
   /// Type of the result, must be voice
   final String type;
 
@@ -41,7 +41,7 @@ class InlineQueryResultVoice {
 
   /// Constructs a [InlineQueryResultVoice] instance.
   const InlineQueryResultVoice({
-    required this.type,
+    
     required this.id,
     required this.voiceUrl,
     required this.title,
@@ -51,11 +51,12 @@ class InlineQueryResultVoice {
     this.voiceDuration,
     this.replyMarkup,
     this.inputMessageContent,
-  });
+  }) : type = 'T';
 
   /// Creates a [InlineQueryResultVoice] instance from a JSON map.
   factory InlineQueryResultVoice.fromJson(Map<String, dynamic> json) => _$InlineQueryResultVoiceFromJson(json);
 
   /// Converts a [InlineQueryResultVoice] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InlineQueryResultVoiceToJson(this);
 }

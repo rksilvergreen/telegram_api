@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// The background is a .PNG or .TGV (gzipped subset of SVG with MIME type "application/x-tgwallpattern") pattern to be combined with the background fill chosen by the user.
 @JsonSerializable()
-class BackgroundTypePattern {
+class BackgroundTypePattern extends BackgroundType {
   /// Type of the background, always "pattern"
   final String type;
 
@@ -25,17 +25,17 @@ class BackgroundTypePattern {
 
   /// Constructs a [BackgroundTypePattern] instance.
   const BackgroundTypePattern({
-    required this.type,
     required this.document,
     required this.fill,
     required this.intensity,
     this.isInverted,
     this.isMoving,
-  });
+  }) : type = 'pattern';
 
   /// Creates a [BackgroundTypePattern] instance from a JSON map.
   factory BackgroundTypePattern.fromJson(Map<String, dynamic> json) => _$BackgroundTypePatternFromJson(json);
 
   /// Converts a [BackgroundTypePattern] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$BackgroundTypePatternToJson(this);
 }

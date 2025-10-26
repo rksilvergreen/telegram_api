@@ -8,6 +8,7 @@ class AnswerWebAppQuery {
   final String webAppQueryId;
 
   /// A JSON-serialized object describing the message to be sent
+  @InlineQueryResultConverter()
   final InlineQueryResult result;
 
   /// Constructs a [AnswerWebAppQuery] instance.

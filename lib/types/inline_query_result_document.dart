@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a link to a file. By default, this file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the file. Currently, only .PDF and .ZIP files can be sent using this method.
 @JsonSerializable()
-class InlineQueryResultDocument {
+class InlineQueryResultDocument extends InlineQueryResult {
   /// Type of the result, must be document
   final String type;
 
@@ -56,7 +56,7 @@ class InlineQueryResultDocument {
 
   /// Constructs a [InlineQueryResultDocument] instance.
   const InlineQueryResultDocument({
-    required this.type,
+    
     required this.id,
     required this.title,
     required this.documentUrl,
@@ -70,11 +70,12 @@ class InlineQueryResultDocument {
     this.thumbnailUrl,
     this.thumbnailWidth,
     this.thumbnailHeight,
-  });
+  }) : type = 'T';
 
   /// Creates a [InlineQueryResultDocument] instance from a JSON map.
   factory InlineQueryResultDocument.fromJson(Map<String, dynamic> json) => _$InlineQueryResultDocumentFromJson(json);
 
   /// Converts a [InlineQueryResultDocument] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InlineQueryResultDocumentToJson(this);
 }

@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents the scope of bot commands, covering a specific member of a group or supergroup chat.
 @JsonSerializable()
-class BotCommandScopeChatMember {
+class BotCommandScopeChatMember extends BotCommandScope {
   /// Scope type, must be chat_member
   final String type;
 
@@ -15,11 +15,12 @@ class BotCommandScopeChatMember {
   final int userId;
 
   /// Constructs a [BotCommandScopeChatMember] instance.
-  const BotCommandScopeChatMember({required this.type, required this.chatId, required this.userId});
+  const BotCommandScopeChatMember({ required this.chatId, required this.userId}) : type = 'chat_member';
 
   /// Creates a [BotCommandScopeChatMember] instance from a JSON map.
   factory BotCommandScopeChatMember.fromJson(Map<String, dynamic> json) => _$BotCommandScopeChatMemberFromJson(json);
 
   /// Converts a [BotCommandScopeChatMember] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$BotCommandScopeChatMemberToJson(this);
 }

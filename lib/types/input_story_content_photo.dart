@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Describes a photo to post as a story.
 @JsonSerializable()
-class InputStoryContentPhoto {
+class InputStoryContentPhoto extends InputStoryContent {
   /// Type of the content, must be photo
   final String type;
 
@@ -10,11 +10,12 @@ class InputStoryContentPhoto {
   final String photo;
 
   /// Constructs a [InputStoryContentPhoto] instance.
-  const InputStoryContentPhoto({required this.type, required this.photo});
+  const InputStoryContentPhoto({ required this.photo}) : type = 'T';
 
   /// Creates a [InputStoryContentPhoto] instance from a JSON map.
   factory InputStoryContentPhoto.fromJson(Map<String, dynamic> json) => _$InputStoryContentPhotoFromJson(json);
 
   /// Converts a [InputStoryContentPhoto] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InputStoryContentPhotoToJson(this);
 }

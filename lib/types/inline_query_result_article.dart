@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents a link to an article or web page.
 @JsonSerializable()
-class InlineQueryResultArticle {
+class InlineQueryResultArticle extends InlineQueryResult {
   /// Type of the result, must be article
   final String type;
 
@@ -40,7 +40,7 @@ class InlineQueryResultArticle {
 
   /// Constructs a [InlineQueryResultArticle] instance.
   const InlineQueryResultArticle({
-    required this.type,
+    
     required this.id,
     required this.title,
     required this.inputMessageContent,
@@ -50,11 +50,12 @@ class InlineQueryResultArticle {
     this.thumbnailUrl,
     this.thumbnailWidth,
     this.thumbnailHeight,
-  });
+  }) : type = 'T';
 
   /// Creates a [InlineQueryResultArticle] instance from a JSON map.
   factory InlineQueryResultArticle.fromJson(Map<String, dynamic> json) => _$InlineQueryResultArticleFromJson(json);
 
   /// Converts a [InlineQueryResultArticle] instance to a JSON map.
+  @override
   Map<String, dynamic> toJson() => _$InlineQueryResultArticleToJson(this);
 }
