@@ -10,7 +10,7 @@ class BusinessIntro {
   final String? message;
 
   /// Optional. Sticker of the business intro
-  final Map<String, dynamic>? sticker;
+  final Sticker? sticker;
 
   /// Constructs a [BusinessIntro] instance.
   const BusinessIntro({this.title, this.message, this.sticker});

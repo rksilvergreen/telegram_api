@@ -4,7 +4,7 @@ part of '../telegram_api.dart';
 @JsonSerializable()
 class ReactionCount {
   /// Type of the reaction
-  final Map<String, dynamic> type;
+  final ReactionType type;
 
   /// Number of times the reaction was added
   @JsonKey(name: 'total_count')

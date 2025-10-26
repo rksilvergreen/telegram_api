@@ -7,7 +7,7 @@ class ChatBoostUpdated {
   final Chat chat;
 
   /// Information about the chat boost
-  final Map<String, dynamic> boost;
+  final ChatBoost boost;
 
   /// Constructs a [ChatBoostUpdated] instance.
   const ChatBoostUpdated({required this.chat, required this.boost});

@@ -20,7 +20,7 @@ class Game {
   final List<MessageEntity>? textEntities;
 
   /// Optional. Animation that will be displayed in the game message in chats. Upload via BotFather
-  final Map<String, dynamic>? animation;
+  final Animation? animation;
 
   /// Constructs a [Game] instance.
   const Game({

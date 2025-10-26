@@ -7,7 +7,7 @@ class UniqueGiftBackdrop {
   final String name;
 
   /// Colors of the backdrop
-  final Map<String, dynamic> colors;
+  final UniqueGiftBackdropColors colors;
 
   /// The number of unique gifts that receive this backdrop for every 1000 gifts upgraded
   @JsonKey(name: 'rarity_per_mille')

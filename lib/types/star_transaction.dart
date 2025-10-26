@@ -17,10 +17,10 @@ class StarTransaction {
   final int date;
 
   /// Optional. Source of an incoming transaction (e.g., a user purchasing goods or services, Fragment refunding a failed withdrawal). Only for incoming transactions
-  final Map<String, dynamic>? source;
+  final TransactionPartner? source;
 
   /// Optional. Receiver of an outgoing transaction (e.g., a user for a purchase refund, Fragment for a withdrawal). Only for outgoing transactions
-  final Map<String, dynamic>? receiver;
+  final TransactionPartner? receiver;
 
   /// Constructs a [StarTransaction] instance.
   const StarTransaction({

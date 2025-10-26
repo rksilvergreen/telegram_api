@@ -15,7 +15,7 @@ class ChatBoostRemoved {
   final int removeDate;
 
   /// Source of the removed boost
-  final Map<String, dynamic> source;
+  final ChatBoostSource source;
 
   /// Constructs a [ChatBoostRemoved] instance.
   const ChatBoostRemoved({required this.chat, required this.boostId, required this.removeDate, required this.source});

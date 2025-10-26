@@ -17,7 +17,7 @@ class BusinessConnection {
   final int date;
 
   /// Optional. Rights of the business bot
-  final Map<String, dynamic>? rights;
+  final BusinessBotRights? rights;
 
   /// True, if the connection is active
   @JsonKey(name: 'is_enabled')

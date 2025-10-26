@@ -8,7 +8,7 @@ class SuggestedPostApproved {
   final Message? suggestedPostMessage;
 
   /// Optional. Amount paid for the post
-  final Map<String, dynamic>? price;
+  final SuggestedPostPrice? price;
 
   /// Date when the post will be published
   @JsonKey(name: 'send_date')

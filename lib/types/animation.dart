@@ -21,7 +21,7 @@ class Animation {
   final int duration;
 
   /// Optional. Animation thumbnail as defined by the sender
-  final Map<String, dynamic>? thumbnail;
+  final PhotoSize? thumbnail;
 
   /// Optional. Original animation filename as defined by the sender
   @JsonKey(name: 'file_name')
@@ -36,8 +36,17 @@ class Animation {
   final int? fileSize;
 
   /// Constructs a [Animation] instance.
-  const Animation({required this.fileId, required this.fileUniqueId, required this.width, required this.height, required this.duration, this.thumbnail, this.fileName, this.mimeType, this.fileSize
-});
+  const Animation({
+    required this.fileId,
+    required this.fileUniqueId,
+    required this.width,
+    required this.height,
+    required this.duration,
+    this.thumbnail,
+    this.fileName,
+    this.mimeType,
+    this.fileSize,
+  });
 
   /// Creates a [Animation] instance from a JSON map.
   factory Animation.fromJson(Map<String, dynamic> json) => _$AnimationFromJson(json);

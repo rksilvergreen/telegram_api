@@ -61,7 +61,7 @@ class Message {
   final Map<String, dynamic>? externalReply;
 
   /// Optional. For replies that quote part of the original message, the quoted part of the message
-  final Map<String, dynamic>? quote;
+  final TextQuote? quote;
 
   /// Optional. For replies to a story, the original story
   @JsonKey(name: 'reply_to_story')
@@ -122,13 +122,13 @@ class Message {
   final String? effectId;
 
   /// Optional. Message is an animation, information about the animation. For backward compatibility, when this field is set, the document field will also be set
-  final Map<String, dynamic>? animation;
+  final Animation? animation;
 
   /// Optional. Message is an audio file, information about the file
-  final Map<String, dynamic>? audio;
+  final Audio? audio;
 
   /// Optional. Message is a general file, information about the file
-  final Map<String, dynamic>? document;
+  final Document? document;
 
   /// Optional. Message contains paid media; information about the paid media
   @JsonKey(name: 'paid_media')
@@ -138,20 +138,20 @@ class Message {
   final List<Map<String, dynamic>>? photo;
 
   /// Optional. Message is a sticker, information about the sticker
-  final Map<String, dynamic>? sticker;
+  final Sticker? sticker;
 
   /// Optional. Message is a forwarded story
-  final Map<String, dynamic>? story;
+  final Story? story;
 
   /// Optional. Message is a video, information about the video
-  final Map<String, dynamic>? video;
+  final Video? video;
 
   /// Optional. Message is a video note, information about the video message
   @JsonKey(name: 'video_note')
   final Map<String, dynamic>? videoNote;
 
   /// Optional. Message is a voice message, information about the file
-  final Map<String, dynamic>? voice;
+  final Voice? voice;
 
   /// Optional. Caption for the animation, audio, document, paid media, photo, video or voice
   final String? caption;
@@ -169,7 +169,7 @@ class Message {
   final bool? hasMediaSpoiler;
 
   /// Optional. Message is a checklist
-  final Map<String, dynamic>? checklist;
+  final Checklist? checklist;
 
   /// Optional. Message is a shared contact, information about the contact
   final Contact? contact;
@@ -178,10 +178,10 @@ class Message {
   final Dice? dice;
 
   /// Optional. Message is a game, information about the game. More about games: https://core.telegram.org/bots/api#games
-  final Map<String, dynamic>? game;
+  final Game? game;
 
   /// Optional. Message is a native poll, information about the poll
-  final Map<String, dynamic>? poll;
+  final Poll? poll;
 
   /// Optional. Message is a venue, information about the venue. For backward compatibility, when this field is set, the location field will also be set
   final Venue? venue;
@@ -238,7 +238,7 @@ class Message {
   final Map<String, dynamic>? pinnedMessage;
 
   /// Optional. Message is an invoice for a payment, information about the invoice. More about payments: https://core.telegram.org/bots/api#payments
-  final Map<String, dynamic>? invoice;
+  final Invoice? invoice;
 
   /// Optional. Message is a service message about a successful payment, information about the payment. More about payments: https://core.telegram.org/bots/api#payments
   @JsonKey(name: 'successful_payment')
@@ -257,7 +257,7 @@ class Message {
   final Map<String, dynamic>? chatShared;
 
   /// Optional. Service message: a regular gift was sent or received
-  final Map<String, dynamic>? gift;
+  final GiftInfo? gift;
 
   /// Optional. Service message: a unique gift was sent or received
   @JsonKey(name: 'unique_gift')
@@ -328,7 +328,7 @@ class Message {
   final Map<String, dynamic>? giveawayCreated;
 
   /// Optional. The message is a scheduled giveaway message
-  final Map<String, dynamic>? giveaway;
+  final Giveaway? giveaway;
 
   /// Optional. A giveaway with public winners was completed
   @JsonKey(name: 'giveaway_winners')

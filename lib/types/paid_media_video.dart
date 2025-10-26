@@ -7,7 +7,7 @@ class PaidMediaVideo {
   final String type;
 
   /// The video
-  final Map<String, dynamic> video;
+  final Video video;
 
   /// Constructs a [PaidMediaVideo] instance.
   const PaidMediaVideo({required this.type, required this.video});

@@ -7,7 +7,7 @@ class PassportData {
   final List<Map<String, dynamic>> data;
 
   /// Encrypted credentials required to decrypt the data
-  final Map<String, dynamic> credentials;
+  final EncryptedCredentials credentials;
 
   /// Constructs a [PassportData] instance.
   const PassportData({required this.data, required this.credentials});

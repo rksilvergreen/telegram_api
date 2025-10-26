@@ -16,7 +16,7 @@ class ChatBoost {
   final int expirationDate;
 
   /// Source of the added boost
-  final Map<String, dynamic> source;
+  final ChatBoostSource source;
 
   /// Constructs a [ChatBoost] instance.
   const ChatBoost({required this.boostId, required this.addDate, required this.expirationDate, required this.source});

@@ -18,7 +18,7 @@ class VideoNote {
   final int duration;
 
   /// Optional. Video thumbnail
-  final Map<String, dynamic>? thumbnail;
+  final PhotoSize? thumbnail;
 
   /// Optional. File size in bytes
   @JsonKey(name: 'file_size')

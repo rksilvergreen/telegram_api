@@ -71,7 +71,7 @@ class Update {
   final Map<String, dynamic>? purchasedPaidMedia;
 
   /// Optional. New poll state. Bots receive only updates about manually stopped polls and polls, which are sent by the bot
-  final Map<String, dynamic>? poll;
+  final Poll? poll;
 
   /// Optional. A user changed their answer in a non-anonymous poll. Bots receive new votes only in polls that were sent by the bot itself.
   @JsonKey(name: 'poll_answer')

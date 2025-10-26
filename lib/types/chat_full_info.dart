@@ -124,7 +124,7 @@ class ChatFullInfo {
   final Message? pinnedMessage;
 
   /// Optional. Default chat member permissions, for groups and supergroups
-  final Map<String, dynamic>? permissions;
+  final ChatPermissions? permissions;
 
   /// Information about types of gifts that are accepted by the chat or by the corresponding user for private chats
   @JsonKey(name: 'accepted_gift_types')
@@ -179,7 +179,7 @@ class ChatFullInfo {
   final int? linkedChatId;
 
   /// Optional. For supergroups, the location to which the supergroup is connected
-  final Map<String, dynamic>? location;
+  final ChatLocation? location;
 
   /// Constructs a [ChatFullInfo] instance.
   const ChatFullInfo({

@@ -7,7 +7,7 @@ class Gift {
   final String id;
 
   /// The sticker that represents the gift
-  final Map<String, dynamic> sticker;
+  final Sticker sticker;
 
   /// The number of Telegram Stars that must be paid to send the sticker
   @JsonKey(name: 'star_count')

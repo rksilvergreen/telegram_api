@@ -4,10 +4,10 @@ part of '../telegram_api.dart';
 @JsonSerializable()
 class StoryArea {
   /// Position of the area
-  final Map<String, dynamic> position;
+  final StoryAreaPosition position;
 
   /// Type of the area
-  final Map<String, dynamic> type;
+  final StoryAreaType type;
 
   /// Constructs a [StoryArea] instance.
   const StoryArea({required this.position, required this.type});

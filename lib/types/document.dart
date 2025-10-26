@@ -12,7 +12,7 @@ class Document {
   final String fileUniqueId;
 
   /// Optional. Document thumbnail as defined by the sender
-  final Map<String, dynamic>? thumbnail;
+  final PhotoSize? thumbnail;
 
   /// Optional. Original filename as defined by the sender
   @JsonKey(name: 'file_name')

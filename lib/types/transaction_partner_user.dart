@@ -14,7 +14,7 @@ class TransactionPartnerUser {
   final User user;
 
   /// Optional. Information about the affiliate that received a commission via this transaction. Can be available only for "invoice_payment" and "paid_media_payment" transactions.
-  final Map<String, dynamic>? affiliate;
+  final AffiliateInfo? affiliate;
 
   /// Optional. Bot-specified invoice payload. Can be available only for "invoice_payment" transactions.
   @JsonKey(name: 'invoice_payload')
@@ -33,7 +33,7 @@ class TransactionPartnerUser {
   final String? paidMediaPayload;
 
   /// Optional. The gift sent to the user by the bot; for "gift_purchase" transactions only
-  final Map<String, dynamic>? gift;
+  final Gift? gift;
 
   /// Optional. Number of months the gifted Telegram Premium subscription will be active for; for "premium_purchase" transactions only
   @JsonKey(name: 'premium_subscription_duration')

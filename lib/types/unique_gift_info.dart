@@ -4,7 +4,7 @@ part of '../telegram_api.dart';
 @JsonSerializable()
 class UniqueGiftInfo {
   /// Information about the gift
-  final Map<String, dynamic> gift;
+  final UniqueGift gift;
 
   /// Origin of the gift. Currently, either "upgrade" for gifts upgraded from regular gifts, "transfer" for gifts transferred from other users or channels, or "resale" for gifts bought from other users
   final String origin;

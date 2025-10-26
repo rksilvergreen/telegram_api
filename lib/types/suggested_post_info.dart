@@ -7,7 +7,7 @@ class SuggestedPostInfo {
   final String state;
 
   /// Optional. Proposed price of the post. If the field is omitted, then the post is unpaid.
-  final Map<String, dynamic>? price;
+  final SuggestedPostPrice? price;
 
   /// Optional. Proposed send date of the post. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user or administrator who approves it.
   @JsonKey(name: 'send_date')

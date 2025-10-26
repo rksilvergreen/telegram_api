@@ -13,7 +13,7 @@ class StoryAreaTypeLocation {
   final double longitude;
 
   /// Optional. Address of the location
-  final Map<String, dynamic>? address;
+  final LocationAddress? address;
 
   /// Constructs a [StoryAreaTypeLocation] instance.
   const StoryAreaTypeLocation({required this.type, required this.latitude, required this.longitude, this.address});

@@ -17,7 +17,7 @@ class StickerSet {
   final List<Map<String, dynamic>> stickers;
 
   /// Optional. Sticker set thumbnail in the .WEBP, .TGS, or .WEBM format
-  final Map<String, dynamic>? thumbnail;
+  final PhotoSize? thumbnail;
 
   /// Constructs a [StickerSet] instance.
   const StickerSet({

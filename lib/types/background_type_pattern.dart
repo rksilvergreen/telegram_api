@@ -7,10 +7,10 @@ class BackgroundTypePattern {
   final String type;
 
   /// Document with the pattern
-  final Map<String, dynamic> document;
+  final Document document;
 
   /// The background fill that is combined with the pattern
-  final Map<String, dynamic> fill;
+  final BackgroundFill fill;
 
   /// Intensity of the pattern when it is shown above the filled background; 0-100
   final int intensity;

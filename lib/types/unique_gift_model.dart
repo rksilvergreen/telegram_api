@@ -7,7 +7,7 @@ class UniqueGiftModel {
   final String name;
 
   /// The sticker that represents the unique gift
-  final Map<String, dynamic> sticker;
+  final Sticker sticker;
 
   /// The number of unique gifts that receive this model for every 1000 gifts upgraded
   @JsonKey(name: 'rarity_per_mille')

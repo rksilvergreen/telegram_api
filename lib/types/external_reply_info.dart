@@ -4,7 +4,7 @@ part of '../telegram_api.dart';
 @JsonSerializable()
 class ExternalReplyInfo {
   /// Origin of the message replied to by the given message
-  final Map<String, dynamic> origin;
+  final MessageOrigin origin;
 
   /// Optional. Chat the original message belongs to. Available only if the chat is a supergroup or a channel.
   final Chat? chat;
@@ -18,13 +18,13 @@ class ExternalReplyInfo {
   final Map<String, dynamic>? linkPreviewOptions;
 
   /// Optional. Message is an animation, information about the animation
-  final Map<String, dynamic>? animation;
+  final Animation? animation;
 
   /// Optional. Message is an audio file, information about the file
-  final Map<String, dynamic>? audio;
+  final Audio? audio;
 
   /// Optional. Message is a general file, information about the file
-  final Map<String, dynamic>? document;
+  final Document? document;
 
   /// Optional. Message contains paid media; information about the paid media
   @JsonKey(name: 'paid_media')
@@ -34,27 +34,27 @@ class ExternalReplyInfo {
   final List<Map<String, dynamic>>? photo;
 
   /// Optional. Message is a sticker, information about the sticker
-  final Map<String, dynamic>? sticker;
+  final Sticker? sticker;
 
   /// Optional. Message is a forwarded story
-  final Map<String, dynamic>? story;
+  final Story? story;
 
   /// Optional. Message is a video, information about the video
-  final Map<String, dynamic>? video;
+  final Video? video;
 
   /// Optional. Message is a video note, information about the video message
   @JsonKey(name: 'video_note')
   final Map<String, dynamic>? videoNote;
 
   /// Optional. Message is a voice message, information about the file
-  final Map<String, dynamic>? voice;
+  final Voice? voice;
 
   /// Optional. True, if the message media is covered by a spoiler animation
   @JsonKey(name: 'has_media_spoiler')
   final bool? hasMediaSpoiler;
 
   /// Optional. Message is a checklist
-  final Map<String, dynamic>? checklist;
+  final Checklist? checklist;
 
   /// Optional. Message is a shared contact, information about the contact
   final Contact? contact;
@@ -63,23 +63,23 @@ class ExternalReplyInfo {
   final Dice? dice;
 
   /// Optional. Message is a game, information about the game. More about games: https://core.telegram.org/bots/api#games
-  final Map<String, dynamic>? game;
+  final Game? game;
 
   /// Optional. Message is a scheduled giveaway, information about the giveaway
-  final Map<String, dynamic>? giveaway;
+  final Giveaway? giveaway;
 
   /// Optional. A giveaway with public winners was completed
   @JsonKey(name: 'giveaway_winners')
   final Map<String, dynamic>? giveawayWinners;
 
   /// Optional. Message is an invoice for a payment, information about the invoice. More about payments: https://core.telegram.org/bots/api#payments
-  final Map<String, dynamic>? invoice;
+  final Invoice? invoice;
 
   /// Optional. Message is a shared location, information about the location
   final Location? location;
 
   /// Optional. Message is a native poll, information about the poll
-  final Map<String, dynamic>? poll;
+  final Poll? poll;
 
   /// Optional. Message is a venue, information about the venue
   final Venue? venue;

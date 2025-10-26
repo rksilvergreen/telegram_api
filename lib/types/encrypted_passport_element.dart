@@ -28,7 +28,7 @@ class EncryptedPassportElement {
   final Map<String, dynamic>? reverseSide;
 
   /// Optional. Encrypted file with the selfie of the user holding a document, provided by the user; available if requested for "passport", "driver_license", "identity_card" and "internal_passport". The file can be decrypted and verified using the accompanying EncryptedCredentials.
-  final Map<String, dynamic>? selfie;
+  final PassportFile? selfie;
 
   /// Optional. Array of encrypted files with translated versions of documents provided by the user; available if requested for "passport", "driver_license", "identity_card", "internal_passport", "utility_bill", "bank_statement", "rental_agreement", "passport_registration" and "temporary_registration" types. Files can be decrypted and verified using the accompanying EncryptedCredentials.
   final List<Map<String, dynamic>>? translation;

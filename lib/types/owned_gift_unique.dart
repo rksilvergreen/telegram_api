@@ -7,7 +7,7 @@ class OwnedGiftUnique {
   final String type;
 
   /// Information about the unique gift
-  final Map<String, dynamic> gift;
+  final UniqueGift gift;
 
   /// Optional. Unique identifier of the received gift for the bot; for gifts received on behalf of business accounts only
   @JsonKey(name: 'owned_gift_id')

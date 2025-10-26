@@ -4,7 +4,7 @@ part of '../telegram_api.dart';
 @JsonSerializable()
 class GiftInfo {
   /// Information about the gift
-  final Map<String, dynamic> gift;
+  final Gift gift;
 
   /// Optional. Unique identifier of the received gift for the bot; only present for gifts received on behalf of business accounts
   @JsonKey(name: 'owned_gift_id')

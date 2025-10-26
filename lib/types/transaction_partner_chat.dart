@@ -10,7 +10,7 @@ class TransactionPartnerChat {
   final Chat chat;
 
   /// Optional. The gift sent to the chat by the bot
-  final Map<String, dynamic>? gift;
+  final Gift? gift;
 
   /// Constructs a [TransactionPartnerChat] instance.
   const TransactionPartnerChat({required this.type, required this.chat, this.gift});

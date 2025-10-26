@@ -14,13 +14,13 @@ class UniqueGift {
   final int number;
 
   /// Model of the gift
-  final Map<String, dynamic> model;
+  final UniqueGiftModel model;
 
   /// Symbol of the gift
-  final Map<String, dynamic> symbol;
+  final UniqueGiftSymbol symbol;
 
   /// Backdrop of the gift
-  final Map<String, dynamic> backdrop;
+  final UniqueGiftBackdrop backdrop;
 
   /// Optional. Information about the chat that published the gift
   @JsonKey(name: 'publisher_chat')

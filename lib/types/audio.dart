@@ -33,7 +33,7 @@ class Audio {
   final int? fileSize;
 
   /// Optional. Thumbnail of the album cover to which the music file belongs
-  final Map<String, dynamic>? thumbnail;
+  final PhotoSize? thumbnail;
 
   /// Constructs a [Audio] instance.
   const Audio({

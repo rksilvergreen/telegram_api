@@ -8,7 +8,7 @@ class SuggestedPostApprovalFailed {
   final Message? suggestedPostMessage;
 
   /// Expected price of the post
-  final Map<String, dynamic> price;
+  final SuggestedPostPrice price;
 
   /// Constructs a [SuggestedPostApprovalFailed] instance.
   const SuggestedPostApprovalFailed({required this.price, this.suggestedPostMessage});

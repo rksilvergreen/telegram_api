@@ -29,7 +29,7 @@ class Sticker {
   final bool isVideo;
 
   /// Optional. Sticker thumbnail in the .WEBP or .JPG format
-  final Map<String, dynamic>? thumbnail;
+  final PhotoSize? thumbnail;
 
   /// Optional. Emoji associated with the sticker
   final String? emoji;

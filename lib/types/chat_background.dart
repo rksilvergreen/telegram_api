@@ -4,7 +4,7 @@ part of '../telegram_api.dart';
 @JsonSerializable()
 class ChatBackground {
   /// Type of the background
-  final Map<String, dynamic> type;
+  final BackgroundType type;
 
   /// Constructs a [ChatBackground] instance.
   const ChatBackground({required this.type});

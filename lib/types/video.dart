@@ -21,7 +21,7 @@ class Video {
   final int duration;
 
   /// Optional. Video thumbnail
-  final Map<String, dynamic>? thumbnail;
+  final PhotoSize? thumbnail;
 
   /// Optional. Available sizes of the cover of the video in the message
   final List<Map<String, dynamic>>? cover;

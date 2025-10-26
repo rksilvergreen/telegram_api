@@ -7,7 +7,7 @@ class BackgroundTypeWallpaper {
   final String type;
 
   /// Document with the wallpaper
-  final Map<String, dynamic> document;
+  final Document document;
 
   /// Dimming of the background in dark themes, as a percentage; 0-100
   @JsonKey(name: 'dark_theme_dimming')

@@ -7,7 +7,7 @@ class BackgroundTypeFill {
   final String type;
 
   /// The background fill
-  final Map<String, dynamic> fill;
+  final BackgroundFill fill;
 
   /// Dimming of the background in dark themes, as a percentage; 0-100
   @JsonKey(name: 'dark_theme_dimming')

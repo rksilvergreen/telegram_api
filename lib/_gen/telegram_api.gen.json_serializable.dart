@@ -3110,7 +3110,9 @@ Animation _$AnimationFromJson(Map<String, dynamic> json) => Animation(
   width: (json['width'] as num).toInt(),
   height: (json['height'] as num).toInt(),
   duration: (json['duration'] as num).toInt(),
-  thumbnail: json['thumbnail'] as Map<String, dynamic>?,
+  thumbnail: json['thumbnail'] == null
+      ? null
+      : PhotoSize.fromJson(json['thumbnail'] as Map<String, dynamic>),
   fileName: json['file_name'] as String?,
   mimeType: json['mime_type'] as String?,
   fileSize: (json['file_size'] as num?)?.toInt(),
@@ -3122,7 +3124,7 @@ Map<String, dynamic> _$AnimationToJson(Animation instance) => <String, dynamic>{
   'width': instance.width,
   'height': instance.height,
   'duration': instance.duration,
-  'thumbnail': instance.thumbnail,
+  'thumbnail': instance.thumbnail?.toJson(),
   'file_name': instance.fileName,
   'mime_type': instance.mimeType,
   'file_size': instance.fileSize,
@@ -3137,7 +3139,9 @@ Audio _$AudioFromJson(Map<String, dynamic> json) => Audio(
   fileName: json['file_name'] as String?,
   mimeType: json['mime_type'] as String?,
   fileSize: (json['file_size'] as num?)?.toInt(),
-  thumbnail: json['thumbnail'] as Map<String, dynamic>?,
+  thumbnail: json['thumbnail'] == null
+      ? null
+      : PhotoSize.fromJson(json['thumbnail'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$AudioToJson(Audio instance) => <String, dynamic>{
@@ -3149,7 +3153,7 @@ Map<String, dynamic> _$AudioToJson(Audio instance) => <String, dynamic>{
   'file_name': instance.fileName,
   'mime_type': instance.mimeType,
   'file_size': instance.fileSize,
-  'thumbnail': instance.thumbnail,
+  'thumbnail': instance.thumbnail?.toJson(),
 };
 
 BackgroundFill _$BackgroundFillFromJson(Map<String, dynamic> json) =>
@@ -3219,14 +3223,14 @@ Map<String, dynamic> _$BackgroundTypeChatThemeToJson(
 BackgroundTypeFill _$BackgroundTypeFillFromJson(Map<String, dynamic> json) =>
     BackgroundTypeFill(
       type: json['type'] as String,
-      fill: json['fill'] as Map<String, dynamic>,
+      fill: BackgroundFill.fromJson(json['fill'] as Map<String, dynamic>),
       darkThemeDimming: (json['dark_theme_dimming'] as num).toInt(),
     );
 
 Map<String, dynamic> _$BackgroundTypeFillToJson(BackgroundTypeFill instance) =>
     <String, dynamic>{
       'type': instance.type,
-      'fill': instance.fill,
+      'fill': instance.fill.toJson(),
       'dark_theme_dimming': instance.darkThemeDimming,
     };
 
@@ -3234,8 +3238,8 @@ BackgroundTypePattern _$BackgroundTypePatternFromJson(
   Map<String, dynamic> json,
 ) => BackgroundTypePattern(
   type: json['type'] as String,
-  document: json['document'] as Map<String, dynamic>,
-  fill: json['fill'] as Map<String, dynamic>,
+  document: Document.fromJson(json['document'] as Map<String, dynamic>),
+  fill: BackgroundFill.fromJson(json['fill'] as Map<String, dynamic>),
   intensity: (json['intensity'] as num).toInt(),
   isInverted: json['is_inverted'] as bool?,
   isMoving: json['is_moving'] as bool?,
@@ -3245,8 +3249,8 @@ Map<String, dynamic> _$BackgroundTypePatternToJson(
   BackgroundTypePattern instance,
 ) => <String, dynamic>{
   'type': instance.type,
-  'document': instance.document,
-  'fill': instance.fill,
+  'document': instance.document.toJson(),
+  'fill': instance.fill.toJson(),
   'intensity': instance.intensity,
   'is_inverted': instance.isInverted,
   'is_moving': instance.isMoving,
@@ -3256,7 +3260,7 @@ BackgroundTypeWallpaper _$BackgroundTypeWallpaperFromJson(
   Map<String, dynamic> json,
 ) => BackgroundTypeWallpaper(
   type: json['type'] as String,
-  document: json['document'] as Map<String, dynamic>,
+  document: Document.fromJson(json['document'] as Map<String, dynamic>),
   darkThemeDimming: (json['dark_theme_dimming'] as num).toInt(),
   isBlurred: json['is_blurred'] as bool?,
   isMoving: json['is_moving'] as bool?,
@@ -3266,7 +3270,7 @@ Map<String, dynamic> _$BackgroundTypeWallpaperToJson(
   BackgroundTypeWallpaper instance,
 ) => <String, dynamic>{
   'type': instance.type,
-  'document': instance.document,
+  'document': instance.document.toJson(),
   'dark_theme_dimming': instance.darkThemeDimming,
   'is_blurred': instance.isBlurred,
   'is_moving': instance.isMoving,
@@ -3434,7 +3438,9 @@ BusinessConnection _$BusinessConnectionFromJson(Map<String, dynamic> json) =>
       userChatId: (json['user_chat_id'] as num).toInt(),
       date: (json['date'] as num).toInt(),
       isEnabled: json['is_enabled'] as bool,
-      rights: json['rights'] as Map<String, dynamic>?,
+      rights: json['rights'] == null
+          ? null
+          : BusinessBotRights.fromJson(json['rights'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$BusinessConnectionToJson(BusinessConnection instance) =>
@@ -3443,7 +3449,7 @@ Map<String, dynamic> _$BusinessConnectionToJson(BusinessConnection instance) =>
       'user': instance.user.toJson(),
       'user_chat_id': instance.userChatId,
       'date': instance.date,
-      'rights': instance.rights,
+      'rights': instance.rights?.toJson(),
       'is_enabled': instance.isEnabled,
     };
 
@@ -3451,14 +3457,16 @@ BusinessIntro _$BusinessIntroFromJson(Map<String, dynamic> json) =>
     BusinessIntro(
       title: json['title'] as String?,
       message: json['message'] as String?,
-      sticker: json['sticker'] as Map<String, dynamic>?,
+      sticker: json['sticker'] == null
+          ? null
+          : Sticker.fromJson(json['sticker'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$BusinessIntroToJson(BusinessIntro instance) =>
     <String, dynamic>{
       'title': instance.title,
       'message': instance.message,
-      'sticker': instance.sticker,
+      'sticker': instance.sticker?.toJson(),
     };
 
 BusinessLocation _$BusinessLocationFromJson(Map<String, dynamic> json) =>
@@ -3534,7 +3542,11 @@ CallbackQuery _$CallbackQueryFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       from: User.fromJson(json['from'] as Map<String, dynamic>),
       chatInstance: json['chat_instance'] as String,
-      message: json['message'] as Map<String, dynamic>?,
+      message: json['message'] == null
+          ? null
+          : MaybeInaccessibleMessage.fromJson(
+              json['message'] as Map<String, dynamic>,
+            ),
       inlineMessageId: json['inline_message_id'] as String?,
       data: json['data'] as String?,
       gameShortName: json['game_short_name'] as String?,
@@ -3544,7 +3556,7 @@ Map<String, dynamic> _$CallbackQueryToJson(CallbackQuery instance) =>
     <String, dynamic>{
       'id': instance.id,
       'from': instance.from.toJson(),
-      'message': instance.message,
+      'message': instance.message?.toJson(),
       'inline_message_id': instance.inlineMessageId,
       'chat_instance': instance.chatInstance,
       'data': instance.data,
@@ -3616,23 +3628,25 @@ Map<String, dynamic> _$ChatAdministratorRightsToJson(
 };
 
 ChatBackground _$ChatBackgroundFromJson(Map<String, dynamic> json) =>
-    ChatBackground(type: json['type'] as Map<String, dynamic>);
+    ChatBackground(
+      type: BackgroundType.fromJson(json['type'] as Map<String, dynamic>),
+    );
 
 Map<String, dynamic> _$ChatBackgroundToJson(ChatBackground instance) =>
-    <String, dynamic>{'type': instance.type};
+    <String, dynamic>{'type': instance.type.toJson()};
 
 ChatBoost _$ChatBoostFromJson(Map<String, dynamic> json) => ChatBoost(
   boostId: json['boost_id'] as String,
   addDate: (json['add_date'] as num).toInt(),
   expirationDate: (json['expiration_date'] as num).toInt(),
-  source: json['source'] as Map<String, dynamic>,
+  source: ChatBoostSource.fromJson(json['source'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$ChatBoostToJson(ChatBoost instance) => <String, dynamic>{
   'boost_id': instance.boostId,
   'add_date': instance.addDate,
   'expiration_date': instance.expirationDate,
-  'source': instance.source,
+  'source': instance.source.toJson(),
 };
 
 ChatBoostAdded _$ChatBoostAddedFromJson(Map<String, dynamic> json) =>
@@ -3646,7 +3660,7 @@ ChatBoostRemoved _$ChatBoostRemovedFromJson(Map<String, dynamic> json) =>
       chat: Chat.fromJson(json['chat'] as Map<String, dynamic>),
       boostId: json['boost_id'] as String,
       removeDate: (json['remove_date'] as num).toInt(),
-      source: json['source'] as Map<String, dynamic>,
+      source: ChatBoostSource.fromJson(json['source'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$ChatBoostRemovedToJson(ChatBoostRemoved instance) =>
@@ -3654,7 +3668,7 @@ Map<String, dynamic> _$ChatBoostRemovedToJson(ChatBoostRemoved instance) =>
       'chat': instance.chat.toJson(),
       'boost_id': instance.boostId,
       'remove_date': instance.removeDate,
-      'source': instance.source,
+      'source': instance.source.toJson(),
     };
 
 ChatBoostSource _$ChatBoostSourceFromJson(Map<String, dynamic> json) =>
@@ -3716,11 +3730,14 @@ Map<String, dynamic> _$ChatBoostSourcePremiumToJson(
 ChatBoostUpdated _$ChatBoostUpdatedFromJson(Map<String, dynamic> json) =>
     ChatBoostUpdated(
       chat: Chat.fromJson(json['chat'] as Map<String, dynamic>),
-      boost: json['boost'] as Map<String, dynamic>,
+      boost: ChatBoost.fromJson(json['boost'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$ChatBoostUpdatedToJson(ChatBoostUpdated instance) =>
-    <String, dynamic>{'chat': instance.chat.toJson(), 'boost': instance.boost};
+    <String, dynamic>{
+      'chat': instance.chat.toJson(),
+      'boost': instance.boost.toJson(),
+    };
 
 ChatFullInfo _$ChatFullInfoFromJson(Map<String, dynamic> json) => ChatFullInfo(
   id: (json['id'] as num).toInt(),
@@ -3785,7 +3802,9 @@ ChatFullInfo _$ChatFullInfoFromJson(Map<String, dynamic> json) => ChatFullInfo(
   pinnedMessage: json['pinned_message'] == null
       ? null
       : Message.fromJson(json['pinned_message'] as Map<String, dynamic>),
-  permissions: json['permissions'] as Map<String, dynamic>?,
+  permissions: json['permissions'] == null
+      ? null
+      : ChatPermissions.fromJson(json['permissions'] as Map<String, dynamic>),
   canSendPaidMedia: json['can_send_paid_media'] as bool?,
   slowModeDelay: (json['slow_mode_delay'] as num?)?.toInt(),
   unrestrictBoostCount: (json['unrestrict_boost_count'] as num?)?.toInt(),
@@ -3799,7 +3818,9 @@ ChatFullInfo _$ChatFullInfoFromJson(Map<String, dynamic> json) => ChatFullInfo(
   canSetStickerSet: json['can_set_sticker_set'] as bool?,
   customEmojiStickerSetName: json['custom_emoji_sticker_set_name'] as String?,
   linkedChatId: (json['linked_chat_id'] as num?)?.toInt(),
-  location: json['location'] as Map<String, dynamic>?,
+  location: json['location'] == null
+      ? null
+      : ChatLocation.fromJson(json['location'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$ChatFullInfoToJson(
@@ -3838,7 +3859,7 @@ Map<String, dynamic> _$ChatFullInfoToJson(
   'description': instance.description,
   'invite_link': instance.inviteLink,
   'pinned_message': instance.pinnedMessage?.toJson(),
-  'permissions': instance.permissions,
+  'permissions': instance.permissions?.toJson(),
   'accepted_gift_types': instance.acceptedGiftTypes.toJson(),
   'can_send_paid_media': instance.canSendPaidMedia,
   'slow_mode_delay': instance.slowModeDelay,
@@ -3852,7 +3873,7 @@ Map<String, dynamic> _$ChatFullInfoToJson(
   'can_set_sticker_set': instance.canSetStickerSet,
   'custom_emoji_sticker_set_name': instance.customEmojiStickerSetName,
   'linked_chat_id': instance.linkedChatId,
-  'location': instance.location,
+  'location': instance.location?.toJson(),
 };
 
 ChatInviteLink _$ChatInviteLinkFromJson(Map<String, dynamic> json) =>
@@ -4329,7 +4350,9 @@ Map<String, dynamic> _$DirectMessagesTopicToJson(
 Document _$DocumentFromJson(Map<String, dynamic> json) => Document(
   fileId: json['file_id'] as String,
   fileUniqueId: json['file_unique_id'] as String,
-  thumbnail: json['thumbnail'] as Map<String, dynamic>?,
+  thumbnail: json['thumbnail'] == null
+      ? null
+      : PhotoSize.fromJson(json['thumbnail'] as Map<String, dynamic>),
   fileName: json['file_name'] as String?,
   mimeType: json['mime_type'] as String?,
   fileSize: (json['file_size'] as num?)?.toInt(),
@@ -4338,7 +4361,7 @@ Document _$DocumentFromJson(Map<String, dynamic> json) => Document(
 Map<String, dynamic> _$DocumentToJson(Document instance) => <String, dynamic>{
   'file_id': instance.fileId,
   'file_unique_id': instance.fileUniqueId,
-  'thumbnail': instance.thumbnail,
+  'thumbnail': instance.thumbnail?.toJson(),
   'file_name': instance.fileName,
   'mime_type': instance.mimeType,
   'file_size': instance.fileSize,
@@ -4373,7 +4396,9 @@ EncryptedPassportElement _$EncryptedPassportElementFromJson(
       .toList(),
   frontSide: json['front_side'] as Map<String, dynamic>?,
   reverseSide: json['reverse_side'] as Map<String, dynamic>?,
-  selfie: json['selfie'] as Map<String, dynamic>?,
+  selfie: json['selfie'] == null
+      ? null
+      : PassportFile.fromJson(json['selfie'] as Map<String, dynamic>),
   translation: (json['translation'] as List<dynamic>?)
       ?.map((e) => e as Map<String, dynamic>)
       .toList(),
@@ -4389,47 +4414,71 @@ Map<String, dynamic> _$EncryptedPassportElementToJson(
   'files': instance.files,
   'front_side': instance.frontSide,
   'reverse_side': instance.reverseSide,
-  'selfie': instance.selfie,
+  'selfie': instance.selfie?.toJson(),
   'translation': instance.translation,
   'hash': instance.hash,
 };
 
 ExternalReplyInfo _$ExternalReplyInfoFromJson(Map<String, dynamic> json) =>
     ExternalReplyInfo(
-      origin: json['origin'] as Map<String, dynamic>,
+      origin: MessageOrigin.fromJson(json['origin'] as Map<String, dynamic>),
       chat: json['chat'] == null
           ? null
           : Chat.fromJson(json['chat'] as Map<String, dynamic>),
       messageId: (json['message_id'] as num?)?.toInt(),
       linkPreviewOptions: json['link_preview_options'] as Map<String, dynamic>?,
-      animation: json['animation'] as Map<String, dynamic>?,
-      audio: json['audio'] as Map<String, dynamic>?,
-      document: json['document'] as Map<String, dynamic>?,
+      animation: json['animation'] == null
+          ? null
+          : Animation.fromJson(json['animation'] as Map<String, dynamic>),
+      audio: json['audio'] == null
+          ? null
+          : Audio.fromJson(json['audio'] as Map<String, dynamic>),
+      document: json['document'] == null
+          ? null
+          : Document.fromJson(json['document'] as Map<String, dynamic>),
       paidMedia: json['paid_media'] as Map<String, dynamic>?,
       photo: (json['photo'] as List<dynamic>?)
           ?.map((e) => e as Map<String, dynamic>)
           .toList(),
-      sticker: json['sticker'] as Map<String, dynamic>?,
-      story: json['story'] as Map<String, dynamic>?,
-      video: json['video'] as Map<String, dynamic>?,
+      sticker: json['sticker'] == null
+          ? null
+          : Sticker.fromJson(json['sticker'] as Map<String, dynamic>),
+      story: json['story'] == null
+          ? null
+          : Story.fromJson(json['story'] as Map<String, dynamic>),
+      video: json['video'] == null
+          ? null
+          : Video.fromJson(json['video'] as Map<String, dynamic>),
       videoNote: json['video_note'] as Map<String, dynamic>?,
-      voice: json['voice'] as Map<String, dynamic>?,
+      voice: json['voice'] == null
+          ? null
+          : Voice.fromJson(json['voice'] as Map<String, dynamic>),
       hasMediaSpoiler: json['has_media_spoiler'] as bool?,
-      checklist: json['checklist'] as Map<String, dynamic>?,
+      checklist: json['checklist'] == null
+          ? null
+          : Checklist.fromJson(json['checklist'] as Map<String, dynamic>),
       contact: json['contact'] == null
           ? null
           : Contact.fromJson(json['contact'] as Map<String, dynamic>),
       dice: json['dice'] == null
           ? null
           : Dice.fromJson(json['dice'] as Map<String, dynamic>),
-      game: json['game'] as Map<String, dynamic>?,
-      giveaway: json['giveaway'] as Map<String, dynamic>?,
+      game: json['game'] == null
+          ? null
+          : Game.fromJson(json['game'] as Map<String, dynamic>),
+      giveaway: json['giveaway'] == null
+          ? null
+          : Giveaway.fromJson(json['giveaway'] as Map<String, dynamic>),
       giveawayWinners: json['giveaway_winners'] as Map<String, dynamic>?,
-      invoice: json['invoice'] as Map<String, dynamic>?,
+      invoice: json['invoice'] == null
+          ? null
+          : Invoice.fromJson(json['invoice'] as Map<String, dynamic>),
       location: json['location'] == null
           ? null
           : Location.fromJson(json['location'] as Map<String, dynamic>),
-      poll: json['poll'] as Map<String, dynamic>?,
+      poll: json['poll'] == null
+          ? null
+          : Poll.fromJson(json['poll'] as Map<String, dynamic>),
       venue: json['venue'] == null
           ? null
           : Venue.fromJson(json['venue'] as Map<String, dynamic>),
@@ -4437,30 +4486,30 @@ ExternalReplyInfo _$ExternalReplyInfoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$ExternalReplyInfoToJson(ExternalReplyInfo instance) =>
     <String, dynamic>{
-      'origin': instance.origin,
+      'origin': instance.origin.toJson(),
       'chat': instance.chat?.toJson(),
       'message_id': instance.messageId,
       'link_preview_options': instance.linkPreviewOptions,
-      'animation': instance.animation,
-      'audio': instance.audio,
-      'document': instance.document,
+      'animation': instance.animation?.toJson(),
+      'audio': instance.audio?.toJson(),
+      'document': instance.document?.toJson(),
       'paid_media': instance.paidMedia,
       'photo': instance.photo,
-      'sticker': instance.sticker,
-      'story': instance.story,
-      'video': instance.video,
+      'sticker': instance.sticker?.toJson(),
+      'story': instance.story?.toJson(),
+      'video': instance.video?.toJson(),
       'video_note': instance.videoNote,
-      'voice': instance.voice,
+      'voice': instance.voice?.toJson(),
       'has_media_spoiler': instance.hasMediaSpoiler,
-      'checklist': instance.checklist,
+      'checklist': instance.checklist?.toJson(),
       'contact': instance.contact?.toJson(),
       'dice': instance.dice?.toJson(),
-      'game': instance.game,
-      'giveaway': instance.giveaway,
+      'game': instance.game?.toJson(),
+      'giveaway': instance.giveaway?.toJson(),
       'giveaway_winners': instance.giveawayWinners,
-      'invoice': instance.invoice,
+      'invoice': instance.invoice?.toJson(),
       'location': instance.location?.toJson(),
-      'poll': instance.poll,
+      'poll': instance.poll?.toJson(),
       'venue': instance.venue?.toJson(),
     };
 
@@ -4554,7 +4603,9 @@ Game _$GameFromJson(Map<String, dynamic> json) => Game(
   textEntities: (json['text_entities'] as List<dynamic>?)
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
       .toList(),
-  animation: json['animation'] as Map<String, dynamic>?,
+  animation: json['animation'] == null
+      ? null
+      : Animation.fromJson(json['animation'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$GameToJson(Game instance) => <String, dynamic>{
@@ -4563,7 +4614,7 @@ Map<String, dynamic> _$GameToJson(Game instance) => <String, dynamic>{
   'photo': instance.photo,
   'text': instance.text,
   'text_entities': instance.textEntities?.map((e) => e.toJson()).toList(),
-  'animation': instance.animation,
+  'animation': instance.animation?.toJson(),
 };
 
 GameHighScore _$GameHighScoreFromJson(Map<String, dynamic> json) =>
@@ -4598,7 +4649,7 @@ Map<String, dynamic> _$GeneralForumTopicUnhiddenToJson(
 
 Gift _$GiftFromJson(Map<String, dynamic> json) => Gift(
   id: json['id'] as String,
-  sticker: json['sticker'] as Map<String, dynamic>,
+  sticker: Sticker.fromJson(json['sticker'] as Map<String, dynamic>),
   starCount: (json['star_count'] as num).toInt(),
   upgradeStarCount: (json['upgrade_star_count'] as num?)?.toInt(),
   totalCount: (json['total_count'] as num?)?.toInt(),
@@ -4610,7 +4661,7 @@ Gift _$GiftFromJson(Map<String, dynamic> json) => Gift(
 
 Map<String, dynamic> _$GiftToJson(Gift instance) => <String, dynamic>{
   'id': instance.id,
-  'sticker': instance.sticker,
+  'sticker': instance.sticker.toJson(),
   'star_count': instance.starCount,
   'upgrade_star_count': instance.upgradeStarCount,
   'total_count': instance.totalCount,
@@ -4619,7 +4670,7 @@ Map<String, dynamic> _$GiftToJson(Gift instance) => <String, dynamic>{
 };
 
 GiftInfo _$GiftInfoFromJson(Map<String, dynamic> json) => GiftInfo(
-  gift: json['gift'] as Map<String, dynamic>,
+  gift: Gift.fromJson(json['gift'] as Map<String, dynamic>),
   ownedGiftId: json['owned_gift_id'] as String?,
   convertStarCount: (json['convert_star_count'] as num?)?.toInt(),
   prepaidUpgradeStarCount: (json['prepaid_upgrade_star_count'] as num?)
@@ -4633,7 +4684,7 @@ GiftInfo _$GiftInfoFromJson(Map<String, dynamic> json) => GiftInfo(
 );
 
 Map<String, dynamic> _$GiftInfoToJson(GiftInfo instance) => <String, dynamic>{
-  'gift': instance.gift,
+  'gift': instance.gift.toJson(),
   'owned_gift_id': instance.ownedGiftId,
   'convert_star_count': instance.convertStarCount,
   'prepaid_upgrade_star_count': instance.prepaidUpgradeStarCount,
@@ -6279,7 +6330,9 @@ Message _$MessageFromJson(Map<String, dynamic> json) => Message(
       ? null
       : Message.fromJson(json['reply_to_message'] as Map<String, dynamic>),
   externalReply: json['external_reply'] as Map<String, dynamic>?,
-  quote: json['quote'] as Map<String, dynamic>?,
+  quote: json['quote'] == null
+      ? null
+      : TextQuote.fromJson(json['quote'] as Map<String, dynamic>),
   replyToStory: json['reply_to_story'] as Map<String, dynamic>?,
   replyToChecklistTaskId: (json['reply_to_checklist_task_id'] as num?)?.toInt(),
   viaBot: json['via_bot'] == null
@@ -6299,33 +6352,53 @@ Message _$MessageFromJson(Map<String, dynamic> json) => Message(
   linkPreviewOptions: json['link_preview_options'] as Map<String, dynamic>?,
   suggestedPostInfo: json['suggested_post_info'] as Map<String, dynamic>?,
   effectId: json['effect_id'] as String?,
-  animation: json['animation'] as Map<String, dynamic>?,
-  audio: json['audio'] as Map<String, dynamic>?,
-  document: json['document'] as Map<String, dynamic>?,
+  animation: json['animation'] == null
+      ? null
+      : Animation.fromJson(json['animation'] as Map<String, dynamic>),
+  audio: json['audio'] == null
+      ? null
+      : Audio.fromJson(json['audio'] as Map<String, dynamic>),
+  document: json['document'] == null
+      ? null
+      : Document.fromJson(json['document'] as Map<String, dynamic>),
   paidMedia: json['paid_media'] as Map<String, dynamic>?,
   photo: (json['photo'] as List<dynamic>?)
       ?.map((e) => e as Map<String, dynamic>)
       .toList(),
-  sticker: json['sticker'] as Map<String, dynamic>?,
-  story: json['story'] as Map<String, dynamic>?,
-  video: json['video'] as Map<String, dynamic>?,
+  sticker: json['sticker'] == null
+      ? null
+      : Sticker.fromJson(json['sticker'] as Map<String, dynamic>),
+  story: json['story'] == null
+      ? null
+      : Story.fromJson(json['story'] as Map<String, dynamic>),
+  video: json['video'] == null
+      ? null
+      : Video.fromJson(json['video'] as Map<String, dynamic>),
   videoNote: json['video_note'] as Map<String, dynamic>?,
-  voice: json['voice'] as Map<String, dynamic>?,
+  voice: json['voice'] == null
+      ? null
+      : Voice.fromJson(json['voice'] as Map<String, dynamic>),
   caption: json['caption'] as String?,
   captionEntities: (json['caption_entities'] as List<dynamic>?)
       ?.map((e) => MessageEntity.fromJson(e as Map<String, dynamic>))
       .toList(),
   showCaptionAboveMedia: json['show_caption_above_media'] as bool?,
   hasMediaSpoiler: json['has_media_spoiler'] as bool?,
-  checklist: json['checklist'] as Map<String, dynamic>?,
+  checklist: json['checklist'] == null
+      ? null
+      : Checklist.fromJson(json['checklist'] as Map<String, dynamic>),
   contact: json['contact'] == null
       ? null
       : Contact.fromJson(json['contact'] as Map<String, dynamic>),
   dice: json['dice'] == null
       ? null
       : Dice.fromJson(json['dice'] as Map<String, dynamic>),
-  game: json['game'] as Map<String, dynamic>?,
-  poll: json['poll'] as Map<String, dynamic>?,
+  game: json['game'] == null
+      ? null
+      : Game.fromJson(json['game'] as Map<String, dynamic>),
+  poll: json['poll'] == null
+      ? null
+      : Poll.fromJson(json['poll'] as Map<String, dynamic>),
   venue: json['venue'] == null
       ? null
       : Venue.fromJson(json['venue'] as Map<String, dynamic>),
@@ -6351,12 +6424,16 @@ Message _$MessageFromJson(Map<String, dynamic> json) => Message(
   migrateToChatId: (json['migrate_to_chat_id'] as num?)?.toInt(),
   migrateFromChatId: (json['migrate_from_chat_id'] as num?)?.toInt(),
   pinnedMessage: json['pinned_message'] as Map<String, dynamic>?,
-  invoice: json['invoice'] as Map<String, dynamic>?,
+  invoice: json['invoice'] == null
+      ? null
+      : Invoice.fromJson(json['invoice'] as Map<String, dynamic>),
   successfulPayment: json['successful_payment'] as Map<String, dynamic>?,
   refundedPayment: json['refunded_payment'] as Map<String, dynamic>?,
   usersShared: json['users_shared'] as Map<String, dynamic>?,
   chatShared: json['chat_shared'] as Map<String, dynamic>?,
-  gift: json['gift'] as Map<String, dynamic>?,
+  gift: json['gift'] == null
+      ? null
+      : GiftInfo.fromJson(json['gift'] as Map<String, dynamic>),
   uniqueGift: json['unique_gift'] as Map<String, dynamic>?,
   connectedWebsite: json['connected_website'] as String?,
   writeAccessAllowed: json['write_access_allowed'] as Map<String, dynamic>?,
@@ -6378,7 +6455,9 @@ Message _$MessageFromJson(Map<String, dynamic> json) => Message(
   generalForumTopicUnhidden:
       json['general_forum_topic_unhidden'] as Map<String, dynamic>?,
   giveawayCreated: json['giveaway_created'] as Map<String, dynamic>?,
-  giveaway: json['giveaway'] as Map<String, dynamic>?,
+  giveaway: json['giveaway'] == null
+      ? null
+      : Giveaway.fromJson(json['giveaway'] as Map<String, dynamic>),
   giveawayWinners: json['giveaway_winners'] as Map<String, dynamic>?,
   giveawayCompleted: json['giveaway_completed'] as Map<String, dynamic>?,
   paidMessagePriceChanged:
@@ -6417,7 +6496,7 @@ Map<String, dynamic> _$MessageToJson(Message instance) => <String, dynamic>{
   'is_automatic_forward': instance.isAutomaticForward,
   'reply_to_message': instance.replyToMessage?.toJson(),
   'external_reply': instance.externalReply,
-  'quote': instance.quote,
+  'quote': instance.quote?.toJson(),
   'reply_to_story': instance.replyToStory,
   'reply_to_checklist_task_id': instance.replyToChecklistTaskId,
   'via_bot': instance.viaBot?.toJson(),
@@ -6433,25 +6512,25 @@ Map<String, dynamic> _$MessageToJson(Message instance) => <String, dynamic>{
   'link_preview_options': instance.linkPreviewOptions,
   'suggested_post_info': instance.suggestedPostInfo,
   'effect_id': instance.effectId,
-  'animation': instance.animation,
-  'audio': instance.audio,
-  'document': instance.document,
+  'animation': instance.animation?.toJson(),
+  'audio': instance.audio?.toJson(),
+  'document': instance.document?.toJson(),
   'paid_media': instance.paidMedia,
   'photo': instance.photo,
-  'sticker': instance.sticker,
-  'story': instance.story,
-  'video': instance.video,
+  'sticker': instance.sticker?.toJson(),
+  'story': instance.story?.toJson(),
+  'video': instance.video?.toJson(),
   'video_note': instance.videoNote,
-  'voice': instance.voice,
+  'voice': instance.voice?.toJson(),
   'caption': instance.caption,
   'caption_entities': instance.captionEntities?.map((e) => e.toJson()).toList(),
   'show_caption_above_media': instance.showCaptionAboveMedia,
   'has_media_spoiler': instance.hasMediaSpoiler,
-  'checklist': instance.checklist,
+  'checklist': instance.checklist?.toJson(),
   'contact': instance.contact?.toJson(),
   'dice': instance.dice?.toJson(),
-  'game': instance.game,
-  'poll': instance.poll,
+  'game': instance.game?.toJson(),
+  'poll': instance.poll?.toJson(),
   'venue': instance.venue?.toJson(),
   'location': instance.location?.toJson(),
   'new_chat_members': instance.newChatMembers?.map((e) => e.toJson()).toList(),
@@ -6466,12 +6545,12 @@ Map<String, dynamic> _$MessageToJson(Message instance) => <String, dynamic>{
   'migrate_to_chat_id': instance.migrateToChatId,
   'migrate_from_chat_id': instance.migrateFromChatId,
   'pinned_message': instance.pinnedMessage,
-  'invoice': instance.invoice,
+  'invoice': instance.invoice?.toJson(),
   'successful_payment': instance.successfulPayment,
   'refunded_payment': instance.refundedPayment,
   'users_shared': instance.usersShared,
   'chat_shared': instance.chatShared,
-  'gift': instance.gift,
+  'gift': instance.gift?.toJson(),
   'unique_gift': instance.uniqueGift,
   'connected_website': instance.connectedWebsite,
   'write_access_allowed': instance.writeAccessAllowed,
@@ -6489,7 +6568,7 @@ Map<String, dynamic> _$MessageToJson(Message instance) => <String, dynamic>{
   'general_forum_topic_hidden': instance.generalForumTopicHidden,
   'general_forum_topic_unhidden': instance.generalForumTopicUnhidden,
   'giveaway_created': instance.giveawayCreated,
-  'giveaway': instance.giveaway,
+  'giveaway': instance.giveaway?.toJson(),
   'giveaway_winners': instance.giveawayWinners,
   'giveaway_completed': instance.giveawayCompleted,
   'paid_message_price_changed': instance.paidMessagePriceChanged,
@@ -6695,7 +6774,7 @@ Map<String, dynamic> _$OwnedGiftToJson(OwnedGift instance) =>
 OwnedGiftRegular _$OwnedGiftRegularFromJson(Map<String, dynamic> json) =>
     OwnedGiftRegular(
       type: json['type'] as String,
-      gift: json['gift'] as Map<String, dynamic>,
+      gift: Gift.fromJson(json['gift'] as Map<String, dynamic>),
       sendDate: (json['send_date'] as num).toInt(),
       ownedGiftId: json['owned_gift_id'] as String?,
       senderUser: json['sender_user'] == null
@@ -6717,7 +6796,7 @@ OwnedGiftRegular _$OwnedGiftRegularFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$OwnedGiftRegularToJson(OwnedGiftRegular instance) =>
     <String, dynamic>{
       'type': instance.type,
-      'gift': instance.gift,
+      'gift': instance.gift.toJson(),
       'owned_gift_id': instance.ownedGiftId,
       'sender_user': instance.senderUser?.toJson(),
       'send_date': instance.sendDate,
@@ -6734,7 +6813,7 @@ Map<String, dynamic> _$OwnedGiftRegularToJson(OwnedGiftRegular instance) =>
 OwnedGiftUnique _$OwnedGiftUniqueFromJson(Map<String, dynamic> json) =>
     OwnedGiftUnique(
       type: json['type'] as String,
-      gift: json['gift'] as Map<String, dynamic>,
+      gift: UniqueGift.fromJson(json['gift'] as Map<String, dynamic>),
       sendDate: (json['send_date'] as num).toInt(),
       ownedGiftId: json['owned_gift_id'] as String?,
       senderUser: json['sender_user'] == null
@@ -6749,7 +6828,7 @@ OwnedGiftUnique _$OwnedGiftUniqueFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$OwnedGiftUniqueToJson(OwnedGiftUnique instance) =>
     <String, dynamic>{
       'type': instance.type,
-      'gift': instance.gift,
+      'gift': instance.gift.toJson(),
       'owned_gift_id': instance.ownedGiftId,
       'sender_user': instance.senderUser?.toJson(),
       'send_date': instance.sendDate,
@@ -6835,11 +6914,11 @@ Map<String, dynamic> _$PaidMediaPurchasedToJson(PaidMediaPurchased instance) =>
 PaidMediaVideo _$PaidMediaVideoFromJson(Map<String, dynamic> json) =>
     PaidMediaVideo(
       type: json['type'] as String,
-      video: json['video'] as Map<String, dynamic>,
+      video: Video.fromJson(json['video'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$PaidMediaVideoToJson(PaidMediaVideo instance) =>
-    <String, dynamic>{'type': instance.type, 'video': instance.video};
+    <String, dynamic>{'type': instance.type, 'video': instance.video.toJson()};
 
 PaidMessagePriceChanged _$PaidMessagePriceChangedFromJson(
   Map<String, dynamic> json,
@@ -6857,13 +6936,15 @@ PassportData _$PassportDataFromJson(Map<String, dynamic> json) => PassportData(
   data: (json['data'] as List<dynamic>)
       .map((e) => e as Map<String, dynamic>)
       .toList(),
-  credentials: json['credentials'] as Map<String, dynamic>,
+  credentials: EncryptedCredentials.fromJson(
+    json['credentials'] as Map<String, dynamic>,
+  ),
 );
 
 Map<String, dynamic> _$PassportDataToJson(PassportData instance) =>
     <String, dynamic>{
       'data': instance.data,
-      'credentials': instance.credentials,
+      'credentials': instance.credentials.toJson(),
     };
 
 PassportElementError _$PassportElementErrorFromJson(
@@ -7207,13 +7288,13 @@ Map<String, dynamic> _$ProximityAlertTriggeredToJson(
 
 ReactionCount _$ReactionCountFromJson(Map<String, dynamic> json) =>
     ReactionCount(
-      type: json['type'] as Map<String, dynamic>,
+      type: ReactionType.fromJson(json['type'] as Map<String, dynamic>),
       totalCount: (json['total_count'] as num).toInt(),
     );
 
 Map<String, dynamic> _$ReactionCountToJson(ReactionCount instance) =>
     <String, dynamic>{
-      'type': instance.type,
+      'type': instance.type.toJson(),
       'total_count': instance.totalCount,
     };
 
@@ -7478,8 +7559,14 @@ StarTransaction _$StarTransactionFromJson(Map<String, dynamic> json) =>
       amount: (json['amount'] as num).toInt(),
       date: (json['date'] as num).toInt(),
       nanostarAmount: (json['nanostar_amount'] as num?)?.toInt(),
-      source: json['source'] as Map<String, dynamic>?,
-      receiver: json['receiver'] as Map<String, dynamic>?,
+      source: json['source'] == null
+          ? null
+          : TransactionPartner.fromJson(json['source'] as Map<String, dynamic>),
+      receiver: json['receiver'] == null
+          ? null
+          : TransactionPartner.fromJson(
+              json['receiver'] as Map<String, dynamic>,
+            ),
     );
 
 Map<String, dynamic> _$StarTransactionToJson(StarTransaction instance) =>
@@ -7488,8 +7575,8 @@ Map<String, dynamic> _$StarTransactionToJson(StarTransaction instance) =>
       'amount': instance.amount,
       'nanostar_amount': instance.nanostarAmount,
       'date': instance.date,
-      'source': instance.source,
-      'receiver': instance.receiver,
+      'source': instance.source?.toJson(),
+      'receiver': instance.receiver?.toJson(),
     };
 
 StarTransactions _$StarTransactionsFromJson(Map<String, dynamic> json) =>
@@ -7510,7 +7597,9 @@ Sticker _$StickerFromJson(Map<String, dynamic> json) => Sticker(
   height: (json['height'] as num).toInt(),
   isAnimated: json['is_animated'] as bool,
   isVideo: json['is_video'] as bool,
-  thumbnail: json['thumbnail'] as Map<String, dynamic>?,
+  thumbnail: json['thumbnail'] == null
+      ? null
+      : PhotoSize.fromJson(json['thumbnail'] as Map<String, dynamic>),
   emoji: json['emoji'] as String?,
   setName: json['set_name'] as String?,
   premiumAnimation: json['premium_animation'] == null
@@ -7530,7 +7619,7 @@ Map<String, dynamic> _$StickerToJson(Sticker instance) => <String, dynamic>{
   'height': instance.height,
   'is_animated': instance.isAnimated,
   'is_video': instance.isVideo,
-  'thumbnail': instance.thumbnail,
+  'thumbnail': instance.thumbnail?.toJson(),
   'emoji': instance.emoji,
   'set_name': instance.setName,
   'premium_animation': instance.premiumAnimation?.toJson(),
@@ -7547,7 +7636,9 @@ StickerSet _$StickerSetFromJson(Map<String, dynamic> json) => StickerSet(
   stickers: (json['stickers'] as List<dynamic>)
       .map((e) => e as Map<String, dynamic>)
       .toList(),
-  thumbnail: json['thumbnail'] as Map<String, dynamic>?,
+  thumbnail: json['thumbnail'] == null
+      ? null
+      : PhotoSize.fromJson(json['thumbnail'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$StickerSetToJson(StickerSet instance) =>
@@ -7556,7 +7647,7 @@ Map<String, dynamic> _$StickerSetToJson(StickerSet instance) =>
       'title': instance.title,
       'sticker_type': instance.stickerType,
       'stickers': instance.stickers,
-      'thumbnail': instance.thumbnail,
+      'thumbnail': instance.thumbnail?.toJson(),
     };
 
 Story _$StoryFromJson(Map<String, dynamic> json) => Story(
@@ -7570,13 +7661,15 @@ Map<String, dynamic> _$StoryToJson(Story instance) => <String, dynamic>{
 };
 
 StoryArea _$StoryAreaFromJson(Map<String, dynamic> json) => StoryArea(
-  position: json['position'] as Map<String, dynamic>,
-  type: json['type'] as Map<String, dynamic>,
+  position: StoryAreaPosition.fromJson(
+    json['position'] as Map<String, dynamic>,
+  ),
+  type: StoryAreaType.fromJson(json['type'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$StoryAreaToJson(StoryArea instance) => <String, dynamic>{
-  'position': instance.position,
-  'type': instance.type,
+  'position': instance.position.toJson(),
+  'type': instance.type.toJson(),
 };
 
 StoryAreaPosition _$StoryAreaPositionFromJson(Map<String, dynamic> json) =>
@@ -7618,7 +7711,9 @@ StoryAreaTypeLocation _$StoryAreaTypeLocationFromJson(
   type: json['type'] as String,
   latitude: (json['latitude'] as num).toDouble(),
   longitude: (json['longitude'] as num).toDouble(),
-  address: json['address'] as Map<String, dynamic>?,
+  address: json['address'] == null
+      ? null
+      : LocationAddress.fromJson(json['address'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$StoryAreaTypeLocationToJson(
@@ -7627,7 +7722,7 @@ Map<String, dynamic> _$StoryAreaTypeLocationToJson(
   'type': instance.type,
   'latitude': instance.latitude,
   'longitude': instance.longitude,
-  'address': instance.address,
+  'address': instance.address?.toJson(),
 };
 
 StoryAreaTypeSuggestedReaction _$StoryAreaTypeSuggestedReactionFromJson(
@@ -7709,7 +7804,7 @@ Map<String, dynamic> _$SuccessfulPaymentToJson(SuccessfulPayment instance) =>
 SuggestedPostApprovalFailed _$SuggestedPostApprovalFailedFromJson(
   Map<String, dynamic> json,
 ) => SuggestedPostApprovalFailed(
-  price: json['price'] as Map<String, dynamic>,
+  price: SuggestedPostPrice.fromJson(json['price'] as Map<String, dynamic>),
   suggestedPostMessage: json['suggested_post_message'] == null
       ? null
       : Message.fromJson(
@@ -7721,7 +7816,7 @@ Map<String, dynamic> _$SuggestedPostApprovalFailedToJson(
   SuggestedPostApprovalFailed instance,
 ) => <String, dynamic>{
   'suggested_post_message': instance.suggestedPostMessage?.toJson(),
-  'price': instance.price,
+  'price': instance.price.toJson(),
 };
 
 SuggestedPostApproved _$SuggestedPostApprovedFromJson(
@@ -7733,14 +7828,16 @@ SuggestedPostApproved _$SuggestedPostApprovedFromJson(
       : Message.fromJson(
           json['suggested_post_message'] as Map<String, dynamic>,
         ),
-  price: json['price'] as Map<String, dynamic>?,
+  price: json['price'] == null
+      ? null
+      : SuggestedPostPrice.fromJson(json['price'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$SuggestedPostApprovedToJson(
   SuggestedPostApproved instance,
 ) => <String, dynamic>{
   'suggested_post_message': instance.suggestedPostMessage?.toJson(),
-  'price': instance.price,
+  'price': instance.price?.toJson(),
   'send_date': instance.sendDate,
 };
 
@@ -7765,14 +7862,16 @@ Map<String, dynamic> _$SuggestedPostDeclinedToJson(
 SuggestedPostInfo _$SuggestedPostInfoFromJson(Map<String, dynamic> json) =>
     SuggestedPostInfo(
       state: json['state'] as String,
-      price: json['price'] as Map<String, dynamic>?,
+      price: json['price'] == null
+          ? null
+          : SuggestedPostPrice.fromJson(json['price'] as Map<String, dynamic>),
       sendDate: (json['send_date'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$SuggestedPostInfoToJson(SuggestedPostInfo instance) =>
     <String, dynamic>{
       'state': instance.state,
-      'price': instance.price,
+      'price': instance.price?.toJson(),
       'send_date': instance.sendDate,
     };
 
@@ -7799,13 +7898,18 @@ Map<String, dynamic> _$SuggestedPostPaidToJson(SuggestedPostPaid instance) =>
 SuggestedPostParameters _$SuggestedPostParametersFromJson(
   Map<String, dynamic> json,
 ) => SuggestedPostParameters(
-  price: json['price'] as Map<String, dynamic>?,
+  price: json['price'] == null
+      ? null
+      : SuggestedPostPrice.fromJson(json['price'] as Map<String, dynamic>),
   sendDate: (json['send_date'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$SuggestedPostParametersToJson(
   SuggestedPostParameters instance,
-) => <String, dynamic>{'price': instance.price, 'send_date': instance.sendDate};
+) => <String, dynamic>{
+  'price': instance.price?.toJson(),
+  'send_date': instance.sendDate,
+};
 
 SuggestedPostPrice _$SuggestedPostPriceFromJson(Map<String, dynamic> json) =>
     SuggestedPostPrice(
@@ -7899,7 +8003,9 @@ TransactionPartnerChat _$TransactionPartnerChatFromJson(
 ) => TransactionPartnerChat(
   type: json['type'] as String,
   chat: Chat.fromJson(json['chat'] as Map<String, dynamic>),
-  gift: json['gift'] as Map<String, dynamic>?,
+  gift: json['gift'] == null
+      ? null
+      : Gift.fromJson(json['gift'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$TransactionPartnerChatToJson(
@@ -7907,7 +8013,7 @@ Map<String, dynamic> _$TransactionPartnerChatToJson(
 ) => <String, dynamic>{
   'type': instance.type,
   'chat': instance.chat.toJson(),
-  'gift': instance.gift,
+  'gift': instance.gift?.toJson(),
 };
 
 TransactionPartnerFragment _$TransactionPartnerFragmentFromJson(
@@ -7960,14 +8066,18 @@ TransactionPartnerUser _$TransactionPartnerUserFromJson(
   type: json['type'] as String,
   transactionType: json['transaction_type'] as String,
   user: User.fromJson(json['user'] as Map<String, dynamic>),
-  affiliate: json['affiliate'] as Map<String, dynamic>?,
+  affiliate: json['affiliate'] == null
+      ? null
+      : AffiliateInfo.fromJson(json['affiliate'] as Map<String, dynamic>),
   invoicePayload: json['invoice_payload'] as String?,
   subscriptionPeriod: (json['subscription_period'] as num?)?.toInt(),
   paidMedia: (json['paid_media'] as List<dynamic>?)
       ?.map((e) => e as Map<String, dynamic>)
       .toList(),
   paidMediaPayload: json['paid_media_payload'] as String?,
-  gift: json['gift'] as Map<String, dynamic>?,
+  gift: json['gift'] == null
+      ? null
+      : Gift.fromJson(json['gift'] as Map<String, dynamic>),
   premiumSubscriptionDuration: (json['premium_subscription_duration'] as num?)
       ?.toInt(),
 );
@@ -7978,12 +8088,12 @@ Map<String, dynamic> _$TransactionPartnerUserToJson(
   'type': instance.type,
   'transaction_type': instance.transactionType,
   'user': instance.user.toJson(),
-  'affiliate': instance.affiliate,
+  'affiliate': instance.affiliate?.toJson(),
   'invoice_payload': instance.invoicePayload,
   'subscription_period': instance.subscriptionPeriod,
   'paid_media': instance.paidMedia,
   'paid_media_payload': instance.paidMediaPayload,
-  'gift': instance.gift,
+  'gift': instance.gift?.toJson(),
   'premium_subscription_duration': instance.premiumSubscriptionDuration,
 };
 
@@ -7991,9 +8101,11 @@ UniqueGift _$UniqueGiftFromJson(Map<String, dynamic> json) => UniqueGift(
   baseName: json['base_name'] as String,
   name: json['name'] as String,
   number: (json['number'] as num).toInt(),
-  model: json['model'] as Map<String, dynamic>,
-  symbol: json['symbol'] as Map<String, dynamic>,
-  backdrop: json['backdrop'] as Map<String, dynamic>,
+  model: UniqueGiftModel.fromJson(json['model'] as Map<String, dynamic>),
+  symbol: UniqueGiftSymbol.fromJson(json['symbol'] as Map<String, dynamic>),
+  backdrop: UniqueGiftBackdrop.fromJson(
+    json['backdrop'] as Map<String, dynamic>,
+  ),
   publisherChat: json['publisher_chat'] == null
       ? null
       : Chat.fromJson(json['publisher_chat'] as Map<String, dynamic>),
@@ -8004,23 +8116,25 @@ Map<String, dynamic> _$UniqueGiftToJson(UniqueGift instance) =>
       'base_name': instance.baseName,
       'name': instance.name,
       'number': instance.number,
-      'model': instance.model,
-      'symbol': instance.symbol,
-      'backdrop': instance.backdrop,
+      'model': instance.model.toJson(),
+      'symbol': instance.symbol.toJson(),
+      'backdrop': instance.backdrop.toJson(),
       'publisher_chat': instance.publisherChat?.toJson(),
     };
 
 UniqueGiftBackdrop _$UniqueGiftBackdropFromJson(Map<String, dynamic> json) =>
     UniqueGiftBackdrop(
       name: json['name'] as String,
-      colors: json['colors'] as Map<String, dynamic>,
+      colors: UniqueGiftBackdropColors.fromJson(
+        json['colors'] as Map<String, dynamic>,
+      ),
       rarityPerMille: (json['rarity_per_mille'] as num).toInt(),
     );
 
 Map<String, dynamic> _$UniqueGiftBackdropToJson(UniqueGiftBackdrop instance) =>
     <String, dynamic>{
       'name': instance.name,
-      'colors': instance.colors,
+      'colors': instance.colors.toJson(),
       'rarity_per_mille': instance.rarityPerMille,
     };
 
@@ -8044,7 +8158,7 @@ Map<String, dynamic> _$UniqueGiftBackdropColorsToJson(
 
 UniqueGiftInfo _$UniqueGiftInfoFromJson(Map<String, dynamic> json) =>
     UniqueGiftInfo(
-      gift: json['gift'] as Map<String, dynamic>,
+      gift: UniqueGift.fromJson(json['gift'] as Map<String, dynamic>),
       origin: json['origin'] as String,
       lastResaleStarCount: (json['last_resale_star_count'] as num?)?.toInt(),
       ownedGiftId: json['owned_gift_id'] as String?,
@@ -8054,7 +8168,7 @@ UniqueGiftInfo _$UniqueGiftInfoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$UniqueGiftInfoToJson(UniqueGiftInfo instance) =>
     <String, dynamic>{
-      'gift': instance.gift,
+      'gift': instance.gift.toJson(),
       'origin': instance.origin,
       'last_resale_star_count': instance.lastResaleStarCount,
       'owned_gift_id': instance.ownedGiftId,
@@ -8065,28 +8179,28 @@ Map<String, dynamic> _$UniqueGiftInfoToJson(UniqueGiftInfo instance) =>
 UniqueGiftModel _$UniqueGiftModelFromJson(Map<String, dynamic> json) =>
     UniqueGiftModel(
       name: json['name'] as String,
-      sticker: json['sticker'] as Map<String, dynamic>,
+      sticker: Sticker.fromJson(json['sticker'] as Map<String, dynamic>),
       rarityPerMille: (json['rarity_per_mille'] as num).toInt(),
     );
 
 Map<String, dynamic> _$UniqueGiftModelToJson(UniqueGiftModel instance) =>
     <String, dynamic>{
       'name': instance.name,
-      'sticker': instance.sticker,
+      'sticker': instance.sticker.toJson(),
       'rarity_per_mille': instance.rarityPerMille,
     };
 
 UniqueGiftSymbol _$UniqueGiftSymbolFromJson(Map<String, dynamic> json) =>
     UniqueGiftSymbol(
       name: json['name'] as String,
-      sticker: json['sticker'] as Map<String, dynamic>,
+      sticker: Sticker.fromJson(json['sticker'] as Map<String, dynamic>),
       rarityPerMille: (json['rarity_per_mille'] as num).toInt(),
     );
 
 Map<String, dynamic> _$UniqueGiftSymbolToJson(UniqueGiftSymbol instance) =>
     <String, dynamic>{
       'name': instance.name,
-      'sticker': instance.sticker,
+      'sticker': instance.sticker.toJson(),
       'rarity_per_mille': instance.rarityPerMille,
     };
 
@@ -8123,7 +8237,9 @@ Update _$UpdateFromJson(Map<String, dynamic> json) => Update(
   shippingQuery: json['shipping_query'] as Map<String, dynamic>?,
   preCheckoutQuery: json['pre_checkout_query'] as Map<String, dynamic>?,
   purchasedPaidMedia: json['purchased_paid_media'] as Map<String, dynamic>?,
-  poll: json['poll'] as Map<String, dynamic>?,
+  poll: json['poll'] == null
+      ? null
+      : Poll.fromJson(json['poll'] as Map<String, dynamic>),
   pollAnswer: json['poll_answer'] as Map<String, dynamic>?,
   myChatMember: json['my_chat_member'] as Map<String, dynamic>?,
   chatMember: json['chat_member'] as Map<String, dynamic>?,
@@ -8150,7 +8266,7 @@ Map<String, dynamic> _$UpdateToJson(Update instance) => <String, dynamic>{
   'shipping_query': instance.shippingQuery,
   'pre_checkout_query': instance.preCheckoutQuery,
   'purchased_paid_media': instance.purchasedPaidMedia,
-  'poll': instance.poll,
+  'poll': instance.poll?.toJson(),
   'poll_answer': instance.pollAnswer,
   'my_chat_member': instance.myChatMember,
   'chat_member': instance.chatMember,
@@ -8254,7 +8370,9 @@ Video _$VideoFromJson(Map<String, dynamic> json) => Video(
   width: (json['width'] as num).toInt(),
   height: (json['height'] as num).toInt(),
   duration: (json['duration'] as num).toInt(),
-  thumbnail: json['thumbnail'] as Map<String, dynamic>?,
+  thumbnail: json['thumbnail'] == null
+      ? null
+      : PhotoSize.fromJson(json['thumbnail'] as Map<String, dynamic>),
   cover: (json['cover'] as List<dynamic>?)
       ?.map((e) => e as Map<String, dynamic>)
       .toList(),
@@ -8270,7 +8388,7 @@ Map<String, dynamic> _$VideoToJson(Video instance) => <String, dynamic>{
   'width': instance.width,
   'height': instance.height,
   'duration': instance.duration,
-  'thumbnail': instance.thumbnail,
+  'thumbnail': instance.thumbnail?.toJson(),
   'cover': instance.cover,
   'start_timestamp': instance.startTimestamp,
   'file_name': instance.fileName,
@@ -8313,7 +8431,9 @@ VideoNote _$VideoNoteFromJson(Map<String, dynamic> json) => VideoNote(
   fileUniqueId: json['file_unique_id'] as String,
   length: (json['length'] as num).toInt(),
   duration: (json['duration'] as num).toInt(),
-  thumbnail: json['thumbnail'] as Map<String, dynamic>?,
+  thumbnail: json['thumbnail'] == null
+      ? null
+      : PhotoSize.fromJson(json['thumbnail'] as Map<String, dynamic>),
   fileSize: (json['file_size'] as num?)?.toInt(),
 );
 
@@ -8322,7 +8442,7 @@ Map<String, dynamic> _$VideoNoteToJson(VideoNote instance) => <String, dynamic>{
   'file_unique_id': instance.fileUniqueId,
   'length': instance.length,
   'duration': instance.duration,
-  'thumbnail': instance.thumbnail,
+  'thumbnail': instance.thumbnail?.toJson(),
   'file_size': instance.fileSize,
 };
 
