@@ -28,7 +28,7 @@ class InlineQueryResultCachedSticker extends InlineQueryResult {
     required this.stickerFileId,
     this.replyMarkup,
     this.inputMessageContent,
-  }) : type = 'T';
+  }) : type = 'cached_sticker';
 
   /// Creates a [InlineQueryResultCachedSticker] instance from a JSON map.
   factory InlineQueryResultCachedSticker.fromJson(Map<String, dynamic> json) =>

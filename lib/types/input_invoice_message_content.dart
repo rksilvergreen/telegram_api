@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents the content of an invoice message to be sent as the result of an inline query.
 @JsonSerializable()
-class InputInvoiceMessageContent {
+class InputInvoiceMessageContent extends InputMessageContent {
   /// Product name, 1-32 characters
   final String title;
 

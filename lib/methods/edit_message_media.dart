@@ -20,7 +20,6 @@ class EditMessageMedia {
   final String? inlineMessageId;
 
   /// A JSON-serialized object for a new media content of the message
-  @InputMediaConverter()
   final InputMedia media;
 
   /// A JSON-serialized object for a new inline keyboard.

@@ -51,7 +51,7 @@ class InlineQueryResultVoice extends InlineQueryResult {
     this.voiceDuration,
     this.replyMarkup,
     this.inputMessageContent,
-  }) : type = 'T';
+  }) : type = 'voice';
 
   /// Creates a [InlineQueryResultVoice] instance from a JSON map.
   factory InlineQueryResultVoice.fromJson(Map<String, dynamic> json) => _$InlineQueryResultVoiceFromJson(json);

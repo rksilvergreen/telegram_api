@@ -18,7 +18,7 @@ class InlineQueryResultGame extends InlineQueryResult {
   final InlineKeyboardMarkup? replyMarkup;
 
   /// Constructs a [InlineQueryResultGame] instance.
-  const InlineQueryResultGame({ required this.id, required this.gameShortName, this.replyMarkup}) : type = 'T';
+  const InlineQueryResultGame({ required this.id, required this.gameShortName, this.replyMarkup}) : type = 'game';
 
   /// Creates a [InlineQueryResultGame] instance from a JSON map.
   factory InlineQueryResultGame.fromJson(Map<String, dynamic> json) => _$InlineQueryResultGameFromJson(json);

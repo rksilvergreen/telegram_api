@@ -8,7 +8,6 @@ class SetBusinessAccountProfilePhoto {
   final String businessConnectionId;
 
   /// The new profile photo to set
-  @InputProfilePhotoConverter()
   final InputProfilePhoto photo;
 
   /// Pass True to set the public photo, which will be visible even if the main photo is hidden by the business account's privacy settings. An account can have only one public photo.

@@ -6,7 +6,7 @@ abstract class PassportElementError {
   const PassportElementError();
 
   /// Creates a [PassportElementError] instance from a JSON map.
-  static PassportElementError fromJson(Map<String, dynamic> json) {
+  factory PassportElementError.fromJson(Map<String, dynamic> json) {
     switch (json['source'] as String) {
       case 'personal_details':
         return PassportElementErrorDataField.fromJson(json);

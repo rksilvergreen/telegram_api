@@ -6,7 +6,7 @@ abstract class InputStoryContent {
   const InputStoryContent();
 
   /// Creates a [InputStoryContent] instance from a JSON map.
-  static InputStoryContent fromJson(Map<String, dynamic> json) {
+  factory InputStoryContent.fromJson(Map<String, dynamic> json) {
     switch (json['type'] as String) {
       case 'photo':
         return InputStoryContentPhoto.fromJson(json);

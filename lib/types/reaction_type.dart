@@ -6,7 +6,7 @@ abstract class ReactionType {
   const ReactionType();
 
   /// Creates a [ReactionType] instance from a JSON map.
-  static ReactionType fromJson(Map<String, dynamic> json) {
+  factory ReactionType.fromJson(Map<String, dynamic> json) {
     switch (json['type'] as String) {
       case 'emoji':
         return ReactionTypeEmoji.fromJson(json);

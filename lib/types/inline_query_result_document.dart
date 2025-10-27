@@ -70,7 +70,7 @@ class InlineQueryResultDocument extends InlineQueryResult {
     this.thumbnailUrl,
     this.thumbnailWidth,
     this.thumbnailHeight,
-  }) : type = 'T';
+  }) : type = 'document';
 
   /// Creates a [InlineQueryResultDocument] instance from a JSON map.
   factory InlineQueryResultDocument.fromJson(Map<String, dynamic> json) => _$InlineQueryResultDocumentFromJson(json);

@@ -74,7 +74,7 @@ class InlineQueryResultVenue extends InlineQueryResult {
     this.thumbnailUrl,
     this.thumbnailWidth,
     this.thumbnailHeight,
-  }) : type = 'T';
+  }) : type = 'venue';
 
   /// Creates a [InlineQueryResultVenue] instance from a JSON map.
   factory InlineQueryResultVenue.fromJson(Map<String, dynamic> json) => _$InlineQueryResultVenueFromJson(json);

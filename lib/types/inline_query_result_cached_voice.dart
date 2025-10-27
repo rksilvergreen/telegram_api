@@ -46,7 +46,7 @@ class InlineQueryResultCachedVoice extends InlineQueryResult {
     this.captionEntities,
     this.replyMarkup,
     this.inputMessageContent,
-  }) : type = 'T';
+  }) : type = 'cached_voice';
 
   /// Creates a [InlineQueryResultCachedVoice] instance from a JSON map.
   factory InlineQueryResultCachedVoice.fromJson(Map<String, dynamic> json) =>

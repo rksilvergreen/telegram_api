@@ -70,7 +70,7 @@ class InlineQueryResultPhoto extends InlineQueryResult {
     this.showCaptionAboveMedia,
     this.replyMarkup,
     this.inputMessageContent,
-  }) : type = 'T';
+  }) : type = 'photo';
 
   /// Creates a [InlineQueryResultPhoto] instance from a JSON map.
   factory InlineQueryResultPhoto.fromJson(Map<String, dynamic> json) => _$InlineQueryResultPhotoFromJson(json);

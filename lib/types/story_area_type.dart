@@ -6,7 +6,7 @@ abstract class StoryAreaType {
   const StoryAreaType();
 
   /// Creates a [StoryAreaType] instance from a JSON map.
-  static StoryAreaType fromJson(Map<String, dynamic> json) {
+  factory StoryAreaType.fromJson(Map<String, dynamic> json) {
     switch (json['type'] as String) {
       case 'location':
         return StoryAreaTypeLocation.fromJson(json);

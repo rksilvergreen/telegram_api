@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents the content of a text message to be sent as the result of an inline query.
 @JsonSerializable()
-class InputTextMessageContent {
+class InputTextMessageContent extends InputMessageContent {
   /// Text of the message to be sent, 1-4096 characters
   @JsonKey(name: 'message_text')
   final String messageText;

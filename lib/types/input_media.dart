@@ -6,7 +6,7 @@ abstract class InputMedia {
   const InputMedia();
 
   /// Creates a [InputMedia] instance from a JSON map.
-  static InputMedia fromJson(Map<String, dynamic> json) {
+  factory InputMedia.fromJson(Map<String, dynamic> json) {
     switch (json['type'] as String) {
       case 'animation':
         return InputMediaAnimation.fromJson(json);

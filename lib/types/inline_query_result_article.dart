@@ -50,7 +50,7 @@ class InlineQueryResultArticle extends InlineQueryResult {
     this.thumbnailUrl,
     this.thumbnailWidth,
     this.thumbnailHeight,
-  }) : type = 'T';
+  }) : type = 'article';
 
   /// Creates a [InlineQueryResultArticle] instance from a JSON map.
   factory InlineQueryResultArticle.fromJson(Map<String, dynamic> json) => _$InlineQueryResultArticleFromJson(json);

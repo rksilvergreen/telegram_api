@@ -80,7 +80,7 @@ class InlineQueryResultVideo extends InlineQueryResult {
     this.description,
     this.replyMarkup,
     this.inputMessageContent,
-  }) : type = 'T';
+  }) : type = 'video';
 
   /// Creates a [InlineQueryResultVideo] instance from a JSON map.
   factory InlineQueryResultVideo.fromJson(Map<String, dynamic> json) => _$InlineQueryResultVideoFromJson(json);

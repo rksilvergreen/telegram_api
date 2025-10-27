@@ -12,7 +12,6 @@ class EditStory {
   final int storyId;
 
   /// Content of the story
-  @InputStoryContentConverter()
   final InputStoryContent content;
 
   /// Caption of the story, 0-2048 characters after entities parsing

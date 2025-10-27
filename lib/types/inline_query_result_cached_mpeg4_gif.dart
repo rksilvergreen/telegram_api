@@ -51,7 +51,7 @@ class InlineQueryResultCachedMpeg4Gif extends InlineQueryResult {
     this.showCaptionAboveMedia,
     this.replyMarkup,
     this.inputMessageContent,
-  }) : type = 'T';
+  }) : type = 'cached_mpeg4_gif';
 
   /// Creates a [InlineQueryResultCachedMpeg4Gif] instance from a JSON map.
   factory InlineQueryResultCachedMpeg4Gif.fromJson(Map<String, dynamic> json) =>

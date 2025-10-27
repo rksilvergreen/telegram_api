@@ -8,7 +8,6 @@ class SavePreparedInlineMessage {
   final int userId;
 
   /// A JSON-serialized object describing the message to be sent
-  @InlineQueryResultConverter()
   final InlineQueryResult result;
 
   /// Pass True if the message can be sent to private chats with users

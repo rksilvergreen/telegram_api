@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents the content of a venue message to be sent as the result of an inline query.
 @JsonSerializable()
-class InputVenueMessageContent {
+class InputVenueMessageContent extends InputMessageContent {
   /// Latitude of the venue in degrees
   final double latitude;
 

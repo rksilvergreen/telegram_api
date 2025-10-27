@@ -42,7 +42,7 @@ class InlineQueryResultCachedAudio extends InlineQueryResult {
     this.captionEntities,
     this.replyMarkup,
     this.inputMessageContent,
-  }) : type = 'T';
+  }) : type = 'cached_audio';
 
   /// Creates a [InlineQueryResultCachedAudio] instance from a JSON map.
   factory InlineQueryResultCachedAudio.fromJson(Map<String, dynamic> json) =>

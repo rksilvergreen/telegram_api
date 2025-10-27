@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// This object describes a message that was deleted or is otherwise inaccessible to the bot.
 @JsonSerializable()
-class InaccessibleMessage {
+class InaccessibleMessage extends MaybeInaccessibleMessage {
   /// Chat the message belonged to
   final Chat chat;
 

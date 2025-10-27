@@ -55,7 +55,7 @@ class InlineQueryResultCachedPhoto extends InlineQueryResult {
     this.showCaptionAboveMedia,
     this.replyMarkup,
     this.inputMessageContent,
-  }) : type = 'T';
+  }) : type = 'cached_photo';
 
   /// Creates a [InlineQueryResultCachedPhoto] instance from a JSON map.
   factory InlineQueryResultCachedPhoto.fromJson(Map<String, dynamic> json) =>

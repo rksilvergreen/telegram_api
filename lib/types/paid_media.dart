@@ -6,7 +6,7 @@ abstract class PaidMedia {
   const PaidMedia();
 
   /// Creates a [PaidMedia] instance from a JSON map.
-  static PaidMedia fromJson(Map<String, dynamic> json) {
+  factory PaidMedia.fromJson(Map<String, dynamic> json) {
     switch (json['type'] as String) {
       case 'preview':
         return PaidMediaPreview.fromJson(json);

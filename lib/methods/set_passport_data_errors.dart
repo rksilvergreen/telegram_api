@@ -8,7 +8,6 @@ class SetPassportDataErrors {
   final int userId;
 
   /// A JSON-serialized array describing the errors
-  @PassportElementErrorConverter()
   final List<PassportElementError>errors;
 
   /// Constructs a [SetPassportDataErrors] instance.

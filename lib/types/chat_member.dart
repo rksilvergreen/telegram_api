@@ -6,7 +6,7 @@ abstract class ChatMember {
   const ChatMember();
 
   /// Creates a [ChatMember] instance from a JSON map.
-  static ChatMember fromJson(Map<String, dynamic> json) {
+  factory ChatMember.fromJson(Map<String, dynamic> json) {
     switch (json['status'] as String) {
       case 'creator':
         return ChatMemberOwner.fromJson(json);

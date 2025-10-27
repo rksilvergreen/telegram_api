@@ -6,7 +6,7 @@ abstract class ChatBoostSource {
   const ChatBoostSource();
 
   /// Creates a [ChatBoostSource] instance from a JSON map.
-  static ChatBoostSource fromJson(Map<String, dynamic> json) {
+  factory ChatBoostSource.fromJson(Map<String, dynamic> json) {
     switch (json['source'] as String) {
       case 'premium':
         return ChatBoostSourcePremium.fromJson(json);

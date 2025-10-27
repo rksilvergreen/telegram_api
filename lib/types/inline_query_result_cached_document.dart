@@ -50,7 +50,7 @@ class InlineQueryResultCachedDocument extends InlineQueryResult {
     this.captionEntities,
     this.replyMarkup,
     this.inputMessageContent,
-  }) : type = 'T';
+  }) : type = 'cached_document';
 
   /// Creates a [InlineQueryResultCachedDocument] instance from a JSON map.
   factory InlineQueryResultCachedDocument.fromJson(Map<String, dynamic> json) =>

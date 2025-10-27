@@ -6,7 +6,7 @@ abstract class BotCommandScope {
   const BotCommandScope();
 
   /// Creates a [BotCommandScope] instance from a JSON map.
-  static BotCommandScope fromJson(Map<String, dynamic> json) {
+  factory BotCommandScope.fromJson(Map<String, dynamic> json) {
     switch (json['type'] as String) {
       case 'default':
         return BotCommandScopeDefault.fromJson(json);

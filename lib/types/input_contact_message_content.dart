@@ -2,7 +2,7 @@ part of '../telegram_api.dart';
 
 /// Represents the content of a contact message to be sent as the result of an inline query.
 @JsonSerializable()
-class InputContactMessageContent {
+class InputContactMessageContent extends InputMessageContent {
   /// Contact's phone number
   @JsonKey(name: 'phone_number')
   final String phoneNumber;

@@ -55,7 +55,7 @@ class InlineQueryResultAudio extends InlineQueryResult {
     this.audioDuration,
     this.replyMarkup,
     this.inputMessageContent,
-  }) : type = 'T';
+  }) : type = 'audio';
 
   /// Creates a [InlineQueryResultAudio] instance from a JSON map.
   factory InlineQueryResultAudio.fromJson(Map<String, dynamic> json) => _$InlineQueryResultAudioFromJson(json);

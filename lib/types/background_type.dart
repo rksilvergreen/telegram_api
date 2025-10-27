@@ -6,7 +6,7 @@ abstract class BackgroundType {
   const BackgroundType();
 
   /// Creates a [BackgroundType] instance from a JSON map.
-  static BackgroundType fromJson(Map<String, dynamic> json) {
+  factory BackgroundType.fromJson(Map<String, dynamic> json) {
     switch (json['type'] as String) {
       case 'fill':
         return BackgroundTypeFill.fromJson(json);

@@ -76,7 +76,7 @@ class InlineQueryResultGif extends InlineQueryResult {
     this.showCaptionAboveMedia,
     this.replyMarkup,
     this.inputMessageContent,
-  }) : type = 'T';
+  }) : type = 'gif';
 
   /// Creates a [InlineQueryResultGif] instance from a JSON map.
   factory InlineQueryResultGif.fromJson(Map<String, dynamic> json) => _$InlineQueryResultGifFromJson(json);

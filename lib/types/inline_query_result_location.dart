@@ -69,7 +69,7 @@ class InlineQueryResultLocation extends InlineQueryResult {
     this.thumbnailUrl,
     this.thumbnailWidth,
     this.thumbnailHeight,
-  }) : type = 'T';
+  }) : type = 'location';
 
   /// Creates a [InlineQueryResultLocation] instance from a JSON map.
   factory InlineQueryResultLocation.fromJson(Map<String, dynamic> json) => _$InlineQueryResultLocationFromJson(json);

@@ -6,7 +6,7 @@ abstract class MessageOrigin {
   const MessageOrigin();
 
   /// Creates a [MessageOrigin] instance from a JSON map.
-  static MessageOrigin fromJson(Map<String, dynamic> json) {
+  factory MessageOrigin.fromJson(Map<String, dynamic> json) {
     switch (json['type'] as String) {
       case 'user':
         return MessageOriginUser.fromJson(json);

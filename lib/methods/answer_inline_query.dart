@@ -41,3 +41,7 @@ class AnswerInlineQuery {
   /// Converts a [AnswerInlineQuery] instance to a JSON map.
   Map<String, dynamic> toJson() => _$AnswerInlineQueryToJson(this);
 }
+
+List<InlineQueryResult> _inlineQueryResultsFromJson(dynamic json) {
+  return (json as List).map((e) => InlineQueryResult.fromJson(e as Map<String, dynamic>)).toList();
+}

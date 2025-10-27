@@ -6,7 +6,7 @@ abstract class MenuButton {
   const MenuButton();
 
   /// Creates a [MenuButton] instance from a JSON map.
-  static MenuButton fromJson(Map<String, dynamic> json) {
+  factory MenuButton.fromJson(Map<String, dynamic> json) {
     switch (json['type'] as String) {
       case 'commands':
         return MenuButtonCommands.fromJson(json);

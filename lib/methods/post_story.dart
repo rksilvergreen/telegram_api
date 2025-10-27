@@ -8,7 +8,6 @@ class PostStory {
   final String businessConnectionId;
 
   /// Content of the story
-  @InputStoryContentConverter()
   final InputStoryContent content;
 
   /// Period after which the story is moved to the archive, in seconds; must be one of 6 * 3600, 12 * 3600, 86400, or 2 * 86400

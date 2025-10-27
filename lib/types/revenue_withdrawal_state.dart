@@ -6,7 +6,7 @@ abstract class RevenueWithdrawalState {
   const RevenueWithdrawalState();
 
   /// Creates a [RevenueWithdrawalState] instance from a JSON map.
-  static RevenueWithdrawalState fromJson(Map<String, dynamic> json) {
+  factory RevenueWithdrawalState.fromJson(Map<String, dynamic> json) {
     switch (json['status'] as String) {
       case 'pending':
         return RevenueWithdrawalStatePending.fromJson(json);

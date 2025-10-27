@@ -57,7 +57,7 @@ class InlineQueryResultContact extends InlineQueryResult {
     this.thumbnailUrl,
     this.thumbnailWidth,
     this.thumbnailHeight,
-  }) : type = 'T';
+  }) : type = 'contact';
 
   /// Creates a [InlineQueryResultContact] instance from a JSON map.
   factory InlineQueryResultContact.fromJson(Map<String, dynamic> json) => _$InlineQueryResultContactFromJson(json);
